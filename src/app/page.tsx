@@ -133,10 +133,10 @@ export default function HomePage() {
       {/* Holiday homepage hero */}
       <section className="bg-[#241a15] text-white">
         <div className="mx-auto grid max-w-[100rem] items-center lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-          <div className="relative aspect-[5/4] w-full lg:col-start-2 lg:row-start-1">
+          <div className="relative aspect-video w-full lg:col-start-2 lg:row-start-1">
             <Image
               src="/hero-holiday-mantel.webp"
-              alt="California Mantel & Fireplace’s Manly precast mantel with evergreen garland, holiday lights, and a burgundy bow"
+              alt="Manly precast mantel with lighted garland and a burgundy bow in a living room at dusk"
               fill
               className="object-contain"
               sizes="(min-width: 1600px) 960px, (min-width: 1024px) 60vw, 100vw"
