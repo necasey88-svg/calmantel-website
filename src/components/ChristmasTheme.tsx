@@ -18,12 +18,12 @@ const FLAKES = Array.from({ length: 34 }, (_, i) => {
 });
 
 /**
- * Seasonal Christmas dressing for the homepage and every /mantels page:
- * an evergreen greeting ribbon above the header, a pine garland hanging
- * just below it, and light snowfall. Renders nothing outside the season
+ * Seasonal holiday dressing for the homepage and every /mantels page:
+ * a "Happy Holidays" ribbon above the header and light snowfall. (No
+ * illustrated garland: the homepage hero photo carries the real greenery.) Renders nothing outside the season
  * window or on other pages (see src/lib/holiday-season.ts).
  */
-export default function ChristmasTheme({ slot }: { slot: "ribbon" | "garland" }) {
+export default function ChristmasTheme({ slot }: { slot: "ribbon" | "snow" }) {
   const active = useChristmasTheme();
 
   // Lets globals.css apply small festive touches scoped to themed pages.
@@ -41,14 +41,14 @@ export default function ChristmasTheme({ slot }: { slot: "ribbon" | "garland" })
 
   if (slot === "ribbon") {
     return (
-      <div className="christmas-ribbon relative text-[#F6EBD3]">
+      <div className="christmas-ribbon relative text-[#F3EBDD]">
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-xs sm:text-[13px] leading-snug">
           <span aria-hidden="true" className="text-[#E7C77F]">&#10053;</span>
           <span
             className="text-sm sm:text-base italic"
             style={{ fontFamily: "var(--font-playfair)" }}
           >
-            Merry Christmas from our family to yours
+            Happy Holidays from our family to yours
           </span>
           <span className="hidden sm:inline text-[#F6EBD3]/60">·</span>
           <span className="hidden sm:inline uppercase tracking-[0.2em] text-[11px] text-[#F6EBD3]/75">
@@ -67,11 +67,7 @@ export default function ChristmasTheme({ slot }: { slot: "ribbon" | "garland" })
   }
 
   return (
-    <>
-      <div className="relative z-40 h-0" aria-hidden="true">
-        <div className="christmas-garland" />
-      </div>
-      <div className="christmas-snow" aria-hidden="true">
+    <div className="christmas-snow" aria-hidden="true">
         {FLAKES.map((f, i) => (
           <span
             key={i}
@@ -88,50 +84,6 @@ export default function ChristmasTheme({ slot }: { slot: "ribbon" | "garland" })
             }
           />
         ))}
-      </div>
-    </>
-  );
-}
-
-/** Twinkling string of warm lights draped across the top of the homepage hero. */
-export function HeroStringLights() {
-  const active = useChristmasTheme();
-  if (!active) return null;
-  const bulbs = 24;
-  const colors = ["#F4C46A", "#C8342F", "#F7E7B8", "#3E8E5A"];
-  return (
-    <div className="pointer-events-none christmas-lights absolute inset-x-0 top-8 z-10 h-24 md:top-10 md:h-28" aria-hidden="true">
-      <svg viewBox="0 0 1200 110" preserveAspectRatio="none" className="h-full w-full">
-        <path
-          d="M0 18 Q150 78 300 22 T600 22 T900 22 T1200 18"
-          fill="none"
-          stroke="#1c1712"
-          strokeWidth="2"
-          opacity="0.8"
-        />
-      </svg>
-      <div className="absolute inset-0">
-        {Array.from({ length: bulbs }, (_, i) => {
-          const t = (i + 0.5) / bulbs;
-          // Follow the same 4-swag curve as the wire above (approximation).
-          const local = (t * 4) % 1;
-          const top = 18 + Math.sin(Math.PI * local) * 32;
-          return (
-            <span
-              key={i}
-              className="christmas-bulb"
-              style={
-                {
-                  left: `${t * 100}%`,
-                  top: `${(top / 110) * 100}%`,
-                  "--bulb": colors[i % colors.length],
-                  animationDelay: `${(i % 5) * 0.45}s`,
-                } as React.CSSProperties
-              }
-            />
-          );
-        })}
-      </div>
     </div>
   );
 }

@@ -118,7 +118,7 @@ export default function RootLayout({
         <HolidayHoursBanner />
         <ChristmasTheme slot="ribbon" />
         <Header />
-        <ChristmasTheme slot="garland" />
+        <ChristmasTheme slot="snow" />
         <main className="flex-1">{children}</main>
         <Footer />
         <ChatWidget />
