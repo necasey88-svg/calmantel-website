@@ -80,7 +80,7 @@ const brands = [
   { name: "Superior by IHP", logo: "/brands/superior.svg", href: "/fireplaces" },
 ];
 
-const featuredInstallationImages = [
+const gasInsertExampleImages = [
   {
     src: "/promotions/hht-fall/supremex-35-black-glass-birch-ironage-room.jpg",
     alt: "Heat & Glo SupremeX 35 gas insert in a light wood slat fireplace surround",
@@ -176,21 +176,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Featured fireplace installation */}
+      {/* Gas insert examples */}
       <section className="border-b border-[color:var(--sand-deep)] bg-[#2F2924] text-white">
         <div className="mx-auto grid max-w-7xl gap-10 px-6 py-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:px-8 lg:py-16">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#F0C676]">
-              Featured Installation
+              Gas Insert Example
             </p>
             <h2
               className="mt-4 text-3xl font-medium leading-tight md:text-5xl"
               style={{ fontFamily: "var(--font-playfair)" }}
             >
-              A new hearth in Palos Verdes.
+              Heat &amp; Glo SupremeX 35
             </h2>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/78 md:text-lg">
-              See how a Woomera mantel and a Heat &amp; Glo gas insert transformed this Palos Verdes Peninsula fireplace.
+              See the SupremeX 35 gas fireplace insert up close and in a range of fireplace surrounds.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
@@ -216,7 +216,7 @@ export default function HomePage() {
               </Link>
             </p>
           </div>
-          <InstallationPhotoCarousel label="Heat & Glo insert photos" photos={featuredInstallationImages} />
+          <InstallationPhotoCarousel label="Heat & Glo gas insert examples" photos={gasInsertExampleImages} />
         </div>
       </section>
 
