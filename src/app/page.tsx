@@ -1,3 +1,4 @@
+import InstallationPhotoCarousel from "@/components/InstallationPhotoCarousel";
 import Link from "next/link";
 import Image from "next/image";
 import ZoomableImage from "@/components/ZoomableImage";
@@ -79,7 +80,7 @@ const brands = [
   { name: "Superior by IHP", logo: "/brands/superior.svg", href: "/fireplaces" },
 ];
 
-const hhtFallPromoImages = [
+const gasInsertExampleImages = [
   {
     src: "/promotions/hht-fall/supremex-35-black-glass-birch-ironage-room.jpg",
     alt: "Heat & Glo SupremeX 35 gas insert in a light wood slat fireplace surround",
@@ -96,7 +97,7 @@ const hhtFallPromoImages = [
     src: "/promotions/hht-fall/supremex-35-tranquil-greige-oak-firescreen-room.jpg",
     alt: "Heat & Glo SupremeX 35 gas insert with Tranquil Greige panels and oak logs in a living room",
   },
-];
+] as const;
 
 // Google Business Profile ratings per showroom (kept in sync with our GBP listings).
 const reviews = [
@@ -130,79 +131,73 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={organizationSchema()} />
-      {/* Hero — architectural, editorial */}
-      <section className="relative text-white overflow-hidden min-h-[92vh] flex items-end">
-        <Image
-          src="/hero-bolte-fv41.png"
-          alt="Bolte FV41 gas fireplace with a custom precast mantel as the focal point of a light-filled living room"
-          fill
-          className="object-cover object-center"
-          priority
-        />
-        {/* scrim biased to bottom-left where the text sits, keeping the upper-right airy */}
-        <div className="absolute inset-0 bg-gradient-to-tr from-black/75 via-black/30 to-transparent" />
-        <div className="relative w-full max-w-7xl mx-auto px-6 lg:px-8 pb-20 md:pb-28">
-          <p className="uppercase tracking-[0.28em] text-white/75 text-xs md:text-sm mb-6">
-            Mantels Manufactured in California · Since 1987
-          </p>
+      {/* Holiday homepage hero */}
+      <section className="bg-[#f9f5ed] text-[color:var(--ink)]">
+        <div className="relative h-[clamp(16rem,56.25vw,72svh)] w-full bg-[#241a15]">
+          <Image
+            src="/hero-holiday-mantel.webp"
+            alt="The Manly mantel framed by lighted evergreen garland in a California living room at dusk"
+            fill
+            className="object-cover object-[60%_center]"
+            sizes="100vw"
+            preload
+          />
+        </div>
+        <div className="mx-auto max-w-4xl px-6 py-12 text-center sm:py-16">
           <h1
-            className="text-4xl md:text-6xl font-medium max-w-4xl leading-[1.08] tracking-tight"
-            style={{ fontFamily: "var(--font-playfair)" }}
+            className="text-4xl font-normal italic leading-tight text-[#563a32] sm:text-5xl lg:text-6xl"
+            style={{ fontFamily: "Georgia, serif" }}
           >
-            California&apos;s Premier Mantel Manufacturer &amp; Fireplace Design Showroom
+            Home for the holidays.
           </h1>
-          <p className="mt-6 text-white/85 uppercase tracking-[0.18em] text-sm md:text-base">
-            Custom Mantels &nbsp;·&nbsp; Fireplace Systems &nbsp;·&nbsp; Masonry &nbsp;·&nbsp; Installation
+          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed md:text-lg">
+            An evergreen garland, a glowing fire, and the Manly mantel at the center of it all.
           </p>
-          <div className="mt-10 flex flex-wrap items-center gap-4">
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
             <Link
-              href="/booking"
-              className="bg-[color:var(--accent)] text-white hover:bg-[color:var(--accent-dark)] px-8 py-3.5 rounded-full font-medium tracking-wide transition-colors"
+              href="/mantels/p/manly"
+              className="rounded-full bg-[#344539] px-6 py-3 font-medium text-white transition-colors hover:bg-[#26362b]"
             >
-              Book a Showroom Consultation
+              Explore the Manly Mantel
             </Link>
             <Link
-              href="/mantels"
-              className="border border-white/70 text-white hover:bg-white hover:text-[color:var(--ink)] px-8 py-3.5 rounded-full font-medium tracking-wide transition-colors"
+              href="/booking"
+              className="rounded-full border border-[#344539] px-6 py-3 font-medium text-[#26362b] transition-colors hover:bg-[#e8e9df]"
             >
-              Explore the Collection
+              Book a Showroom Consultation
             </Link>
           </div>
           <Link
             href="/instant-estimate"
-            className="mt-6 inline-block text-white/70 hover:text-white text-sm underline decoration-white/30 underline-offset-4 transition-colors"
+            className="mt-5 inline-block text-sm underline underline-offset-4 hover:text-[#344539]"
           >
-            Prefer to start with a project estimate? Get a Guided Estimate →
+            Get a Guided Estimate
           </Link>
         </div>
       </section>
 
-      {/* HHT fall promotion featured product */}
+      {/* Gas insert examples */}
       <section className="border-b border-[color:var(--sand-deep)] bg-[#2F2924] text-white">
         <div className="mx-auto grid max-w-7xl gap-10 px-6 py-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:px-8 lg:py-16">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#F0C676]">
-              Fall Promotion
+              Gas Insert Example
             </p>
             <h2
               className="mt-4 text-3xl font-medium leading-tight md:text-5xl"
               style={{ fontFamily: "var(--font-playfair)" }}
             >
-              Make Room for Cozy.
+              Heat &amp; Glo SupremeX 35
             </h2>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/78 md:text-lg">
-              From September 21 through October 23, save up to $400 on qualifying Heat &amp; Glo gas inserts.
-              Discover inserts designed to bring effortless warmth, inviting style, and cozy nights home.
-            </p>
-            <p className="mt-4 text-sm uppercase tracking-[0.22em] text-white/58">
-              Find your favorite for the season at one of our designer showrooms
+              See the SupremeX 35 gas fireplace insert up close and in a range of fireplace surrounds.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
                 href="/fireplaces/gas-inserts"
                 className="inline-flex items-center justify-center bg-[color:var(--accent)] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[color:var(--accent-dark)]"
               >
-                Explore Heat &amp; Glo Inserts →
+                Explore Heat &amp; Glo Inserts
               </Link>
               <Link
                 href="/contact"
@@ -221,30 +216,7 @@ export default function HomePage() {
               </Link>
             </p>
           </div>
-          <div className="grid grid-cols-2 gap-4">
-            {hhtFallPromoImages.map((image, index) => (
-              <div
-                key={image.src}
-                className={`relative overflow-hidden bg-black/20 ${
-                  index === 0 ? "col-span-2 aspect-[16/10]" : "aspect-[4/3]"
-                }`}
-              >
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  fill
-                  sizes={index === 0 ? "(min-width: 1024px) 46vw, 100vw" : "(min-width: 1024px) 22vw, 50vw"}
-                  className={`object-cover ${
-                    index % 2 === 0 ? "animate-promo-pan-a" : "animate-promo-pan-b"
-                  }`}
-                  style={{ animationDelay: `${index * 1.7}s` }}
-                />
-                <div className={`pointer-events-none absolute inset-0 bg-gradient-to-tr from-black/12 via-transparent to-white/8 ${
-                  index === 0 ? "animate-promo-hover" : ""
-                }`} />
-              </div>
-            ))}
-          </div>
+          <InstallationPhotoCarousel label="Heat & Glo gas insert examples" photos={gasInsertExampleImages} />
         </div>
       </section>
 
@@ -284,41 +256,26 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-4">
-            <div className="group relative row-span-2 overflow-hidden bg-[color:var(--sand)]">
-              <Image
-                src="/projects/featured/woomera-paint-grade-palos-verdes/after-detail.jpg"
-                alt="Side-profile view of the finished Woomera mantel in paint grade, Palos Verdes Peninsula"
-                fill
-                className="object-cover group-hover:scale-[1.04] transition-transform duration-700 ease-out"
-                sizes="(min-width: 1024px) 24vw, 50vw"
-              />
-            </div>
-            <div className="group relative aspect-[4/3] overflow-hidden bg-[color:var(--sand)]">
-              <Image
-                src="/projects/featured/woomera-paint-grade-palos-verdes/before.jpg"
-                alt="Dated brick fireplace before the Woomera mantel and Heat & Glo Supreme 35 install in Palos Verdes Peninsula"
-                fill
-                className="object-cover group-hover:scale-[1.04] transition-transform duration-700 ease-out"
-                sizes="(min-width: 1024px) 24vw, 50vw"
-              />
-              <span className="absolute top-3 left-3 bg-[color:var(--ink)]/80 text-white text-[10px] uppercase tracking-widest px-2.5 py-1">
-                Before
-              </span>
-            </div>
-            <div className="group relative aspect-[4/3] overflow-hidden bg-[color:var(--sand)]">
-              <Image
-                src="/projects/featured/woomera-paint-grade-palos-verdes/after.jpg"
-                alt="Finished Woomera mantel in paint grade with a Heat & Glo Supreme 35 direct vent gas insert in Palos Verdes Peninsula"
-                fill
-                className="object-cover group-hover:scale-[1.04] transition-transform duration-700 ease-out"
-                sizes="(min-width: 1024px) 24vw, 50vw"
-              />
-              <span className="absolute top-3 left-3 bg-[color:var(--accent)]/90 text-white text-[10px] uppercase tracking-widest px-2.5 py-1">
-                After
-              </span>
-            </div>
-          </div>
+          <InstallationPhotoCarousel
+            label="Palos Verdes installation photos"
+            photos={[
+              {
+                src: "/projects/featured/woomera-paint-grade-palos-verdes/after.jpg",
+                alt: "Finished Woomera mantel and gas fireplace insert",
+                caption: "After",
+              },
+              {
+                src: "/projects/featured/woomera-paint-grade-palos-verdes/before.jpg",
+                alt: "Brick fireplace before the Woomera installation",
+                caption: "Before",
+              },
+              {
+                src: "/projects/featured/woomera-paint-grade-palos-verdes/after-detail.jpg",
+                alt: "Side profile of the finished Woomera mantel",
+                caption: "Mantel detail",
+              },
+            ]}
+          />
         </div>
       </section>
 
