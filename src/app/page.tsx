@@ -131,52 +131,47 @@ export default function HomePage() {
     <>
       <JsonLd data={organizationSchema()} />
       {/* Holiday homepage hero */}
-      <section className="bg-[#241a15] text-white">
-        <div className="mx-auto grid max-w-[100rem] items-center lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-          <div className="relative aspect-video w-full lg:col-start-2 lg:row-start-1">
-            <Image
-              src="/hero-holiday-mantel.webp"
-              alt="Manly precast mantel with lighted garland and a burgundy bow in a living room at dusk"
-              fill
-              className="object-contain"
-              sizes="(min-width: 1600px) 960px, (min-width: 1024px) 60vw, 100vw"
-              preload
-            />
-          </div>
-          <div className="px-6 py-10 sm:px-10 lg:col-start-1 lg:row-start-1 lg:px-12 xl:px-16">
-            <p className="mb-4 text-sm uppercase tracking-[0.2em] text-[#f4d8ae]">
-              Holiday at California Mantel &amp; Fireplace
-            </p>
-            <h1
-              className="text-4xl font-medium leading-[1.08] tracking-tight sm:text-5xl xl:text-6xl"
-              style={{ fontFamily: "var(--font-playfair)" }}
-            >
-              Gather around the fire.
-            </h1>
-            <p className="mt-5 max-w-md text-base leading-relaxed text-white/90 md:text-lg">
-              From the first strand of garland to the last guest by the fire, the Manly mantel sets the scene for the holidays.
-            </p>
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Link
-                href="/mantels/p/manly"
-                className="rounded-full bg-[#f4d8ae] px-6 py-3 font-medium text-[#241a15] transition-colors hover:bg-[#ffe9cb]"
-              >
-                Explore the Manly Mantel
-              </Link>
-              <Link
-                href="/booking"
-                className="rounded-full border border-white/70 px-6 py-3 font-medium text-white transition-colors hover:bg-white hover:text-[#241a15]"
-              >
-                Book a Showroom Consultation
-              </Link>
-            </div>
+      <section className="bg-[#f9f5ed] text-[color:var(--ink)]">
+        <div className="relative aspect-video max-h-[72svh] min-h-64 bg-[#241a15]">
+          <Image
+            src="/hero-holiday-mantel.webp"
+            alt="The Manly mantel framed by lighted evergreen garland in a California living room at dusk"
+            fill
+            className="object-cover object-[60%_center]"
+            sizes="100vw"
+            preload
+          />
+        </div>
+        <div className="mx-auto max-w-4xl px-6 py-12 text-center sm:py-16">
+          <h1
+            className="text-4xl font-medium leading-tight tracking-tight sm:text-5xl lg:text-6xl"
+            style={{ fontFamily: "var(--font-playfair)" }}
+          >
+            Home for the holidays.
+          </h1>
+          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed md:text-lg">
+            An evergreen garland, a glowing fire, and the Manly mantel at the center of it all.
+          </p>
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
             <Link
-              href="/instant-estimate"
-              className="mt-6 inline-block text-sm text-white/80 underline decoration-white/40 underline-offset-4 transition-colors hover:text-white"
+              href="/mantels/p/manly"
+              className="rounded-full bg-[#344539] px-6 py-3 font-medium text-white transition-colors hover:bg-[#26362b]"
             >
-              Get a Guided Estimate
+              Explore the Manly Mantel
+            </Link>
+            <Link
+              href="/booking"
+              className="rounded-full border border-[#344539] px-6 py-3 font-medium text-[#26362b] transition-colors hover:bg-[#e8e9df]"
+            >
+              Book a Showroom Consultation
             </Link>
           </div>
+          <Link
+            href="/instant-estimate"
+            className="mt-5 inline-block text-sm underline underline-offset-4 hover:text-[#344539]"
+          >
+            Get a Guided Estimate
+          </Link>
         </div>
       </section>
 
@@ -557,35 +552,28 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Holiday mantel styling */}
-      <section className="bg-[#26342c] text-white">
-        <div className="mx-auto grid max-w-7xl items-center gap-8 px-6 py-12 md:grid-cols-2 md:gap-12 md:py-16 lg:px-8">
-          <div className="relative aspect-[5/4] overflow-hidden rounded-sm">
-            <Image
-              src="/hero-holiday-mantel.webp"
-              alt="A closer look at the Manly mantel’s shelf and molding beneath lighted evergreen garland"
-              fill
-              className="object-cover object-[67%_center]"
-              sizes="(min-width: 1280px) 576px, (min-width: 768px) 50vw, 100vw"
-            />
-          </div>
-          <div>
-            <h2
-              className="text-3xl font-medium leading-tight tracking-tight sm:text-4xl lg:text-5xl"
-              style={{ fontFamily: "var(--font-playfair)" }}
-            >
-              Dress the mantel for the holidays.
-            </h2>
-            <p className="mt-5 max-w-md text-base leading-relaxed text-white/90 md:text-lg">
-              Start with evergreen garland, tuck in warm white lights, and finish with a burgundy velvet bow. Keep the garland low so the Manly’s layered molding can show.
-            </p>
-            <Link
-              href="/mantels/p/manly"
-              className="mt-6 inline-block font-medium text-[#f4d8ae] underline decoration-[#f4d8ae]/50 underline-offset-4 transition-colors hover:text-white"
-            >
-              See the Manly mantel details
-            </Link>
-          </div>
+      {/* Emotional lifestyle break */}
+      <section className="relative min-h-[60vh] flex items-center justify-center text-center text-white overflow-hidden">
+        {/* TODO: swap for a dedicated lifestyle image (family/holiday moment) */}
+        <Image
+          src="/hero-bolte-fv41.png"
+          alt="A fireplace at the heart of a family living room"
+          fill
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-black/50" />
+        <div className="relative max-w-3xl mx-auto px-6">
+          <h2
+            className="text-4xl md:text-5xl font-medium leading-[1.12] tracking-tight mb-6"
+            style={{ fontFamily: "var(--font-playfair)" }}
+          >
+            Designed Around the Moments That Matter
+          </h2>
+          <p className="text-white/85 leading-relaxed max-w-2xl mx-auto">
+            Every fireplace we build is crafted to become the centerpiece of your home — from
+            quiet mornings to holiday gatherings. From consultation to installation, our goal is
+            to create a space you&apos;ll love for decades.
+          </p>
         </div>
       </section>
 
