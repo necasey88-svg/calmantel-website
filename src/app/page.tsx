@@ -131,49 +131,52 @@ export default function HomePage() {
     <>
       <JsonLd data={organizationSchema()} />
       {/* Holiday homepage hero */}
-      <section className="relative isolate flex min-h-[min(760px,92svh)] items-end overflow-hidden bg-[#261b15] text-white">
-        <Image
-          src="/hero-holiday-mantel.webp"
-          alt="An ivory mantel dressed with evergreen garland, warm lights, and stockings above a glowing fireplace"
-          fill
-          className="object-cover object-[60%_center] md:object-center"
-          sizes="100vw"
-          preload
-        />
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent md:bg-gradient-to-tr" />
-        <div className="relative w-full max-w-7xl mx-auto px-6 pb-10 pt-44 sm:pb-14 md:pb-20 lg:px-8">
-          <p className="uppercase tracking-[0.28em] text-[#f4d8ae] text-sm mb-4">
-            Mantels Manufactured in California · Since 1987
-          </p>
-          <h1
-            className="text-5xl md:text-7xl font-medium max-w-2xl leading-[1.08] tracking-tight"
-            style={{ fontFamily: "var(--font-playfair)" }}
-          >
-            Gather around the fire.
-          </h1>
-          <p className="mt-5 max-w-md text-base leading-relaxed text-white/95 md:text-lg">
-            From the first strand of garland to the last guest by the fire, make your fireplace the heart of the holidays.
-          </p>
-          <div className="mt-7 flex flex-wrap items-center gap-3">
-            <Link
-              href="/booking"
-              className="bg-[color:var(--accent)] text-white hover:bg-[color:var(--accent-dark)] px-8 py-3.5 rounded-full font-medium tracking-wide transition-colors"
+      <section className="bg-[#241a15] text-white">
+        <div className="mx-auto grid max-w-[100rem] items-center lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+          <div className="relative aspect-[5/4] w-full lg:col-start-2 lg:row-start-1">
+            <Image
+              src="/hero-holiday-mantel.webp"
+              alt="California Mantel & Fireplace’s Manly precast mantel with evergreen garland, holiday lights, and a burgundy bow"
+              fill
+              className="object-contain"
+              sizes="(min-width: 1600px) 960px, (min-width: 1024px) 60vw, 100vw"
+              preload
+            />
+          </div>
+          <div className="px-6 py-10 sm:px-10 lg:col-start-1 lg:row-start-1 lg:px-12 xl:px-16">
+            <p className="mb-4 text-sm uppercase tracking-[0.2em] text-[#f4d8ae]">
+              Holiday at California Mantel &amp; Fireplace
+            </p>
+            <h1
+              className="text-4xl font-medium leading-[1.08] tracking-tight sm:text-5xl xl:text-6xl"
+              style={{ fontFamily: "var(--font-playfair)" }}
             >
-              Book a Showroom Consultation
-            </Link>
+              Gather around the fire.
+            </h1>
+            <p className="mt-5 max-w-md text-base leading-relaxed text-white/90 md:text-lg">
+              From the first strand of garland to the last guest by the fire, the Manly mantel sets the scene for the holidays.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Link
+                href="/mantels/p/manly"
+                className="rounded-full bg-[#f4d8ae] px-6 py-3 font-medium text-[#241a15] transition-colors hover:bg-[#ffe9cb]"
+              >
+                Explore the Manly Mantel
+              </Link>
+              <Link
+                href="/booking"
+                className="rounded-full border border-white/70 px-6 py-3 font-medium text-white transition-colors hover:bg-white hover:text-[#241a15]"
+              >
+                Book a Showroom Consultation
+              </Link>
+            </div>
             <Link
-              href="/mantels"
-              className="border border-white/70 text-white hover:bg-white hover:text-[color:var(--ink)] px-8 py-3.5 rounded-full font-medium tracking-wide transition-colors"
+              href="/instant-estimate"
+              className="mt-6 inline-block text-sm text-white/80 underline decoration-white/40 underline-offset-4 transition-colors hover:text-white"
             >
-              Explore the Collection
+              Get a Guided Estimate
             </Link>
           </div>
-          <Link
-            href="/instant-estimate"
-            className="mt-6 inline-block text-white/70 hover:text-white text-sm underline decoration-white/30 underline-offset-4 transition-colors"
-          >
-            Prefer to start with a project estimate? Get a Guided Estimate →
-          </Link>
         </div>
       </section>
 
