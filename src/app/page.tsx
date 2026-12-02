@@ -126,13 +126,42 @@ function Stars({ rating }: { rating: number }) {
   );
 }
 
+function InstallationPhotoStrip({
+  label,
+  photos,
+}: {
+  label: string;
+  photos: { src: string; alt: string; caption?: string }[];
+}) {
+  return (
+    <div className="min-w-0">
+      <p className="mb-2 text-sm">Scroll or swipe to see more photos</p>
+      <div
+        role="region"
+        aria-label={label}
+        tabIndex={0}
+        className="flex snap-x snap-mandatory gap-3 overflow-x-auto rounded-sm pb-3 focus-visible:outline-2 focus-visible:outline-offset-4"
+      >
+        {photos.map(({ src, alt, caption }) => (
+          <figure key={src} className="w-[84%] shrink-0 snap-start sm:w-[72%]">
+            <div className="relative aspect-[4/3] bg-black/10">
+              <Image src={src} alt={alt} fill className="object-contain" sizes="(min-width: 1024px) 36vw, 85vw" />
+            </div>
+            {caption && <figcaption className="pt-2 text-sm">{caption}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function HomePage() {
   return (
     <>
       <JsonLd data={organizationSchema()} />
       {/* Holiday homepage hero */}
       <section className="bg-[#f9f5ed] text-[color:var(--ink)]">
-        <div className="relative aspect-video max-h-[72svh] min-h-64 bg-[#241a15]">
+        <div className="relative h-[clamp(16rem,56.25vw,72svh)] w-full bg-[#241a15]">
           <Image
             src="/hero-holiday-mantel.webp"
             alt="The Manly mantel framed by lighted evergreen garland in a California living room at dusk"
@@ -144,8 +173,8 @@ export default function HomePage() {
         </div>
         <div className="mx-auto max-w-4xl px-6 py-12 text-center sm:py-16">
           <h1
-            className="text-4xl font-medium leading-tight tracking-tight sm:text-5xl lg:text-6xl"
-            style={{ fontFamily: "var(--font-playfair)" }}
+            className="text-4xl font-normal italic leading-tight text-[#563a32] sm:text-5xl lg:text-6xl"
+            style={{ fontFamily: "Georgia, serif" }}
           >
             Home for the holidays.
           </h1>
@@ -215,30 +244,7 @@ export default function HomePage() {
               </Link>
             </p>
           </div>
-          <div className="grid grid-cols-2 gap-4">
-            {featuredInstallationImages.map((image, index) => (
-              <div
-                key={image.src}
-                className={`relative overflow-hidden bg-black/20 ${
-                  index === 0 ? "col-span-2 aspect-[16/10]" : "aspect-[4/3]"
-                }`}
-              >
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  fill
-                  sizes={index === 0 ? "(min-width: 1024px) 46vw, 100vw" : "(min-width: 1024px) 22vw, 50vw"}
-                  className={`object-cover ${
-                    index % 2 === 0 ? "animate-promo-pan-a" : "animate-promo-pan-b"
-                  }`}
-                  style={{ animationDelay: `${index * 1.7}s` }}
-                />
-                <div className={`pointer-events-none absolute inset-0 bg-gradient-to-tr from-black/12 via-transparent to-white/8 ${
-                  index === 0 ? "animate-promo-hover" : ""
-                }`} />
-              </div>
-            ))}
-          </div>
+          <InstallationPhotoStrip label="Heat & Glo insert photos" photos={featuredInstallationImages} />
         </div>
       </section>
 
@@ -278,41 +284,26 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-4">
-            <div className="group relative row-span-2 overflow-hidden bg-[color:var(--sand)]">
-              <Image
-                src="/projects/featured/woomera-paint-grade-palos-verdes/after-detail.jpg"
-                alt="Side-profile view of the finished Woomera mantel in paint grade, Palos Verdes Peninsula"
-                fill
-                className="object-cover group-hover:scale-[1.04] transition-transform duration-700 ease-out"
-                sizes="(min-width: 1024px) 24vw, 50vw"
-              />
-            </div>
-            <div className="group relative aspect-[4/3] overflow-hidden bg-[color:var(--sand)]">
-              <Image
-                src="/projects/featured/woomera-paint-grade-palos-verdes/before.jpg"
-                alt="Dated brick fireplace before the Woomera mantel and Heat & Glo Supreme 35 install in Palos Verdes Peninsula"
-                fill
-                className="object-cover group-hover:scale-[1.04] transition-transform duration-700 ease-out"
-                sizes="(min-width: 1024px) 24vw, 50vw"
-              />
-              <span className="absolute top-3 left-3 bg-[color:var(--ink)]/80 text-white text-[10px] uppercase tracking-widest px-2.5 py-1">
-                Before
-              </span>
-            </div>
-            <div className="group relative aspect-[4/3] overflow-hidden bg-[color:var(--sand)]">
-              <Image
-                src="/projects/featured/woomera-paint-grade-palos-verdes/after.jpg"
-                alt="Finished Woomera mantel in paint grade with a Heat & Glo Supreme 35 direct vent gas insert in Palos Verdes Peninsula"
-                fill
-                className="object-cover group-hover:scale-[1.04] transition-transform duration-700 ease-out"
-                sizes="(min-width: 1024px) 24vw, 50vw"
-              />
-              <span className="absolute top-3 left-3 bg-[color:var(--accent)]/90 text-white text-[10px] uppercase tracking-widest px-2.5 py-1">
-                After
-              </span>
-            </div>
-          </div>
+          <InstallationPhotoStrip
+            label="Palos Verdes installation photos"
+            photos={[
+              {
+                src: "/projects/featured/woomera-paint-grade-palos-verdes/after.jpg",
+                alt: "Finished Woomera mantel and gas fireplace insert",
+                caption: "After",
+              },
+              {
+                src: "/projects/featured/woomera-paint-grade-palos-verdes/before.jpg",
+                alt: "Brick fireplace before the Woomera installation",
+                caption: "Before",
+              },
+              {
+                src: "/projects/featured/woomera-paint-grade-palos-verdes/after-detail.jpg",
+                alt: "Side profile of the finished Woomera mantel",
+                caption: "Mantel detail",
+              },
+            ]}
+          />
         </div>
       </section>
 
