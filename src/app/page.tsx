@@ -1,3 +1,4 @@
+import InstallationPhotoCarousel from "@/components/InstallationPhotoCarousel";
 import Link from "next/link";
 import Image from "next/image";
 import ZoomableImage from "@/components/ZoomableImage";
@@ -96,7 +97,7 @@ const featuredInstallationImages = [
     src: "/promotions/hht-fall/supremex-35-tranquil-greige-oak-firescreen-room.jpg",
     alt: "Heat & Glo SupremeX 35 gas insert with Tranquil Greige panels and oak logs in a living room",
   },
-];
+] as const;
 
 // Google Business Profile ratings per showroom (kept in sync with our GBP listings).
 const reviews = [
@@ -123,35 +124,6 @@ function Stars({ rating }: { rating: number }) {
         </svg>
       ))}
     </span>
-  );
-}
-
-function InstallationPhotoStrip({
-  label,
-  photos,
-}: {
-  label: string;
-  photos: { src: string; alt: string; caption?: string }[];
-}) {
-  return (
-    <div className="min-w-0">
-      <p className="mb-2 text-sm">Scroll or swipe to see more photos</p>
-      <div
-        role="region"
-        aria-label={label}
-        tabIndex={0}
-        className="flex snap-x snap-mandatory gap-3 overflow-x-auto rounded-sm pb-3 focus-visible:outline-2 focus-visible:outline-offset-4"
-      >
-        {photos.map(({ src, alt, caption }) => (
-          <figure key={src} className="w-[84%] shrink-0 snap-start sm:w-[72%]">
-            <div className="relative aspect-[4/3] bg-black/10">
-              <Image src={src} alt={alt} fill className="object-contain" sizes="(min-width: 1024px) 36vw, 85vw" />
-            </div>
-            {caption && <figcaption className="pt-2 text-sm">{caption}</figcaption>}
-          </figure>
-        ))}
-      </div>
-    </div>
   );
 }
 
@@ -244,7 +216,7 @@ export default function HomePage() {
               </Link>
             </p>
           </div>
-          <InstallationPhotoStrip label="Heat & Glo insert photos" photos={featuredInstallationImages} />
+          <InstallationPhotoCarousel label="Heat & Glo insert photos" photos={featuredInstallationImages} />
         </div>
       </section>
 
@@ -284,7 +256,7 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <InstallationPhotoStrip
+          <InstallationPhotoCarousel
             label="Palos Verdes installation photos"
             photos={[
               {
