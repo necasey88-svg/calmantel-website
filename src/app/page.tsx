@@ -79,7 +79,7 @@ const brands = [
   { name: "Superior by IHP", logo: "/brands/superior.svg", href: "/fireplaces" },
 ];
 
-const hhtFallPromoImages = [
+const featuredInstallationImages = [
   {
     src: "/promotions/hht-fall/supremex-35-black-glass-birch-ironage-room.jpg",
     alt: "Heat & Glo SupremeX 35 gas insert in a light wood slat fireplace surround",
@@ -130,31 +130,31 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={organizationSchema()} />
-      {/* Hero — architectural, editorial */}
-      <section className="relative text-white overflow-hidden min-h-[92vh] flex items-end">
+      {/* Holiday homepage hero */}
+      <section className="relative isolate flex min-h-[min(760px,92svh)] items-end overflow-hidden bg-[#261b15] text-white">
         <Image
-          src="/hero-bolte-fv41.png"
-          alt="Bolte FV41 gas fireplace with a custom precast mantel as the focal point of a light-filled living room"
+          src="/hero-holiday-mantel.webp"
+          alt="An ivory mantel dressed with evergreen garland, warm lights, and stockings above a glowing fireplace"
           fill
-          className="object-cover object-center"
-          priority
+          className="object-cover object-[60%_center] md:object-center"
+          sizes="100vw"
+          preload
         />
-        {/* scrim biased to bottom-left where the text sits, keeping the upper-right airy */}
-        <div className="absolute inset-0 bg-gradient-to-tr from-black/75 via-black/30 to-transparent" />
-        <div className="relative w-full max-w-7xl mx-auto px-6 lg:px-8 pb-20 md:pb-28">
-          <p className="uppercase tracking-[0.28em] text-white/75 text-xs md:text-sm mb-6">
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent md:bg-gradient-to-tr" />
+        <div className="relative w-full max-w-7xl mx-auto px-6 pb-10 pt-44 sm:pb-14 md:pb-20 lg:px-8">
+          <p className="uppercase tracking-[0.28em] text-[#f4d8ae] text-sm mb-4">
             Mantels Manufactured in California · Since 1987
           </p>
           <h1
-            className="text-4xl md:text-6xl font-medium max-w-4xl leading-[1.08] tracking-tight"
+            className="text-5xl md:text-7xl font-medium max-w-2xl leading-[1.08] tracking-tight"
             style={{ fontFamily: "var(--font-playfair)" }}
           >
-            California&apos;s Premier Mantel Manufacturer &amp; Fireplace Design Showroom
+            Gather around the fire.
           </h1>
-          <p className="mt-6 text-white/85 uppercase tracking-[0.18em] text-sm md:text-base">
-            Custom Mantels &nbsp;·&nbsp; Fireplace Systems &nbsp;·&nbsp; Masonry &nbsp;·&nbsp; Installation
+          <p className="mt-5 max-w-md text-base leading-relaxed text-white/95 md:text-lg">
+            From the first strand of garland to the last guest by the fire, make your fireplace the heart of the holidays.
           </p>
-          <div className="mt-10 flex flex-wrap items-center gap-4">
+          <div className="mt-7 flex flex-wrap items-center gap-3">
             <Link
               href="/booking"
               className="bg-[color:var(--accent)] text-white hover:bg-[color:var(--accent-dark)] px-8 py-3.5 rounded-full font-medium tracking-wide transition-colors"
@@ -177,32 +177,28 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* HHT fall promotion featured product */}
+      {/* Featured fireplace installation */}
       <section className="border-b border-[color:var(--sand-deep)] bg-[#2F2924] text-white">
         <div className="mx-auto grid max-w-7xl gap-10 px-6 py-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:px-8 lg:py-16">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#F0C676]">
-              Fall Promotion
+              Featured Installation
             </p>
             <h2
               className="mt-4 text-3xl font-medium leading-tight md:text-5xl"
               style={{ fontFamily: "var(--font-playfair)" }}
             >
-              Make Room for Cozy.
+              A new hearth in Palos Verdes.
             </h2>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/78 md:text-lg">
-              From September 21 through October 23, save up to $400 on qualifying Heat &amp; Glo gas inserts.
-              Discover inserts designed to bring effortless warmth, inviting style, and cozy nights home.
-            </p>
-            <p className="mt-4 text-sm uppercase tracking-[0.22em] text-white/58">
-              Find your favorite for the season at one of our designer showrooms
+              See how a Woomera mantel and a Heat &amp; Glo gas insert transformed this Palos Verdes Peninsula fireplace.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
                 href="/fireplaces/gas-inserts"
                 className="inline-flex items-center justify-center bg-[color:var(--accent)] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[color:var(--accent-dark)]"
               >
-                Explore Heat &amp; Glo Inserts →
+                Explore Heat &amp; Glo Inserts
               </Link>
               <Link
                 href="/contact"
@@ -222,7 +218,7 @@ export default function HomePage() {
             </p>
           </div>
           <div className="grid grid-cols-2 gap-4">
-            {hhtFallPromoImages.map((image, index) => (
+            {featuredInstallationImages.map((image, index) => (
               <div
                 key={image.src}
                 className={`relative overflow-hidden bg-black/20 ${
