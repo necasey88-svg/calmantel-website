@@ -2,6 +2,7 @@ import { business, showrooms, getHolidayHoursLines, isHolidayNoticeActive, THANK
 import { mantelProducts } from "@/lib/mantel-products-data";
 import { fireplaceCategories } from "@/lib/fireplaces-data";
 import { showroomInventory } from "@/lib/showroom-inventory";
+import { clearanceInStockModelCount } from "@/lib/overstock-data";
 
 // Server-only: builds the grounding context injected into the chat system
 // prompt. Kept out of client bundles by only being imported from the API
@@ -92,7 +93,7 @@ ${showroomLines}${holidayNote}
 
 CURRENT PROMOTIONS (featured on the homepage right now — mention when relevant, e.g. if a customer asks about deals, gas inserts, or what's new):
 - Heat & Glo Gas Inserts for Fall: September 21 through October 23, save up to $400 on qualifying Heat & Glo gas insert upgrades (converting an existing fireplace opening) — Cosmo, Escape, Supreme, SupremeX, and Provident qualify. Selected around the customer's firebox, finish, and room. The SupremeX 35 photos on the homepage are the visual for this promo, not a limited product — the discount covers the qualifying Heat & Glo insert lineup broadly, not just the SupremeX 35. Available through the Anaheim, Dublin, and Sacramento showrooms. Point interested customers to /fireplaces/gas-inserts to browse, or /contact to talk with a product specialist.
-- Warehouse Clearance: limited-quantity, pickup-only overstock inventory (119 in-stock models as of the current sitewide header banner) at the Anaheim and Sacramento showrooms — separate from the Heat & Glo fall promo above.
+- Warehouse Clearance: limited-quantity, pickup-only overstock inventory (${clearanceInStockModelCount} in-stock models right now) at the Anaheim and Sacramento showrooms — separate from the Heat & Glo fall promo above.
 
 WHAT WE DO:
 - Manufacture custom fireplace mantels (precast concrete and wood surrounds) — contemporary, traditional, and beam styles, made in California.

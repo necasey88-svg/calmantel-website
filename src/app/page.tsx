@@ -1,5 +1,6 @@
 import InstallationPhotoCarousel from "@/components/InstallationPhotoCarousel";
 import Link from "next/link";
+import { clearanceInStockModelCount } from "@/lib/overstock-data";
 import Image from "next/image";
 import ZoomableImage from "@/components/ZoomableImage";
 import MantelSearch from "@/components/MantelSearch";
@@ -619,7 +620,7 @@ export default function HomePage() {
               Anaheim &amp; Sacramento Warehouse Clearance
             </p>
             <p className="mt-1.5 text-sm leading-relaxed text-white/80 md:text-base">
-              119 in-stock fireplace models at limited quantities — gas, electric, luxury linear, outdoor, and wood-burning units from leading brands.
+              {clearanceInStockModelCount} in-stock fireplace models at limited quantities — gas, electric, luxury linear, outdoor, and wood-burning units from leading brands.
             </p>
           </div>
           <Link
