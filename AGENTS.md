@@ -50,9 +50,12 @@ seasonal featured-product slot right after the hero — swap its copy/images/CTA
 when the promoted product changes, using `public/promotions/<promo-slug>/`
 for photos. The Warehouse Clearance promo used to occupy that top slot; it's
 now relocated further down (just above the Instant-Estimate CTA) so both
-promotions stay live at once. The persistent "Warehouse Clearance: 119
+promotions stay live at once. The persistent "Warehouse Clearance: N
 In-Stock Models" bar in `src/components/Header.tsx` is a separate, sitewide,
-always-on element — unaffected by either promo section above.
+always-on element — unaffected by either promo section above. N is computed
+(never hardcode it): all clearance counts — header, homepage promo, the
+/fireplaces/overstock stats and the chat knowledge — derive from
+`src/lib/overstock-data.ts` (models with quantity > 0). Edit quantities there.
 
 ## Data conventions (`src/lib/mantel-products-data.ts`)
 - Every product has a `slug`. Product photo convention: `image: "/mantels/<slug>.png"`
