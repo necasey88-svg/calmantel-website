@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { showrooms } from "@/lib/business-data";
 
 type MenuLink = {
   label: string;
@@ -188,6 +189,19 @@ export default function Header({ clearanceModelCount }: { clearanceModelCount: n
   const [mantelsOpen, setMantelsOpen] = useState(false);
   const [fireplaceOpen, setFireplaceOpen] = useState(false);
   const [masonryOpen, setMasonryOpen] = useState(false);
+  const [callMenuOpen, setCallMenuOpen] = useState(false);
+  const callMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!callMenuOpen) return;
+    function handleOutsideClick(event: MouseEvent) {
+      if (callMenuRef.current && !callMenuRef.current.contains(event.target as Node)) {
+        setCallMenuOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleOutsideClick);
+    return () => document.removeEventListener("mousedown", handleOutsideClick);
+  }, [callMenuOpen]);
 
   return (
     <header className="bg-[#F9F7F3]/95 backdrop-blur sticky top-0 z-50 border-b border-[color:var(--sand-deep)]">
@@ -283,19 +297,61 @@ export default function Header({ clearanceModelCount }: { clearanceModelCount: n
             </Link>
           </div>
 
-          <button
-            className="md:hidden p-2 text-gray-700"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle menu"
-          >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              {mobileOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+          <div className="flex items-center gap-1 md:hidden">
+            <div ref={callMenuRef} className="relative">
+              <button
+                className="p-2 text-gray-700"
+                onClick={() => setCallMenuOpen((open) => !open)}
+                aria-label="Call a showroom"
+                aria-expanded={callMenuOpen}
+                aria-haspopup="true"
+              >
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1.75}
+                    d="M3 5.5C3 4.12 4.12 3 5.5 3H8l1.5 4.5-2 1.5a11.5 11.5 0 005.5 5.5l1.5-2L18.5 14v2.5c0 1.38-1.12 2.5-2.5 2.5h-.5C8.6 19 3 13.4 3 6.5v-1z"
+                  />
+                </svg>
+              </button>
+              {callMenuOpen && (
+                <div
+                  className="absolute right-0 top-full mt-2 w-60 border border-[color:var(--sand-deep)] bg-[#F9F7F3] py-2 shadow-xl z-50"
+                  role="menu"
+                >
+                  <p className="px-4 pb-2 text-[10px] uppercase tracking-[0.2em] text-[color:var(--ink)]/45">
+                    Call a Showroom
+                  </p>
+                  {showrooms.map((showroom) => (
+                    <a
+                      key={showroom.slug}
+                      href={`tel:${showroom.tel}`}
+                      className="block px-4 py-2 text-sm text-[color:var(--ink)]/80 hover:bg-[color:var(--sand)] hover:text-[color:var(--ink)]"
+                      onClick={() => setCallMenuOpen(false)}
+                      role="menuitem"
+                    >
+                      <span className="block font-medium">{showroom.city}</span>
+                      <span className="block text-[color:var(--accent)]">{showroom.phone}</span>
+                    </a>
+                  ))}
+                </div>
               )}
-            </svg>
-          </button>
+            </div>
+            <button
+              className="p-2 text-gray-700"
+              onClick={() => setMobileOpen(!mobileOpen)}
+              aria-label="Toggle menu"
+            >
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                {mobileOpen ? (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                ) : (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                )}
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
 
