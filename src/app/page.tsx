@@ -132,45 +132,51 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={organizationSchema()} />
-      {/* Holiday homepage hero */}
-      <section className="bg-[#f9f5ed] text-[color:var(--ink)]">
-        <div className="relative h-[clamp(16rem,56.25vw,72svh)] w-full bg-[#241a15]">
+      {/* Holiday homepage hero — on lg+ screens (1024px and up, covering the
+          1280/1366/1440 laptop breakpoints) the copy overlays the photo
+          directly so the headline and primary /booking CTA both land above
+          the fold at common laptop viewport heights (720/768/900px) without
+          scrolling. Below lg the original stacked layout (photo, then copy
+          underneath) is unchanged. */}
+      <section className="relative bg-[#f9f5ed] text-[color:var(--ink)] lg:h-[clamp(26rem,80vh,38rem)] lg:overflow-hidden lg:bg-[#241a15]">
+        <div className="relative h-[clamp(16rem,56.25vw,72svh)] w-full bg-[#241a15] lg:absolute lg:inset-0 lg:h-full">
           <Image
             src="/hero-holiday-mantel.webp"
             alt="The Manly mantel framed by lighted evergreen garland in a California living room at dusk"
             fill
-            className="object-cover object-[60%_center]"
+            className="object-cover object-[60%_center] lg:object-[68%_center]"
             sizes="100vw"
             preload
           />
+          <div className="hidden lg:block absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/10" />
         </div>
-        <div className="mx-auto max-w-4xl px-6 py-12 text-center sm:py-16">
+        <div className="relative z-10 mx-auto max-w-4xl px-6 py-12 text-center sm:py-16 lg:absolute lg:inset-0 lg:flex lg:flex-col lg:items-center lg:justify-center lg:px-8 lg:py-0">
           <h1
-            className="text-4xl font-normal italic leading-tight text-[#563a32] sm:text-5xl lg:text-6xl"
+            className="text-4xl font-normal italic leading-tight text-[#563a32] sm:text-5xl lg:text-5xl lg:text-white"
             style={{ fontFamily: "Georgia, serif" }}
           >
             Home for the holidays.
           </h1>
-          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed md:text-lg">
+          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed md:text-lg lg:text-white/90">
             An evergreen garland, a glowing fire, and the Manly mantel at the center of it all.
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
             <Link
-              href="/mantels/p/manly"
+              href="/booking"
               className="rounded-full bg-[#344539] px-6 py-3 font-medium text-white transition-colors hover:bg-[#26362b]"
             >
-              Explore the Manly Mantel
+              Book a Showroom Consultation
             </Link>
             <Link
-              href="/booking"
-              className="rounded-full border border-[#344539] px-6 py-3 font-medium text-[#26362b] transition-colors hover:bg-[#e8e9df]"
+              href="/mantels/p/manly"
+              className="rounded-full border border-[#344539] px-6 py-3 font-medium text-[#26362b] transition-colors hover:bg-[#e8e9df] lg:border-white lg:text-white lg:hover:bg-white/15"
             >
-              Book a Showroom Consultation
+              Explore the Manly Mantel
             </Link>
           </div>
           <Link
             href="/instant-estimate"
-            className="mt-5 inline-block text-sm underline underline-offset-4 hover:text-[#344539]"
+            className="mt-5 inline-block text-sm underline underline-offset-4 hover:text-[#344539] lg:text-white/80 lg:hover:text-white"
           >
             Get a Guided Estimate
           </Link>
