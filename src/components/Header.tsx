@@ -301,10 +301,15 @@ export default function Header({ clearanceModelCount }: { clearanceModelCount: n
             <div ref={callMenuRef} className="relative">
               <button
                 className="p-2 text-gray-700"
-                onClick={() => setCallMenuOpen((open) => !open)}
+                onClick={() =>
+                  setCallMenuOpen((open) => {
+                    const next = !open;
+                    if (next) setMobileOpen(false);
+                    return next;
+                  })
+                }
                 aria-label="Call a showroom"
                 aria-expanded={callMenuOpen}
-                aria-haspopup="true"
               >
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
@@ -316,10 +321,7 @@ export default function Header({ clearanceModelCount }: { clearanceModelCount: n
                 </svg>
               </button>
               {callMenuOpen && (
-                <div
-                  className="absolute right-0 top-full mt-2 w-60 border border-[color:var(--sand-deep)] bg-[#F9F7F3] py-2 shadow-xl z-50"
-                  role="menu"
-                >
+                <div className="absolute right-0 top-full mt-2 w-60 border border-[color:var(--sand-deep)] bg-[#F9F7F3] py-2 shadow-xl z-50">
                   <p className="px-4 pb-2 text-[10px] uppercase tracking-[0.2em] text-[color:var(--ink)]/45">
                     Call a Showroom
                   </p>
@@ -329,7 +331,6 @@ export default function Header({ clearanceModelCount }: { clearanceModelCount: n
                       href={`tel:${showroom.tel}`}
                       className="block px-4 py-2 text-sm text-[color:var(--ink)]/80 hover:bg-[color:var(--sand)] hover:text-[color:var(--ink)]"
                       onClick={() => setCallMenuOpen(false)}
-                      role="menuitem"
                     >
                       <span className="block font-medium">{showroom.city}</span>
                       <span className="block text-[color:var(--accent)]">{showroom.phone}</span>
@@ -340,7 +341,13 @@ export default function Header({ clearanceModelCount }: { clearanceModelCount: n
             </div>
             <button
               className="p-2 text-gray-700"
-              onClick={() => setMobileOpen(!mobileOpen)}
+              onClick={() =>
+                setMobileOpen((open) => {
+                  const next = !open;
+                  if (next) setCallMenuOpen(false);
+                  return next;
+                })
+              }
               aria-label="Toggle menu"
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
