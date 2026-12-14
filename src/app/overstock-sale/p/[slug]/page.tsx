@@ -4,6 +4,7 @@ import Image from "next/image";
 import { getOverstockProduct, overstockProducts } from "@/lib/mantel-products-data";
 
 import EditorialPageHero from "@/components/EditorialPageHero";
+import CadDownloadLink from "@/components/CadDownloadLink";
 export function generateStaticParams() {
   return overstockProducts.map((p) => ({ slug: p.slug }));
 }
@@ -89,16 +90,7 @@ export default async function OverstockProductPage({ params }: { params: Promise
             </div>
 
             {product.cadPdf && (
-              <a
-                href={product.cadPdf}
-                download
-                className="inline-flex items-center gap-2 mt-4 text-sm text-stone-500 hover:text-[color:var(--accent)] transition-colors"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                </svg>
-                Download CAD Drawing (PDF)
-              </a>
+              <CadDownloadLink cadPdf={product.cadPdf} productName={product.name} />
             )}
           </div>
         </div>
