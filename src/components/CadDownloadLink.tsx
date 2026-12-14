@@ -27,7 +27,7 @@ export default function CadDownloadLink({ cadPdf, productName }: CadDownloadLink
         Download CAD Drawing (PDF)
       </a>
       <Link
-        href={`/contact?topic=trade&product=${encodeURIComponent(productName)}`}
+        href={`/contact?topic=trade&product=${encodeURIComponent(productName)}#contact-form`}
         onClick={() => trackEvent("cad_trade_cta_click", { product_name: productName })}
         className="block mt-1.5 text-sm text-[color:var(--accent)] font-medium hover:text-[color:var(--accent-dark)] hover:underline transition-colors"
       >

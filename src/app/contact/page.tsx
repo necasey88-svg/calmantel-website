@@ -170,6 +170,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
             </>
           )}
           <ContactForm
+            key={`${topic ?? "default"}:${productParam ?? ""}`}
             defaultSubject={
               isDublinVisitRequest
                 ? "Dublin showroom visit request"
