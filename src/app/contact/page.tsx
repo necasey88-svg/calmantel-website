@@ -125,7 +125,9 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
         </div>
 
         {/* Quick contact form */}
-        <div id="contact-form" className="bg-[#F9F7F3] p-8 sm:p-10 max-w-2xl mx-auto">
+        {/* scroll-mt accounts for the sticky header (clearance bar + nav) so a
+            #contact-form jump (e.g. from the trade CTA) doesn't land underneath it. */}
+        <div id="contact-form" className="bg-[#F9F7F3] p-8 sm:p-10 max-w-2xl mx-auto scroll-mt-32">
           {isDublinVisitRequest ? (
             <>
               <h2
