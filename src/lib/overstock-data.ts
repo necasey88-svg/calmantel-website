@@ -715,7 +715,7 @@ const sacramentoFireplaces: Omit<OverstockFireplace, "location">[] = [
   },
   {
     manufacturer: "Napoleon",
-    name: 'Napoleon 48" Linear Patioflame Burner Kit',
+    name: '48" Linear Patioflame Burner Kit',
     sku: "GPFL48MHP",
     image: "/overstock/gpfl48mhp.jpg",
     quantity: 1,
