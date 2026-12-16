@@ -1298,6 +1298,7 @@ const anaheimFireplaces: AnaheimInventoryItem[] = [
     manufacturer: "HPC",
     name: 'TOR-PENTA18 Outdoor Burner',
     sku: "TOR-PENTA18-NG/120VAC",
+    image: "/overstock/tor-penta18ei.jpg",
     quantity: 1,
     category: "Outdoor",
     configuration: "Outdoor penta burner",
