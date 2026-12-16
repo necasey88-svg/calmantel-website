@@ -46,13 +46,18 @@ const showrooms = [
 ];
 
 type ContactPageProps = {
-  searchParams: Promise<{ topic?: string | string[] }>;
+  searchParams: Promise<{ topic?: string | string[]; product?: string | string[] }>;
 };
 
 export default async function ContactPage({ searchParams }: ContactPageProps) {
   const params = await searchParams;
   const topic = Array.isArray(params.topic) ? params.topic[0] : params.topic;
+  const productParam = Array.isArray(params.product) ? params.product[0] : params.product;
   const isDublinVisitRequest = topic === "dublin-visit";
+  // CAD drawing pages link here as `/contact?topic=trade&product=<name>` so a
+  // designer/builder who downloaded a CAD file can reach a rep for trade
+  // pricing without us needing a standalone trade/wholesale page yet.
+  const isTradeRequest = topic === "trade";
 
   return (
     <>
@@ -120,7 +125,9 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
         </div>
 
         {/* Quick contact form */}
-        <div id="contact-form" className="bg-[#F9F7F3] p-8 sm:p-10 max-w-2xl mx-auto">
+        {/* scroll-mt accounts for the sticky header (clearance bar + nav) so a
+            #contact-form jump (e.g. from the trade CTA) doesn't land underneath it. */}
+        <div id="contact-form" className="bg-[#F9F7F3] p-8 sm:p-10 max-w-2xl mx-auto scroll-mt-32">
           {isDublinVisitRequest ? (
             <>
               <h2
@@ -138,6 +145,19 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                 .
               </p>
             </>
+          ) : isTradeRequest ? (
+            <>
+              <h2
+                className="text-2xl font-medium text-stone-900 mb-2"
+                style={{ fontFamily: "var(--font-playfair)" }}
+              >
+                Trade & designer pricing
+              </h2>
+              <p className="text-stone-500 mb-6">
+                Tell us about your project{productParam ? ` — including the ${productParam} mantel` : ""}{" "}
+                and a sales rep will follow up with trade pricing and lead times.
+              </p>
+            </>
           ) : (
             <>
               <h2
@@ -152,8 +172,21 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
             </>
           )}
           <ContactForm
-            defaultSubject={isDublinVisitRequest ? "Dublin showroom visit request" : undefined}
-            defaultMessage={isDublinVisitRequest ? "Dublin showroom visit request — " : undefined}
+            key={`${topic ?? "default"}:${productParam ?? ""}`}
+            defaultSubject={
+              isDublinVisitRequest
+                ? "Dublin showroom visit request"
+                : isTradeRequest
+                ? "Trade / Designer Pricing Request"
+                : undefined
+            }
+            defaultMessage={
+              isDublinVisitRequest
+                ? "Dublin showroom visit request — "
+                : isTradeRequest
+                ? `Trade/designer pricing request${productParam ? ` — ${productParam} mantel` : ""} — `
+                : undefined
+            }
             showPreferredDates={isDublinVisitRequest}
           />
         </div>
