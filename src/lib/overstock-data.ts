@@ -715,14 +715,14 @@ const sacramentoFireplaces: Omit<OverstockFireplace, "location">[] = [
   },
   {
     manufacturer: "Napoleon",
-    name: 'Galaxy 48" Outdoor Linear Fireplace',
+    name: 'Napoleon 48" Linear Patioflame Burner Kit',
     sku: "GPFL48MHP",
     image: "/overstock/gpfl48mhp.jpg",
     quantity: 1,
     category: "Outdoor",
-    configuration: "Outdoor front-facing linear",
+    configuration: "Outdoor burner kit",
     fuel: "Propane",
-    details: "A 48-inch Galaxy outdoor linear fireplace with a modern glass ember bed and weather-resistant construction.",
+    details: "Napoleon Patioflame burner kit with a Topaz glass ember bed. This unique kit allows you to install a beautiful ribbon of flame into a custom base that suits your outdoor living space completely.",
   },
   {
     manufacturer: "Napoleon",
