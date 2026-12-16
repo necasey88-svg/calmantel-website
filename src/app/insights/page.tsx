@@ -51,16 +51,6 @@ const posts = [
     image: "/brands/ortal/room-mountain-cabin.jpg",
   },
   {
-    slug: "5-fireplace-design-trends-for-california-homes",
-    title: "5 Fireplace Design Trends for California Homes",
-    excerpt:
-      "From minimalist linear designs and bold stone surrounds to eco-friendly electric and ventless options — what's hot in California right now.",
-    date: "October 1, 2025",
-    author: "April Anne Abundo",
-    category: "Design Trends",
-    image: "/brands/ortal/room-boho.jpg",
-  },
-  {
     slug: "gas-vs-wood-fireplaces",
     title: "Gas vs. Wood Fireplaces: Which One Is Right for Your Home?",
     excerpt:

@@ -65,3 +65,49 @@ body {
   .animate-promo-pan-b,
   .animate-promo-hover { animation: none; }
 }
+
+/* ---------------------------------------------------------------------------
+   Christmas 2026 seasonal theme (homepage + /mantels pages).
+   Driven by src/components/ChristmasTheme.tsx; self-expires on the visitor's
+   clock via src/lib/holiday-season.ts.
+--------------------------------------------------------------------------- */
+.christmas-ribbon {
+  /* Deep evergreen + velvet-bow burgundy, matched to the holiday hero photo */
+  background:
+    radial-gradient(circle at 18% 50%, rgba(231, 199, 127, 0.12), transparent 42%),
+    radial-gradient(circle at 82% 50%, rgba(231, 199, 127, 0.12), transparent 42%),
+    #344539;
+  box-shadow: inset 0 -2px 0 #6b1f26;
+}
+
+.christmas-snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 45;
+}
+.christmas-snow span {
+  position: absolute;
+  top: -10px;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 0 2px rgba(80, 70, 60, 0.35);
+  animation-name: christmas-snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes christmas-snowfall {
+  0% { transform: translate3d(0, -10px, 0); }
+  100% { transform: translate3d(var(--drift, 0px), 105vh, 0); }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-snow { display: none; }
+}
+
+/* Small festive touch on themed pages: brass accent hovers to holiday burgundy. */
+html[data-season="christmas"] {
+  --accent-dark: #6b1f26;
+}

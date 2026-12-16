@@ -2,10 +2,13 @@ import type { Metadata } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+import { clearanceInStockModelCount } from "@/lib/overstock-data";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import AnalyticsEvents from "@/components/AnalyticsEvents";
 import ChatWidget from "@/components/ChatWidget";
+import HolidayHoursBanner from "@/components/HolidayHoursBanner";
+import ChristmasTheme from "@/components/ChristmasTheme";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
@@ -90,13 +93,6 @@ export default function RootLayout({
           src="//cdn.callrail.com/companies/736627927/dec286ffc96a36928e01/12/swap.js"
           strategy="afterInteractive"
         />
-        {/* LocaliQ / ReachLocal capture script for paid-search attribution.
-            Natalie still has active paid budget with LocaliQ (2026-10-19) —
-            leave this in place until she has it removed on her end. */}
-        <Script
-          src="//cdn.rlets.com/capture_static/mms/mms.js"
-          strategy="afterInteractive"
-        />
         {/* Pinterest tag (ID carried over from the legacy GTM container) */}
         <Script id="pinterest-tag" strategy="afterInteractive">
           {`
@@ -113,7 +109,10 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen flex flex-col font-[var(--font-inter)]">
         <AnalyticsEvents />
-        <Header />
+        <HolidayHoursBanner />
+        <ChristmasTheme slot="ribbon" />
+        <Header clearanceModelCount={clearanceInStockModelCount} />
+        <ChristmasTheme slot="snow" />
         <main className="flex-1">{children}</main>
         <Footer />
         <ChatWidget />

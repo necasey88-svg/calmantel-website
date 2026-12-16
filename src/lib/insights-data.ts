@@ -45,7 +45,7 @@ export const insightPosts: InsightPost[] = [
       },
       {
         heading: "Clearance and Mantel Fit",
-        body: "Every insert requires minimum clearances to combustible materials, including your mantel. If you have a wood surround, the insert's documentation will specify how far the mantel must sit above and to the sides of the unit. This is where aesthetics and safety collide. A beautifully proportioned mantel installed two inches too close to the insert violates code. Plan both elements together, rather than buying the insert first and the mantel second, to avoid that headache entirely. Current [fireplace design trends for California homes](/insights/5-fireplace-design-trends-for-california-homes) emphasize clean surrounds with generous proportions, and those proportions depend on knowing your clearance numbers upfront.",
+        body: "Every insert requires minimum clearances to combustible materials, including your mantel. If you have a wood surround, the insert's documentation will specify how far the mantel must sit above and to the sides of the unit. This is where aesthetics and safety collide. A beautifully proportioned mantel installed two inches too close to the insert violates code. Plan both elements together, rather than buying the insert first and the mantel second, to avoid that headache entirely. Current [fireplace design trends for California homes](/insights/modern-fireplace-design-trends-2026) emphasize clean surrounds with generous proportions, and those proportions depend on knowing your clearance numbers upfront.",
       },
       {
         heading: "Gas Insert Venting: Direct Vent, B-Vent, and What Works for Retrofits",
@@ -193,40 +193,6 @@ export const insightPosts: InsightPost[] = [
       },
       {
         body: "\"A well-prepared fireplace isn't just about safety — it's about peace of mind.\" — California Mantel & Fireplace Team",
-      },
-    ],
-  },
-  {
-    slug: "5-fireplace-design-trends-for-california-homes",
-    title: "5 Fireplace Design Trends for California Homes",
-    excerpt:
-      "From minimalist linear designs and bold stone surrounds to eco-friendly electric and ventless options — what's hot in California right now.",
-    date: "October 1, 2025",
-    author: "April Anne Abundo",
-    category: "Design Trends",
-    content: [
-      {
-        body: "Fireplaces are no longer just about warmth — they're a centerpiece and a statement of style. Modern California homeowners increasingly view fireplace upgrades as opportunities to express personal style while accommodating the state's emphasis on indoor-outdoor living.",
-      },
-      {
-        heading: "1. Minimalist & Linear Fireplaces",
-        body: "Clean-lined, contemporary fireplaces dominate modern California interiors. These designs maximize wall space through horizontal orientations and low profiles. Many installations incorporate floor-to-ceiling tile or stone accents, establishing gallery-inspired aesthetics that complement minimalist interior schemes.",
-      },
-      {
-        heading: "2. Indoor-Outdoor Fireplaces",
-        body: "California's favorable climate enables year-round outdoor entertaining. Fireplaces that connect living rooms to patios or decks allow for cozy year-round entertaining. Double-sided models create seamless transitions between interior and exterior spaces — aligning perfectly with California's lifestyle.",
-      },
-      {
-        heading: "3. Eco-Friendly & Gas Fireplaces",
-        body: "Environmental consciousness shapes fireplace selections in California. Gas inserts and high-efficiency models provide cleaner alternatives to traditional wood-burning options — reducing maintenance requirements while decreasing carbon footprints for sustainability-focused homeowners.",
-      },
-      {
-        heading: "4. Statement Materials & Textures",
-        body: "Contemporary designs leverage dramatic materials as focal points. Marble, terrazzo, reclaimed wood, and concrete create visually striking installations. Fireplaces have become a canvas for creativity, allowing homeowners to establish distinctive room centerpieces through bold material selection.",
-      },
-      {
-        heading: "5. Smart & Automated Fireplaces",
-        body: "Technology integration enables remote fireplace control via smartphone applications. These systems offer programmable flame settings, adjustable heat output, and automated timers — catering to convenience-oriented homeowners seeking modern functionality alongside aesthetic appeal.",
       },
     ],
   },

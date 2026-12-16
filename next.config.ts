@@ -491,6 +491,13 @@ const nextConfig: NextConfig = {
       // equivalent content; routes to About as the closest general company
       // info page rather than the homepage.
       { source: "/covid-19", destination: "/about", permanent: true },
+
+      // Insights post consolidated into /insights/modern-fireplace-design-trends-2026
+      // (approved by Natalie Casey, 2026-12-11). statusCode: 301 is used instead of
+      // permanent: true because `permanent: true` issues a 308 in Next.js — this needs
+      // a real 301. Both the bare path and a trailing-slash variant are covered.
+      { source: "/insights/5-fireplace-design-trends-for-california-homes", destination: "/insights/modern-fireplace-design-trends-2026", statusCode: 301 },
+      { source: "/insights/5-fireplace-design-trends-for-california-homes/", destination: "/insights/modern-fireplace-design-trends-2026", statusCode: 301 },
     ];
   },
 };

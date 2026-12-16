@@ -56,6 +56,7 @@ export default function OverstockInventory({
     });
   }, [activeFilter, fireplaces, location, manufacturer, search]);
 
+  const visibleInStockModels = filteredFireplaces.filter((fireplace) => fireplace.quantity > 0).length;
   const visibleUnits = filteredFireplaces.reduce((total, fireplace) => total + fireplace.quantity, 0);
   const pickupUnitCount = pickupItems.reduce((total, item) => total + item.requestedQuantity, 0);
   const pickupSummary = pickupItems
@@ -168,7 +169,7 @@ export default function OverstockInventory({
 
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[color:var(--sand-deep)] pt-4 text-xs text-[color:var(--ink)]/55">
             <p aria-live="polite">
-              Showing <strong className="font-medium text-[color:var(--ink)]">{filteredFireplaces.length}</strong> models /{" "}
+              Showing <strong className="font-medium text-[color:var(--ink)]">{visibleInStockModels}</strong> in-stock models /{" "}
               <strong className="font-medium text-[color:var(--ink)]">{visibleUnits}</strong> units
             </p>
             <p className="font-medium text-[color:var(--ink)]">Location: {location}</p>
