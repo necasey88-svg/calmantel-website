@@ -103,7 +103,12 @@ export const showrooms: Showroom[] = [
     tel: "9166650627",
     hours: [
       {
-        days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "08:30",
+        closes: "17:00",
+      },
+      {
+        days: ["Saturday"],
         opens: "10:00",
         closes: "14:00",
       },
