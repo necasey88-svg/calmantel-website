@@ -498,6 +498,14 @@ const nextConfig: NextConfig = {
       // a real 301. Both the bare path and a trailing-slash variant are covered.
       { source: "/insights/5-fireplace-design-trends-for-california-homes", destination: "/insights/modern-fireplace-design-trends-2026", statusCode: 301 },
       { source: "/insights/5-fireplace-design-trends-for-california-homes/", destination: "/insights/modern-fireplace-design-trends-2026", statusCode: 301 },
+
+      // 404 fix: /fireplaces-in-Sacramento-CA (and lowercase/trailing-slash
+      // variants) has no live equivalent page — route to the Sacramento
+      // showroom page. statusCode: 301 (not permanent: true) for a real 301.
+      { source: "/fireplaces-in-Sacramento-CA", destination: "/showrooms/sacramento", statusCode: 301 },
+      { source: "/fireplaces-in-Sacramento-CA/", destination: "/showrooms/sacramento", statusCode: 301 },
+      { source: "/fireplaces-in-sacramento-ca", destination: "/showrooms/sacramento", statusCode: 301 },
+      { source: "/fireplaces-in-sacramento-ca/", destination: "/showrooms/sacramento", statusCode: 301 },
     ];
   },
 };
