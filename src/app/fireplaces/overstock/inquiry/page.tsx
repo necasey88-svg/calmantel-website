@@ -1,5 +1,7 @@
 import CommunicationPreference from "@/components/CommunicationPreference";
+import Image from "next/image";
 import Link from "next/link";
+import { overstockFireplaces } from "@/lib/overstock-data";
 
 export const metadata = {
   title: "Overstock Fireplace Inquiry | California Mantel & Fireplace",
@@ -27,6 +29,10 @@ export default async function OverstockInquiryPage({
   const location =
     (Array.isArray(locationParam) ? locationParam[0] : locationParam)?.trim() ||
     "Sacramento Warehouse";
+
+  const unit = overstockFireplaces.find(
+    (fireplace) => fireplace.sku === product && fireplace.location === location,
+  );
 
   return (
     <main className="bg-[#F9F7F3] py-16 sm:py-24">
@@ -57,21 +63,45 @@ export default async function OverstockInquiryPage({
             condition, included components, pricing, and installation compatibility.
           </p>
 
-          <div className="mt-8 border border-[color:var(--sand-deep)] bg-[#F9F7F3] px-5 py-4">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-[color:var(--ink)]/45">
-                  Selected Overstock SKU
-                </p>
-                <p className="mt-2 break-words font-mono text-sm font-medium text-[color:var(--ink)]">
-                  {product}
-                </p>
-              </div>
-              <div>
-                <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-[color:var(--ink)]/45">
-                  Location
-                </p>
-                <p className="mt-2 text-sm font-medium text-[color:var(--ink)]">{location}</p>
+          <div className="mt-8 border border-[color:var(--sand-deep)] bg-[#F9F7F3] p-4">
+            <div className="flex gap-4">
+              {unit?.image && (
+                <div className="relative h-20 w-20 shrink-0 overflow-hidden border border-[color:var(--sand-deep)] bg-[#F5F2EC] sm:h-24 sm:w-24">
+                  <Image
+                    src={unit.image}
+                    alt={`${unit.manufacturer} ${unit.name}`}
+                    fill
+                    sizes="96px"
+                    className={`object-contain ${unit.quantity === 0 ? "opacity-50 grayscale" : ""}`}
+                  />
+                </div>
+              )}
+              <div className="min-w-0 flex-1">
+                {unit ? (
+                  <>
+                    <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-[color:var(--accent)]">
+                      {unit.manufacturer}
+                    </p>
+                    <p className="mt-1 truncate text-sm font-medium text-[color:var(--ink)] sm:text-base">
+                      {unit.name}
+                    </p>
+                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[color:var(--ink)]/58">
+                      {unit.details}
+                    </p>
+                  </>
+                ) : (
+                  <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-[color:var(--ink)]/45">
+                    Selected Overstock SKU
+                  </p>
+                )}
+                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[color:var(--ink)]/55">
+                  <span>
+                    SKU <span className="font-mono text-[color:var(--ink)]">{product}</span>
+                  </span>
+                  <span>
+                    Location <span className="font-medium text-[color:var(--ink)]">{location}</span>
+                  </span>
+                </div>
               </div>
             </div>
           </div>
