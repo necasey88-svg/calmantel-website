@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "audit:redirects": "node scripts/audit-redirects.mjs"
+    "audit:redirects": "node scripts/audit-redirects.mjs",
+    "check:holiday-closures": "node --experimental-strip-types scripts/check-holiday-closures.ts"
   },
   "dependencies": {
     "next": "16.2.9",

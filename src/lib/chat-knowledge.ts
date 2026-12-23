@@ -1,4 +1,13 @@
-import { business, showrooms, getHolidayHoursLines, isHolidayNoticeActive, THANKSGIVING_2026_RESUME_NOTE } from "@/lib/business-data";
+import {
+  business,
+  showrooms,
+  getHolidayHoursLines,
+  isHolidayNoticeActive,
+  THANKSGIVING_2026_RESUME_NOTE,
+  getHolidayClosureLines,
+  isHolidayClosureNoticeActive,
+  getHolidayClosureBannerText,
+} from "@/lib/business-data";
 import { mantelProducts } from "@/lib/mantel-products-data";
 import { fireplaceCategories } from "@/lib/fireplaces-data";
 import { showroomInventory } from "@/lib/showroom-inventory";
@@ -86,10 +95,25 @@ export function buildSiteKnowledge(): string {
       `\n${THANKSGIVING_2026_RESUME_NOTE} Dublin's hours are unaffected (virtual consultations / by-appointment as usual).`
     : "";
 
+  // Same reasoning as the Thanksgiving note above — this function runs fresh
+  // on every request, so checking the clock here is safe.
+  const closureNote = isHolidayClosureNoticeActive()
+    ? "\n\nCHRISTMAS / NEW YEAR'S 2026-2027 HOLIDAY CLOSURES (mention when a customer asks about hours, visiting, or the holidays — overrides the regular showroom hours above for these dates only; Dublin is appointment-only/virtual and unaffected):\n" +
+      showrooms
+        .filter((s) => s.slug === "sacramento" || s.slug === "anaheim")
+        .map((s) => {
+          const lines = getHolidayClosureLines(s.slug);
+          return lines ? `- ${s.city}: ${lines.join("; ")}` : null;
+        })
+        .filter((l): l is string => Boolean(l))
+        .join("\n") +
+      `\n${getHolidayClosureBannerText()?.resumeNote ?? ""}`
+    : "";
+
   return `BUSINESS: ${business.name}, family-owned since ${business.founded}. ${business.description}
 
 SHOWROOMS:
-${showroomLines}${holidayNote}
+${showroomLines}${holidayNote}${closureNote}
 
 CURRENT PROMOTIONS (featured on the homepage right now — mention when relevant, e.g. if a customer asks about deals, gas inserts, or what's new):
 - Heat & Glo Gas Inserts for Fall: September 21 through October 23, save up to $400 on qualifying Heat & Glo gas insert upgrades (converting an existing fireplace opening) — Cosmo, Escape, Supreme, SupremeX, and Provident qualify. Selected around the customer's firebox, finish, and room. The SupremeX 35 photos on the homepage are the visual for this promo, not a limited product — the discount covers the qualifying Heat & Glo insert lineup broadly, not just the SupremeX 35. Available through the Anaheim, Dublin, and Sacramento showrooms. Point interested customers to /fireplaces/gas-inserts to browse, or /contact to talk with a product specialist.
