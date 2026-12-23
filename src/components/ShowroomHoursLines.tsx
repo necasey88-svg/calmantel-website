@@ -1,8 +1,10 @@
 "use client";
 
 import { useHolidayNoticeActive } from "@/hooks/useHolidayNoticeActive";
+import { useHolidayClosureNoticeActive, useHolidayClosureBannerText } from "@/hooks/useHolidayClosures";
 import {
   getHolidayHoursLines,
+  getHolidayClosureLines,
   hoursSummary,
   closedDaysNote,
   getShowroom,
@@ -46,14 +48,20 @@ export default function ShowroomHoursLines({
 }: Props) {
   const showroom = getShowroom(slug);
   const holidayActive = useHolidayNoticeActive();
+  const closureActive = useHolidayClosureNoticeActive();
+  // Only used for its (phase-dependent) resume note — the lines themselves
+  // come from getHolidayClosureLines(slug), already filtered to this
+  // showroom and to dates that haven't passed yet.
+  const closureBanner = useHolidayClosureBannerText();
 
   if (!showroom) return null;
 
   const lines = hoursSummary(showroom);
   const holidayLines = holidayActive ? getHolidayHoursLines(slug) : null;
+  const closureLines = closureActive ? getHolidayClosureLines(slug) : null;
   // The regular "Closed ..." note would be redundant/confusing right next to
-  // the holiday override block, so only show one or the other.
-  const note = !holidayLines && showRegularClosedNote ? closedDaysNote(showroom) : undefined;
+  // either holiday override block, so only show one of the three.
+  const note = !holidayLines && !closureLines && showRegularClosedNote ? closedDaysNote(showroom) : undefined;
 
   return (
     <>
@@ -72,6 +80,19 @@ export default function ShowroomHoursLines({
             </p>
           ))}
           {showHolidayResumeNote && <p className={noteClassName}>{THANKSGIVING_2026_RESUME_NOTE}</p>}
+        </>
+      )}
+      {closureLines && (
+        <>
+          <p className={holidayLabelClassName}>Holiday Closures</p>
+          {closureLines.map((h) => (
+            <p key={h} className={lineClassName}>
+              {h}
+            </p>
+          ))}
+          {showHolidayResumeNote && closureBanner?.resumeNote && (
+            <p className={noteClassName}>{closureBanner.resumeNote}</p>
+          )}
         </>
       )}
     </>

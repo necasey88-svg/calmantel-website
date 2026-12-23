@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import AnalyticsEvents from "@/components/AnalyticsEvents";
 import ChatWidget from "@/components/ChatWidget";
 import HolidayHoursBanner from "@/components/HolidayHoursBanner";
+import HolidayClosuresBanner from "@/components/HolidayClosuresBanner";
 import ChristmasTheme from "@/components/ChristmasTheme";
 
 const playfair = Playfair_Display({
@@ -110,6 +111,7 @@ export default function RootLayout({
       <body className="min-h-screen flex flex-col font-[var(--font-inter)]">
         <AnalyticsEvents />
         <HolidayHoursBanner />
+        <HolidayClosuresBanner />
         <ChristmasTheme slot="ribbon" />
         <Header clearanceModelCount={clearanceInStockModelCount} />
         <ChristmasTheme slot="snow" />
