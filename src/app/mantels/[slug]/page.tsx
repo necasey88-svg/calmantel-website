@@ -3,9 +3,13 @@ import Link from "next/link";
 import Image from "next/image";
 import { getMantelCategory, mantelCategories } from "@/lib/mantels-data";
 import { mantelProducts, typeLabel, styleLabel } from "@/lib/mantel-products-data";
+import { getMantelCategoryContent } from "@/lib/mantel-category-content";
 import InstantEstimateCTA from "@/components/InstantEstimateCTA";
 import ConsultationCTA from "@/components/ConsultationCTA";
 import MantelSearch from "@/components/MantelSearch";
+import JsonLd from "@/components/JsonLd";
+import { MantelCategoryIntro, MantelCategoryFaq } from "@/components/MantelCategoryExtras";
+import { SITE_URL } from "@/lib/business-data";
 
 import EditorialPageHero from "@/components/EditorialPageHero";
 // Traditional sub-style facets — shown as a cross-link nav on the traditional pages.
@@ -204,6 +208,31 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const category = getMantelCategory(slug);
   if (!category) return {};
+
+  const extraContent = getMantelCategoryContent(slug);
+  if (extraContent) {
+    const pageUrl = `${SITE_URL}/mantels/${slug}`;
+    const ogImageUrl = `${SITE_URL}${extraContent.ogImage}`;
+    return {
+      title: extraContent.metaTitle,
+      description: extraContent.metaDescription,
+      alternates: { canonical: `/mantels/${category.slug}` },
+      openGraph: {
+        title: extraContent.metaTitle,
+        description: extraContent.metaDescription,
+        url: pageUrl,
+        type: "website",
+        images: [ogImageUrl],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: extraContent.metaTitle,
+        description: extraContent.metaDescription,
+        images: [ogImageUrl],
+      },
+    };
+  }
+
   return {
     title: `${category.title} | California Mantel`,
     description: category.description,
@@ -216,6 +245,7 @@ export default async function MantelSubPage({ params }: { params: Promise<{ slug
   const category = getMantelCategory(slug);
   if (!category) notFound();
 
+  const extraContent = getMantelCategoryContent(slug);
   const linkedProducts = getProductsForCategory(slug);
   const thoroughbredProducts =
     slug === "beams"
@@ -230,13 +260,65 @@ export default async function MantelSubPage({ params }: { params: Promise<{ slug
   // For categories without individual product pages, fall back to the category-level product list
   const useLinkedProducts = linkedProducts.length > 0;
 
+  const categoryJsonLd = extraContent
+    ? [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "CollectionPage",
+              "@id": `${SITE_URL}/mantels/${slug}#collection`,
+              url: `${SITE_URL}/mantels/${slug}`,
+              name: extraContent.metaTitle,
+              description: extraContent.metaDescription,
+              primaryImageOfPage: `${SITE_URL}${extraContent.ogImage}`,
+              isPartOf: { "@type": "WebSite", name: "California Mantel & Fireplace", url: SITE_URL },
+              breadcrumb: { "@id": `${SITE_URL}/mantels/${slug}#breadcrumb` },
+              mainEntity: {
+                "@type": "ItemList",
+                itemListElement: linkedProducts.map((product, index) => ({
+                  "@type": "ListItem",
+                  position: index + 1,
+                  url: `${SITE_URL}/mantels/p/${product.slug}`,
+                  name: product.name,
+                })),
+              },
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${SITE_URL}/mantels/${slug}#breadcrumb`,
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+                { "@type": "ListItem", position: 2, name: "Mantels", item: `${SITE_URL}/mantels` },
+                { "@type": "ListItem", position: 3, name: category.title, item: `${SITE_URL}/mantels/${slug}` },
+              ],
+            },
+            {
+              "@type": "FAQPage",
+              "@id": `${SITE_URL}/mantels/${slug}#faq`,
+              mainEntity: extraContent.faq.map((item) => ({
+                "@type": "Question",
+                name: item.question,
+                acceptedAnswer: { "@type": "Answer", text: item.answer },
+              })),
+            },
+          ],
+        },
+      ]
+    : [];
+
   return (
     <>
+      {categoryJsonLd.map((schema, i) => (
+        <JsonLd key={i} data={schema} />
+      ))}
       <EditorialPageHero
         eyebrow={category.tagline}
         title={category.title}
         description={category.description}
       />
+
+      {extraContent && <MantelCategoryIntro content={extraContent} />}
 
       {/* Search all mantels */}
       <MantelSearch />
@@ -253,6 +335,14 @@ export default async function MantelSubPage({ params }: { params: Promise<{ slug
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
+            {extraContent && (
+              <Link
+                href="/booking"
+                className="bg-[color:var(--ink)] px-5 py-3 text-center text-xs font-medium uppercase tracking-[0.16em] text-white transition-colors hover:bg-[color:var(--accent)]"
+              >
+                Book a Showroom Consultation
+              </Link>
+            )}
             <Link
               href="/estimate"
               className="bg-[color:var(--ink)] px-5 py-3 text-center text-xs font-medium uppercase tracking-[0.16em] text-white transition-colors hover:bg-[color:var(--accent)]"
@@ -456,6 +546,8 @@ export default async function MantelSubPage({ params }: { params: Promise<{ slug
           </div>
         )}
       </section>
+
+      {extraContent && <MantelCategoryFaq content={extraContent} />}
 
       {/* Related categories */}
       <section className="bg-stone-50 py-14">
