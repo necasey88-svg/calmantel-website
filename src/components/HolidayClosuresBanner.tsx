@@ -7,7 +7,9 @@ import { useHolidayClosureBannerText } from "@/hooks/useHolidayClosures";
 // holiday notice still sees a genuinely new one. The phase is appended
 // below (not baked in here) so dismissing the combined Christmas/New Year's
 // message doesn't also silence the later New-Year's-only message.
-const DISMISS_KEY_PREFIX = "cmf-holiday-notice-dismissed-2026-2027-closures";
+// Bumped to -v2 for the added Sacramento Christmas Eve (12/24) closure,
+// which changed the "christmas-and-new-years" phase's copy.
+const DISMISS_KEY_PREFIX = "cmf-holiday-notice-dismissed-2026-2027-closures-v2";
 
 function subscribeDismissed(callback: () => void) {
   window.addEventListener("storage", callback);
