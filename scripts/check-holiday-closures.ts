@@ -8,7 +8,8 @@
 // time — nothing here is re-implemented — so a pass means the self-expiring
 // behavior described in the PR (each date disappears the Pacific day after
 // it passes, no redeploy needed) actually holds, not just that the data
-// looks right on paper.
+// looks right on paper. Also proves the Sacramento-only Christmas Eve
+// (12/24) closure never appears for Anaheim, which stays open that day.
 import assert from "node:assert/strict";
 import {
   isHolidayClosureNoticeActive,
@@ -36,18 +37,22 @@ function check(label: string, actual: unknown, expected: unknown) {
   }
 }
 
+const CHRISTMAS_AND_NEW_YEARS_BANNER_LINE =
+  "Our Sacramento showroom is closed Dec 24\u201326 and Anaheim is closed Dec 25\u201326. Both are closed Jan 1\u20132.";
+
 // ---- Dec 23, 2026 — before either closure: both holidays still ahead -----
-console.log("\nDec 23, 2026 (today, PT):");
+console.log("\nDec 23, 2026 (before Christmas Eve, PT):");
 {
   const now = pacificNoon("2026-12-23");
   check("isHolidayClosureNoticeActive", isHolidayClosureNoticeActive(now), true);
-  check("sacramento hours lines", getHolidayClosureLines("sacramento", now), [
+  check("sacramento hours lines — includes Christmas Eve", getHolidayClosureLines("sacramento", now), [
+    "Thu 12/24: Closed (Christmas Eve)",
     "Fri 12/25: Closed (Christmas)",
     "Sat 12/26: Closed",
     "Fri 1/1: Closed (New Year's Day)",
     "Sat 1/2: Closed",
   ]);
-  check("anaheim hours lines", getHolidayClosureLines("anaheim", now), [
+  check("anaheim hours lines — no Christmas Eve, stays open 12/24", getHolidayClosureLines("anaheim", now), [
     "Fri 12/25: Closed (Christmas)",
     "Sat 12/26: Closed",
     "Fri 1/1: Closed (New Year's Day)",
@@ -56,9 +61,16 @@ console.log("\nDec 23, 2026 (today, PT):");
   check("dublin is unaffected (excluded entirely)", getHolidayClosureLines("dublin", now), null);
   check("banner text", getHolidayClosureBannerText(now), {
     phase: "christmas-and-new-years",
-    line: "Our Sacramento and Anaheim showrooms are closed Dec 25\u201326 and Jan 1\u20132.",
+    line: CHRISTMAS_AND_NEW_YEARS_BANNER_LINE,
   });
-  check("sacramento JSON-LD special hours", holidayClosureSpecialOpeningHoursSpecification("sacramento", now), [
+  check("sacramento JSON-LD special hours — includes 12/24", holidayClosureSpecialOpeningHoursSpecification("sacramento", now), [
+    { "@type": "OpeningHoursSpecification", validFrom: "2026-12-24", validThrough: "2026-12-24", opens: "00:00", closes: "00:00" },
+    { "@type": "OpeningHoursSpecification", validFrom: "2026-12-25", validThrough: "2026-12-25", opens: "00:00", closes: "00:00" },
+    { "@type": "OpeningHoursSpecification", validFrom: "2026-12-26", validThrough: "2026-12-26", opens: "00:00", closes: "00:00" },
+    { "@type": "OpeningHoursSpecification", validFrom: "2027-01-01", validThrough: "2027-01-01", opens: "00:00", closes: "00:00" },
+    { "@type": "OpeningHoursSpecification", validFrom: "2027-01-02", validThrough: "2027-01-02", opens: "00:00", closes: "00:00" },
+  ]);
+  check("anaheim JSON-LD special hours — no 12/24 entry", holidayClosureSpecialOpeningHoursSpecification("anaheim", now), [
     { "@type": "OpeningHoursSpecification", validFrom: "2026-12-25", validThrough: "2026-12-25", opens: "00:00", closes: "00:00" },
     { "@type": "OpeningHoursSpecification", validFrom: "2026-12-26", validThrough: "2026-12-26", opens: "00:00", closes: "00:00" },
     { "@type": "OpeningHoursSpecification", validFrom: "2027-01-01", validThrough: "2027-01-01", opens: "00:00", closes: "00:00" },
@@ -67,12 +79,65 @@ console.log("\nDec 23, 2026 (today, PT):");
   check("dublin JSON-LD special hours (excluded)", holidayClosureSpecialOpeningHoursSpecification("dublin", now), []);
 }
 
-// ---- Dec 27, 2026 — Christmas just passed: only New Year's remains -------
+// ---- Dec 24, 2026 — Christmas Eve itself: Sacramento closed, Anaheim open -
+console.log("\nDec 24, 2026 (Christmas Eve, PT):");
+{
+  const now = pacificNoon("2026-12-24");
+  check("isHolidayClosureNoticeActive", isHolidayClosureNoticeActive(now), true);
+  check("sacramento hours lines — still shows today's Christmas Eve closure", getHolidayClosureLines("sacramento", now), [
+    "Thu 12/24: Closed (Christmas Eve)",
+    "Fri 12/25: Closed (Christmas)",
+    "Sat 12/26: Closed",
+    "Fri 1/1: Closed (New Year's Day)",
+    "Sat 1/2: Closed",
+  ]);
+  check("anaheim hours lines — unaffected, no 12/24 entry", getHolidayClosureLines("anaheim", now), [
+    "Fri 12/25: Closed (Christmas)",
+    "Sat 12/26: Closed",
+    "Fri 1/1: Closed (New Year's Day)",
+    "Sat 1/2: Closed",
+  ]);
+  check("banner text unchanged", getHolidayClosureBannerText(now), {
+    phase: "christmas-and-new-years",
+    line: CHRISTMAS_AND_NEW_YEARS_BANNER_LINE,
+  });
+}
+
+// ---- Dec 25, 2026 — day after Christmas Eve: Sacramento's 12/24 entry drops
+console.log("\nDec 25, 2026 (day after Christmas Eve ends, PT):");
+{
+  const now = pacificNoon("2026-12-25");
+  check("isHolidayClosureNoticeActive", isHolidayClosureNoticeActive(now), true);
+  check("sacramento hours lines — Christmas Eve gone, now matches Anaheim", getHolidayClosureLines("sacramento", now), [
+    "Fri 12/25: Closed (Christmas)",
+    "Sat 12/26: Closed",
+    "Fri 1/1: Closed (New Year's Day)",
+    "Sat 1/2: Closed",
+  ]);
+  check("anaheim hours lines — unchanged", getHolidayClosureLines("anaheim", now), [
+    "Fri 12/25: Closed (Christmas)",
+    "Sat 12/26: Closed",
+    "Fri 1/1: Closed (New Year's Day)",
+    "Sat 1/2: Closed",
+  ]);
+  check("sacramento JSON-LD special hours — 12/24 entry gone", holidayClosureSpecialOpeningHoursSpecification("sacramento", now), [
+    { "@type": "OpeningHoursSpecification", validFrom: "2026-12-25", validThrough: "2026-12-25", opens: "00:00", closes: "00:00" },
+    { "@type": "OpeningHoursSpecification", validFrom: "2026-12-26", validThrough: "2026-12-26", opens: "00:00", closes: "00:00" },
+    { "@type": "OpeningHoursSpecification", validFrom: "2027-01-01", validThrough: "2027-01-01", opens: "00:00", closes: "00:00" },
+    { "@type": "OpeningHoursSpecification", validFrom: "2027-01-02", validThrough: "2027-01-02", opens: "00:00", closes: "00:00" },
+  ]);
+}
+
+// ---- Dec 27, 2026 — Christmas fully passed: only New Year's remains ------
 console.log("\nDec 27, 2026 (day after Christmas closure ends, PT):");
 {
   const now = pacificNoon("2026-12-27");
   check("isHolidayClosureNoticeActive", isHolidayClosureNoticeActive(now), true);
   check("sacramento hours lines — Christmas dates gone, New Year's remains", getHolidayClosureLines("sacramento", now), [
+    "Fri 1/1: Closed (New Year's Day)",
+    "Sat 1/2: Closed",
+  ]);
+  check("anaheim hours lines — Christmas dates gone, New Year's remains", getHolidayClosureLines("anaheim", now), [
     "Fri 1/1: Closed (New Year's Day)",
     "Sat 1/2: Closed",
   ]);

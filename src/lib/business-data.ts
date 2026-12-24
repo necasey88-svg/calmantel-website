@@ -215,18 +215,22 @@ export function specialOpeningHoursSpecification(slug: string, now: Date = new D
 }
 
 // ---- Christmas 2026 & New Year's 2027 holiday closures ---------------------
-// Sacramento and Anaheim are closed two separate weekends: Fri 12/25–Sat
-// 12/26/2026 (Christmas) and Fri 1/1–Sat 1/2/2027 (New Year's). Dublin is
-// intentionally omitted — it's appointment-only/virtual (see
-// `appointmentOnly`/`virtualOnly` above) and unaffected, same as it was for
-// Thanksgiving; its existing copy (DUBLIN_VIRTUAL_COPY etc.) is untouched.
+// Sacramento is closed Thu 12/24–Sat 12/26/2026 (Christmas Eve through the
+// day after Christmas); Anaheim is closed just Fri 12/25–Sat 12/26/2026
+// (Christmas) — it stays open on Christmas Eve. Both are also closed Fri
+// 1/1–Sat 1/2/2027 (New Year's). Dublin is intentionally omitted — it's
+// appointment-only/virtual (see `appointmentOnly`/`virtualOnly` above) and
+// unaffected, same as it was for Thanksgiving; its existing copy
+// (DUBLIN_VIRTUAL_COPY etc.) is untouched.
 //
 // Unlike the single Thanksgiving window, this is modeled as individual
 // per-date closures grouped by holiday, so each *date* disappears on its own
 // the Pacific day after it passes rather than all-or-nothing: on 12/27 the
-// 12/25–12/26 entries stop appearing everywhere (hours lines, the banner,
+// 12/24–12/26 entries stop appearing everywhere (hours lines, the banner,
 // and JSON-LD) while the 1/1–1/2 entries keep showing until they, too, have
-// passed. Every caller re-derives this from the current date at
+// passed. A day can also be scoped to a subset of showrooms via its `slugs`
+// field — e.g. 12/24 applies only to Sacramento, not Anaheim. Every caller
+// re-derives this from the current date at
 // render/request time (see `getPacificDateString` below) — nothing is baked
 // in at build time — which is what lets it self-expire with no redeploy,
 // the same mechanism as the Thanksgiving override above.
@@ -238,6 +242,13 @@ type HolidayClosureDay = {
   label: string;
   /** e.g. "Christmas", "New Year's Day" — only set on the named day of a pair. */
   note?: string;
+  /**
+   * Showroom slugs this specific date applies to. Defaults to
+   * `HOLIDAY_CLOSURE_SLUGS` (every affected showroom) when omitted — set
+   * this to restrict a date to a subset, e.g. Sacramento-only Christmas Eve
+   * while Anaheim stays open that day.
+   */
+  slugs?: string[];
 };
 
 type HolidayClosureGroup = {
@@ -252,6 +263,8 @@ const HOLIDAY_CLOSURE_GROUPS: HolidayClosureGroup[] = [
   {
     id: "christmas-2026",
     days: [
+      // Sacramento-only — Anaheim is open on Christmas Eve.
+      { date: "2026-12-24", label: "Thu 12/24", note: "Christmas Eve", slugs: ["sacramento"] },
       { date: "2026-12-25", label: "Fri 12/25", note: "Christmas" },
       { date: "2026-12-26", label: "Sat 12/26" },
     ],
@@ -265,7 +278,9 @@ const HOLIDAY_CLOSURE_GROUPS: HolidayClosureGroup[] = [
   },
   // If another holiday closure needs adding later, append another
   // { id, days } group here; every caller below (hours lines, banner,
-  // JSON-LD, chat knowledge) picks it up automatically.
+  // JSON-LD, chat knowledge) picks it up automatically. Use a day's
+  // `slugs` field if it doesn't apply to every showroom in
+  // HOLIDAY_CLOSURE_SLUGS.
 ];
 
 /** Today's calendar date in America/Los_Angeles, as "YYYY-MM-DD" (lexically comparable with the ISO dates above). */
@@ -276,6 +291,11 @@ function getPacificDateString(now: Date = new Date()): string {
 /** A group's days that are today or still upcoming (Pacific calendar date) — i.e. not yet expired. */
 function remainingClosureDays(group: HolidayClosureGroup, today: string): HolidayClosureDay[] {
   return group.days.filter((d) => d.date >= today);
+}
+
+/** Same as `remainingClosureDays`, further filtered to the days that apply to a given showroom slug. */
+function remainingClosureDaysForSlug(group: HolidayClosureGroup, slug: string, today: string): HolidayClosureDay[] {
+  return remainingClosureDays(group, today).filter((d) => (d.slugs ?? HOLIDAY_CLOSURE_SLUGS).includes(slug));
 }
 
 /** True while any Christmas/New Year's closure date hasn't passed yet (Pacific time). Gates every function below. */
@@ -292,7 +312,7 @@ export function isHolidayClosureNoticeActive(now: Date = new Date()): boolean {
 export function getHolidayClosureLines(slug: string, now: Date = new Date()): string[] | null {
   if (!HOLIDAY_CLOSURE_SLUGS.includes(slug)) return null;
   const today = getPacificDateString(now);
-  const lines = HOLIDAY_CLOSURE_GROUPS.flatMap((g) => remainingClosureDays(g, today)).map(
+  const lines = HOLIDAY_CLOSURE_GROUPS.flatMap((g) => remainingClosureDaysForSlug(g, slug, today)).map(
     (d) => `${d.label}: Closed${d.note ? ` (${d.note})` : ""}`,
   );
   return lines.length > 0 ? lines : null;
@@ -307,7 +327,7 @@ export function getHolidayClosureLines(slug: string, now: Date = new Date()): st
 export function holidayClosureSpecialOpeningHoursSpecification(slug: string, now: Date = new Date()) {
   if (!HOLIDAY_CLOSURE_SLUGS.includes(slug)) return [];
   const today = getPacificDateString(now);
-  return HOLIDAY_CLOSURE_GROUPS.flatMap((g) => remainingClosureDays(g, today)).map((d) => ({
+  return HOLIDAY_CLOSURE_GROUPS.flatMap((g) => remainingClosureDaysForSlug(g, slug, today)).map((d) => ({
     "@type": "OpeningHoursSpecification",
     validFrom: d.date,
     validThrough: d.date,
@@ -329,9 +349,11 @@ export type HolidayClosureBannerText = {
  * Sitewide banner copy for the Christmas/New Year's closures, or null once
  * both holidays have fully passed. Two phases, not one, because the two
  * closures don't share a single "resume" date:
- *  - While Christmas (12/25–12/26) hasn't fully passed yet, mention both
- *    holidays together with no resume note (dropping New Year's wouldn't be
- *    accurate, but a single resume date covering both wouldn't be either).
+ *  - While Christmas (Sacramento 12/24–12/26, Anaheim 12/25–12/26) hasn't
+ *    fully passed yet, call out each showroom's own dates (Sacramento
+ *    includes Christmas Eve, Anaheim doesn't) plus the shared New Year's
+ *    dates, with no resume note (dropping New Year's wouldn't be accurate,
+ *    but a single resume date covering both wouldn't be either).
  *  - Once Christmas has passed and only New Year's (1/1–1/2) remains, switch
  *    to naming just that weekend, now that "Regular hours resume Monday,
  *    Jan 4" is accurate for both affected showrooms.
@@ -345,7 +367,7 @@ export function getHolidayClosureBannerText(now: Date = new Date()): HolidayClos
   if (christmasRemaining.length > 0) {
     return {
       phase: "christmas-and-new-years",
-      line: "Our Sacramento and Anaheim showrooms are closed Dec 25\u201326 and Jan 1\u20132.",
+      line: "Our Sacramento showroom is closed Dec 24\u201326 and Anaheim is closed Dec 25\u201326. Both are closed Jan 1\u20132.",
     };
   }
   if (newYearsRemaining.length > 0) {
