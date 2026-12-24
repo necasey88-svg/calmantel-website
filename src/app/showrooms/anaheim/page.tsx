@@ -26,11 +26,55 @@ const cities = [
   "Los Angeles County", "Riverside County", "San Diego County",
 ];
 
+const faqs = [
+  {
+    question: "Where is the California Mantel & Fireplace Anaheim showroom?",
+    answer: "Our Anaheim showroom is at 1430 S Anaheim Blvd, Anaheim, CA 92805.",
+  },
+  {
+    question: "What are the Anaheim showroom hours?",
+    answer:
+      "The Anaheim showroom is open Monday through Saturday, 9:00 AM to 5:00 PM. Holiday hours may differ, so check the hours listed on this page before visiting.",
+  },
+  {
+    question: "What services does the Anaheim showroom offer?",
+    answer:
+      "Anaheim offers gas fireplace installation and service, electric fireplace installation, outdoor fireplace installation, custom mantel manufacturing and installation, fireplace repair and maintenance, and masonry services.",
+  },
+  {
+    question: "Which location offers masonry services?",
+    answer:
+      "Anaheim is our only location offering masonry services, including brick, stone, and Rumford-style fireplace construction for new builds and major renovations.",
+  },
+  {
+    question: "What areas does the Anaheim showroom serve?",
+    answer:
+      "Our Anaheim showroom serves Orange County, including Anaheim, Orange, Irvine, Fullerton, Yorba Linda, Garden Grove, Tustin, Santa Ana, Brea, and Placentia, as well as Los Angeles County, Riverside County, and San Diego County.",
+  },
+  {
+    question: "How do I book a visit to the Anaheim showroom?",
+    answer:
+      "You can book an appointment online to meet one-on-one with an Anaheim hearth consultant, or start with a project estimate.",
+  },
+];
+
+const anaheimFaqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://www.calmantel.com/showrooms/anaheim#faq",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: { "@type": "Answer", text: item.answer },
+  })),
+};
+
 export default function AnaheimShowroomPage() {
   const showroom = getShowroom("anaheim")!;
   return (
     <>
       <JsonLd data={showroomSchema(showroom)} />
+      <JsonLd data={anaheimFaqSchema} />
       <EditorialPageHero
         eyebrow="Southern California"
         title="Anaheim Showroom"
@@ -72,6 +116,32 @@ export default function AnaheimShowroomPage() {
               className="text-2xl font-medium text-stone-900 mb-4"
               style={{ fontFamily: "var(--font-playfair)" }}
             >
+              What you&apos;ll see in our Anaheim showroom
+            </h2>
+            <div className="space-y-4 text-stone-600 leading-relaxed">
+              <p>
+                Our Anaheim showroom features live-burning gas fireplace displays and a full
+                custom mantel gallery, so you can compare flames, surrounds, and finishes side
+                by side instead of from pictures alone. Anaheim is also our only location
+                offering masonry services, including brick, stone, and Rumford-style fireplace
+                construction. Our team of licensed, certified hearth professionals can walk you
+                through the options and help you design the right fireplace for your home.
+              </p>
+              <p>
+                Want time with a consultant?{" "}
+                <Link href="/booking?showroom=anaheim" className="text-[color:var(--accent)] hover:underline">
+                  Book an appointment at our Anaheim showroom
+                </Link>
+                .
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <h2
+              className="text-2xl font-medium text-stone-900 mb-4"
+              style={{ fontFamily: "var(--font-playfair)" }}
+            >
               Services Offered
             </h2>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -99,6 +169,23 @@ export default function AnaheimShowroomPage() {
                 >
                   {c}
                 </span>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h2
+              className="text-2xl font-medium text-stone-900 mb-6"
+              style={{ fontFamily: "var(--font-playfair)" }}
+            >
+              Frequently asked questions about our Anaheim showroom
+            </h2>
+            <div className="space-y-6">
+              {faqs.map((item) => (
+                <div key={item.question}>
+                  <h3 className="text-base font-medium text-stone-900 mb-1.5">{item.question}</h3>
+                  <p className="text-stone-600 text-sm leading-relaxed">{item.answer}</p>
+                </div>
               ))}
             </div>
           </div>
