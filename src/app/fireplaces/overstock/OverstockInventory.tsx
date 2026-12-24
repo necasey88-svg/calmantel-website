@@ -76,7 +76,11 @@ export default function OverstockInventory({
     return `${item.location}-${item.sku}`;
   }
 
+  // Any change to the pickup list after a successful submit means the new
+  // list was never actually sent, so drop back to the form instead of still
+  // showing "request received" for items that haven't been submitted.
   function addPickupItem(fireplace: OverstockFireplace) {
+    setPickupSubmitted(false);
     setPickupItems((items) => {
       const key = itemKey(fireplace);
       const existing = items.find((item) => itemKey(item) === key);
@@ -94,6 +98,7 @@ export default function OverstockInventory({
   }
 
   function updatePickupQuantity(key: string, quantity: number) {
+    setPickupSubmitted(false);
     setPickupItems((items) =>
       items.map((item) =>
         itemKey(item) === key
@@ -104,6 +109,7 @@ export default function OverstockInventory({
   }
 
   function removePickupItem(key: string) {
+    setPickupSubmitted(false);
     setPickupItems((items) => items.filter((item) => itemKey(item) !== key));
   }
 
