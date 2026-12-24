@@ -119,6 +119,64 @@ export default async function InsightPostPage({ params }: { params: Promise<{ sl
               {block.body && (
                 <p className="text-stone-600 leading-relaxed">{renderBodyWithLinks(block.body)}</p>
               )}
+              {block.cta && (
+                <div className="not-prose border border-[color:var(--sand-deep)] bg-[#F9F7F3] p-6 sm:p-8">
+                  {block.cta.heading && (
+                    <h3
+                      className="text-xl font-medium text-stone-900 mb-2"
+                      style={{ fontFamily: "var(--font-playfair)" }}
+                    >
+                      {block.cta.heading}
+                    </h3>
+                  )}
+                  {block.cta.text && (
+                    <p className="text-stone-600 leading-relaxed mb-5">{block.cta.text}</p>
+                  )}
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    {block.cta.buttons.map((button) => (
+                      <Link
+                        key={button.href + button.label}
+                        href={button.href}
+                        className={
+                          button.variant === "primary"
+                            ? "bg-[color:var(--ink)] hover:bg-[color:var(--accent)] text-white px-7 py-3 text-sm font-medium text-center"
+                            : "border border-[color:var(--ink)]/25 text-[color:var(--ink)] hover:border-[color:var(--accent)] hover:text-[color:var(--accent)] px-7 py-3 text-sm font-medium text-center"
+                        }
+                      >
+                        {button.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {block.gallery && (
+                <div className="not-prose">
+                  {block.gallery.heading && (
+                    <h3
+                      className="text-xl font-medium text-stone-900 mb-4"
+                      style={{ fontFamily: "var(--font-playfair)" }}
+                    >
+                      {block.gallery.heading}
+                    </h3>
+                  )}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    {block.gallery.images.map((image) => (
+                      <div key={image.src}>
+                        <div className="relative aspect-[4/3] overflow-hidden rounded-sm">
+                          <Image
+                            src={image.src}
+                            alt={image.alt}
+                            fill
+                            sizes="(max-width: 640px) 100vw, 33vw"
+                            className="object-cover"
+                          />
+                        </div>
+                        <p className="mt-2 text-xs text-[color:var(--ink)]/60">{image.caption}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           ))}
         </div>
