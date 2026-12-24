@@ -1,15 +1,18 @@
 import Link from "next/link";
-import LeadConversionTracker from "@/components/LeadConversionTracker";
 
 export const metadata = {
   title: "Inquiry Received | California Mantel & Fireplace",
   robots: { index: false, follow: true },
 };
 
+// This page no longer has any link pointing to it (the inquiry and pickup
+// forms both show an inline confirmation in place of the form — see
+// OverstockInquiryForm.tsx and OverstockInventory.tsx). Kept (noindex) only
+// for old emails/bookmarks; LeadConversionTracker was removed so a direct
+// visit or refresh can't count a lead that was never actually submitted.
 export default function OverstockInquiryThankYouPage() {
   return (
     <main className="flex min-h-[65vh] items-center bg-[#F9F7F3] py-20">
-      <LeadConversionTracker leadType="overstock_inquiry" />
       <div className="mx-auto max-w-2xl px-4 text-center sm:px-6">
         <p className="text-xs font-medium uppercase tracking-[0.26em] text-[color:var(--accent)]">
           Inquiry Received

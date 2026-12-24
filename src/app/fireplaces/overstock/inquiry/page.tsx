@@ -1,7 +1,7 @@
-import CommunicationPreference from "@/components/CommunicationPreference";
 import Image from "next/image";
 import Link from "next/link";
 import { overstockFireplaces } from "@/lib/overstock-data";
+import OverstockInquiryForm from "./OverstockInquiryForm";
 
 export const metadata = {
   title: "Overstock Fireplace Inquiry | California Mantel & Fireplace",
@@ -106,102 +106,7 @@ export default async function OverstockInquiryPage({
             </div>
           </div>
 
-          <form
-            action="https://api.web3forms.com/submit"
-            method="POST"
-            className="mt-8 space-y-6"
-          >
-            <input
-              type="hidden"
-              name="access_key"
-              value="b1598619-2b9b-4e72-b8da-64815d1f9037"
-            />
-            <input
-              type="hidden"
-              name="subject"
-              value={`Overstock Fireplace Inquiry — ${product}`}
-            />
-            <input
-              type="hidden"
-              name="from_name"
-              value="California Mantel & Fireplace Website"
-            />
-            <input type="hidden" name="Overstock SKU" value={product} />
-            <input type="hidden" name="Location" value={location} />
-            <input
-              type="hidden"
-              name="redirect"
-              value="https://www.calmantel.com/fireplaces/overstock/inquiry/thank-you"
-            />
-            <input
-              type="checkbox"
-              name="botcheck"
-              tabIndex={-1}
-              autoComplete="off"
-              className="hidden"
-              aria-hidden="true"
-            />
-
-            <div>
-              <label
-                htmlFor="overstock-name"
-                className="mb-2 block text-sm font-medium text-[color:var(--ink)]"
-              >
-                Name
-              </label>
-              <input
-                id="overstock-name"
-                type="text"
-                name="name"
-                autoComplete="name"
-                required
-                className="w-full border border-[color:var(--sand-deep)] bg-white px-4 py-3 text-[color:var(--ink)] outline-none transition-colors focus:border-[color:var(--accent)]"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="overstock-email"
-                className="mb-2 block text-sm font-medium text-[color:var(--ink)]"
-              >
-                Email
-              </label>
-              <input
-                id="overstock-email"
-                type="email"
-                name="email"
-                autoComplete="email"
-                required
-                className="w-full border border-[color:var(--sand-deep)] bg-white px-4 py-3 text-[color:var(--ink)] outline-none transition-colors focus:border-[color:var(--accent)]"
-              />
-            </div>
-
-            <CommunicationPreference includePhone />
-
-            <div>
-              <label
-                htmlFor="overstock-message"
-                className="mb-2 block text-sm font-medium text-[color:var(--ink)]"
-              >
-                Message
-              </label>
-              <textarea
-                id="overstock-message"
-                name="message"
-                rows={6}
-                required
-                defaultValue={`I'm interested in overstock unit ${product} at the ${location}. Please send availability and pricing information.`}
-                className="w-full resize-y border border-[color:var(--sand-deep)] bg-white px-4 py-3 text-[color:var(--ink)] outline-none transition-colors focus:border-[color:var(--accent)]"
-              />
-            </div>
-
-            <button
-              type="submit"
-              className="w-full bg-[color:var(--ink)] px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-[color:var(--accent)] sm:w-auto"
-            >
-              Submit Inquiry
-            </button>
-          </form>
+          <OverstockInquiryForm product={product} location={location} />
         </div>
       </div>
     </main>
