@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL, showrooms } from "@/lib/business-data";
-import { mantelProducts, overstockProducts } from "@/lib/mantel-products-data";
+import { mantelProducts } from "@/lib/mantel-products-data";
 import { mantelCategories } from "@/lib/mantels-data";
 import { fireplaceCategories } from "@/lib/fireplaces-data";
 import { gasInserts } from "@/lib/gas-inserts-data";
@@ -22,7 +22,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/projects", priority: 0.8, changeFrequency: "weekly" },
     { path: "/showrooms", priority: 0.8, changeFrequency: "monthly" },
     { path: "/orange-county", priority: 0.8, changeFrequency: "monthly" },
-    { path: "/overstock-sale", priority: 0.7, changeFrequency: "daily" },
     { path: "/masonry-new-page", priority: 0.6, changeFrequency: "monthly" },
     { path: "/masonry-gallery", priority: 0.6, changeFrequency: "monthly" },
     { path: "/insights", priority: 0.6, changeFrequency: "weekly" },
@@ -42,7 +41,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...showrooms.map((s) => ({ path: `/showrooms/${s.slug}`, priority: 0.7, changeFrequency: "monthly" as const })),
     ...mantelCategories.map((c) => ({ path: `/mantels/${c.slug}`, priority: 0.8, changeFrequency: "weekly" as const })),
     ...mantelProducts.map((p) => ({ path: `/mantels/p/${p.slug}`, priority: 0.7, changeFrequency: "monthly" as const })),
-    ...overstockProducts.map((p) => ({ path: `/overstock-sale/p/${p.slug}`, priority: 0.6, changeFrequency: "weekly" as const })),
     ...fireplaceCategories.map((c) => ({ path: `/fireplaces/${c.slug}`, priority: 0.8, changeFrequency: "weekly" as const })),
     ...gasInserts.map((g) => ({ path: `/fireplaces/gas-inserts/${g.slug}`, priority: 0.6, changeFrequency: "monthly" as const })),
     ...electricFireplaces.map((e) => ({ path: `/fireplaces/electric/${e.slug}`, priority: 0.6, changeFrequency: "monthly" as const })),
