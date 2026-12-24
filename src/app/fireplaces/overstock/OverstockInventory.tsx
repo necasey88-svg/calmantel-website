@@ -78,13 +78,20 @@ export default function OverstockInventory({
 
   // Any change to the pickup list after a successful submit means the new
   // list was never actually sent, so drop back to the form instead of still
-  // showing "request received" for items that haven't been submitted.
+  // showing "request received" for items that haven't been submitted. Only
+  // reset the confirmation when the list actually changes — clicking "Add to
+  // Pickup List" on an item already at its max quantity is a no-op and must
+  // leave an existing confirmation alone.
   function addPickupItem(fireplace: OverstockFireplace) {
+    const key = itemKey(fireplace);
+    const existing = pickupItems.find((item) => itemKey(item) === key);
+
+    if (existing && existing.requestedQuantity >= existing.quantity) {
+      return;
+    }
+
     setPickupSubmitted(false);
     setPickupItems((items) => {
-      const key = itemKey(fireplace);
-      const existing = items.find((item) => itemKey(item) === key);
-
       if (!existing) {
         return [...items, { ...fireplace, requestedQuantity: 1 }];
       }
