@@ -1302,66 +1302,8 @@ export const mantelProducts: MantelProduct[] = [
   },
 ];
 
-export const overstockProducts = [
-  {
-    slug: "heritage",
-    name: "Heritage",
-    color: "PG",
-    image: "/mantels/heritage.png",
-    finish: "PG",
-    size: '73-1/2"',
-    cadPdf: "/cad/heritage.pdf",
-    description:
-      "The Heritage Mantel is a traditional precast fireplace surround that captures classic elegance with its clean lines, refined molding, and timeless design. Built from durable precast stone, it delivers the beauty of a handcrafted wood mantel while eliminating the need for ongoing maintenance. Easy to install and designed to complement a wide range of interiors, the Heritage serves as a sophisticated focal point for both gas and electric fireplaces, offering lasting style and functionality for any living space.",
-  },
-  {
-    slug: "nullarbor",
-    name: "Custom Nullarbor",
-    color: "PG",
-    finish: "PG",
-    size: '46"',
-    description:
-      "The Custom Nullarbor Mantel brings contemporary elegance to your fireplace with a precast design tailored to your space. Its clean lines, smooth finish, and sleek profile create a refined, modern statement while maintaining exceptional durability. Subtle detailing complements both gas and electric fireplaces, offering a versatile centerpiece that balances style with function.",
-  },
-  {
-    slug: "manly",
-    name: "Manly",
-    color: "Seaside",
-    image: "/mantels/manly.png",
-    finish: "Old World",
-    size: '66"',
-    cadPdf: "/cad/manly.pdf",
-    description:
-      "The Manly Mantel is a traditional precast fireplace surround that combines classic architectural details with timeless elegance. Designed with clean lines, symmetrical structure, and subtle ornamental molding, it creates a refined frame that enhances the beauty of any fireplace. Expertly crafted from high-quality precast material, this mantel delivers lasting durability while maintaining the sophistication of traditional craftsmanship.",
-  },
-  {
-    slug: "sausalito",
-    name: "Sausalito",
-    color: "PG",
-    finish: "PG",
-    size: '43-1/12"',
-    description:
-      "The Sausalito Mantel is a sleek precast fireplace surround that combines modern elegance with minimalist design. Featuring clean lines, geometric simplicity, and a smooth polished finish, this contemporary mantel creates a sophisticated focal point for any living space. Crafted from durable, high-quality materials, it delivers both style and longevity, making it ideal for gas or electric fireplaces.",
-  },
-];
-
 export function getMantelProduct(slug: string) {
   return mantelProducts.find((p) => p.slug === slug);
-}
-
-export interface OverstockProduct {
-  slug: string;
-  name: string;
-  color: string;
-  finish: string;
-  size: string;
-  description: string;
-  image?: string;
-  cadPdf?: string;
-}
-
-export function getOverstockProduct(slug: string): OverstockProduct | undefined {
-  return overstockProducts.find((p) => p.slug === slug);
 }
 
 // --- Wood species options (solid-wood mantels & wood beams only) ---

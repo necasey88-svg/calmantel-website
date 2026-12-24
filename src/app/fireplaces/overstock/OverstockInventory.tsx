@@ -5,6 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { OverstockFireplace } from "./page";
+import { trackEvent, trackLeadConversion } from "@/lib/analytics";
+
+const PICKUP_ACCESS_KEY = "b1598619-2b9b-4e72-b8da-64815d1f9037";
 
 type FilterKey = "All" | OverstockFireplace["category"];
 type PickupItem = OverstockFireplace & {
@@ -33,6 +36,9 @@ export default function OverstockInventory({
   const [location, setLocation] = useState("All Warehouses");
   const [search, setSearch] = useState("");
   const [pickupItems, setPickupItems] = useState<PickupItem[]>([]);
+  const [pickupSubmitted, setPickupSubmitted] = useState(false);
+  const [pickupLoading, setPickupLoading] = useState(false);
+  const [pickupError, setPickupError] = useState("");
 
   const manufacturers = useMemo(
     () => [...new Set(fireplaces.map((fireplace) => fireplace.manufacturer))].sort(),
@@ -70,11 +76,22 @@ export default function OverstockInventory({
     return `${item.location}-${item.sku}`;
   }
 
+  // Any change to the pickup list after a successful submit means the new
+  // list was never actually sent, so drop back to the form instead of still
+  // showing "request received" for items that haven't been submitted. Only
+  // reset the confirmation when the list actually changes — clicking "Add to
+  // Pickup List" on an item already at its max quantity is a no-op and must
+  // leave an existing confirmation alone.
   function addPickupItem(fireplace: OverstockFireplace) {
-    setPickupItems((items) => {
-      const key = itemKey(fireplace);
-      const existing = items.find((item) => itemKey(item) === key);
+    const key = itemKey(fireplace);
+    const existing = pickupItems.find((item) => itemKey(item) === key);
 
+    if (existing && existing.requestedQuantity >= existing.quantity) {
+      return;
+    }
+
+    setPickupSubmitted(false);
+    setPickupItems((items) => {
       if (!existing) {
         return [...items, { ...fireplace, requestedQuantity: 1 }];
       }
@@ -88,6 +105,7 @@ export default function OverstockInventory({
   }
 
   function updatePickupQuantity(key: string, quantity: number) {
+    setPickupSubmitted(false);
     setPickupItems((items) =>
       items.map((item) =>
         itemKey(item) === key
@@ -98,7 +116,43 @@ export default function OverstockInventory({
   }
 
   function removePickupItem(key: string) {
+    setPickupSubmitted(false);
     setPickupItems((items) => items.filter((item) => itemKey(item) !== key));
+  }
+
+  async function handlePickupSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setPickupLoading(true);
+    setPickupError("");
+
+    const formData = new FormData(e.currentTarget);
+    formData.set("access_key", PICKUP_ACCESS_KEY);
+    formData.set("subject", "Will-Call Pickup Request");
+    formData.set("from_name", "California Mantel & Fireplace Website");
+    formData.set("Pickup Items", pickupSummary);
+
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: formData,
+      });
+      const json = await res.json();
+      if (json.success) {
+        trackEvent("will_call_pickup_submit", {
+          pickup_items: pickupSummary,
+          page_path: window.location.pathname,
+        });
+        trackLeadConversion({ lead_type: "overstock_will_call", page_path: window.location.pathname });
+        setPickupSubmitted(true);
+      } else {
+        setPickupError("Something went wrong. Please try again or call us directly.");
+      }
+    } catch {
+      setPickupError("Network error. Please check your connection and try again.");
+    } finally {
+      setPickupLoading(false);
+    }
   }
 
   return (
@@ -250,53 +304,63 @@ export default function OverstockInventory({
               })}
             </div>
 
-            <form action="https://api.web3forms.com/submit" method="POST" className="space-y-4 border border-[color:var(--sand-deep)] p-5">
-              <input type="hidden" name="access_key" value="b1598619-2b9b-4e72-b8da-64815d1f9037" />
-              <input type="hidden" name="subject" value="Will-Call Pickup Request" />
-              <input type="hidden" name="from_name" value="California Mantel & Fireplace Website" />
-              <input type="hidden" name="Pickup Items" value={pickupSummary} />
-              <input
-                type="hidden"
-                name="redirect"
-                value="https://www.calmantel.com/fireplaces/overstock/inquiry/thank-you"
-              />
-              <input
-                type="checkbox"
-                name="botcheck"
-                tabIndex={-1}
-                autoComplete="off"
-                className="hidden"
-                aria-hidden="true"
-              />
+            {pickupSubmitted ? (
+              <div className="border border-[color:var(--sand-deep)] bg-[#F9F7F3] p-5 text-center">
+                <h4
+                  className="text-lg font-medium text-[color:var(--ink)]"
+                  style={{ fontFamily: "var(--font-playfair)" }}
+                >
+                  Thank you. Your pickup request was received.
+                </h4>
+                <p className="mt-2 text-sm leading-relaxed text-[color:var(--ink)]/58">
+                  Our team will review your pickup list and follow up to confirm availability and
+                  pickup details.
+                </p>
+              </div>
+            ) : (
+              <form onSubmit={handlePickupSubmit} className="space-y-4 border border-[color:var(--sand-deep)] p-5">
+                <input
+                  type="checkbox"
+                  name="botcheck"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  className="hidden"
+                  aria-hidden="true"
+                />
 
-              <label className="block">
-                <span className="mb-2 block text-sm font-medium text-[color:var(--ink)]">Name</span>
-                <input
-                  type="text"
-                  name="name"
-                  autoComplete="name"
-                  required
-                  className="w-full border border-[color:var(--sand-deep)] bg-white px-4 py-3 text-sm outline-none focus:border-[color:var(--accent)]"
-                />
-              </label>
-              <label className="block">
-                <span className="mb-2 block text-sm font-medium text-[color:var(--ink)]">Email</span>
-                <input
-                  type="email"
-                  name="email"
-                  autoComplete="email"
-                  required
-                  className="w-full border border-[color:var(--sand-deep)] bg-white px-4 py-3 text-sm outline-none focus:border-[color:var(--accent)]"
-                />
-              </label>
-              <CommunicationPreference includePhone />
-              <button
-                type="submit"
-                className="w-full bg-[color:var(--ink)] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[color:var(--accent)]"
-              >
-                Request Pickup Confirmation
-              </button>
-            </form>
+                <label className="block">
+                  <span className="mb-2 block text-sm font-medium text-[color:var(--ink)]">Name</span>
+                  <input
+                    type="text"
+                    name="name"
+                    autoComplete="name"
+                    required
+                    className="w-full border border-[color:var(--sand-deep)] bg-white px-4 py-3 text-sm outline-none focus:border-[color:var(--accent)]"
+                  />
+                </label>
+                <label className="block">
+                  <span className="mb-2 block text-sm font-medium text-[color:var(--ink)]">Email</span>
+                  <input
+                    type="email"
+                    name="email"
+                    autoComplete="email"
+                    required
+                    className="w-full border border-[color:var(--sand-deep)] bg-white px-4 py-3 text-sm outline-none focus:border-[color:var(--accent)]"
+                  />
+                </label>
+                <CommunicationPreference includePhone />
+                {pickupError && (
+                  <p className="border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">{pickupError}</p>
+                )}
+                <button
+                  type="submit"
+                  disabled={pickupLoading}
+                  className="w-full bg-[color:var(--ink)] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[color:var(--accent)] disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {pickupLoading ? "Sending…" : "Request Pickup Confirmation"}
+                </button>
+              </form>
+            )}
           </div>
         ) : (
           <div className="mt-6 border border-dashed border-[color:var(--sand-deep)] bg-[#F9F7F3] px-5 py-6 text-sm text-[color:var(--ink)]/55">

@@ -52,6 +52,17 @@ function getLinkEvent(anchor: HTMLAnchorElement) {
     };
   }
 
+  if (href === "/fireplaces/gas-inserts" || href.startsWith("/fireplaces/gas-inserts/") || href.startsWith("/fireplaces/gas-inserts?")) {
+    return {
+      name: "gas_inserts_page_click",
+      leadType: "gas_inserts",
+      params: {
+        destination: href,
+        link_text: label,
+      },
+    };
+  }
+
   if (href === "/estimate") {
     return {
       name: "estimate_link_click",

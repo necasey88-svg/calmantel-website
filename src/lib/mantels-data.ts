@@ -210,7 +210,7 @@ export const mantelCategories: MantelCategory[] = [
     title: "Wood Surrounds",
     tagline: "Solid Wood · Painted · Stained",
     description:
-      "Our handcrafted wood mantel surrounds are built from solid hardwoods and MDF and finished in your choice of paint or stain. Perfect for traditional, transitional, and craftsman-style homes.",
+      "Our handcrafted wood mantel surrounds are built from solid wood and finished in your choice of paint or stain. Perfect for traditional, transitional, and craftsman-style homes.",
     products: [
       {
         name: "Craftsman Wood Surround",

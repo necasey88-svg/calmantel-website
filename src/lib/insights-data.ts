@@ -9,6 +9,17 @@ export type InsightPost = {
     heading?: string;
     body?: string;
     image?: { src: string; alt: string };
+    // Optional CTA panel — only rendered when present, so other posts are unaffected.
+    cta?: {
+      heading?: string;
+      text?: string;
+      buttons: { label: string; href: string; variant: "primary" | "secondary" }[];
+    };
+    // Optional photo gallery — only rendered when present, so other posts are unaffected.
+    gallery?: {
+      heading?: string;
+      images: { src: string; alt: string; caption: string }[];
+    };
   }[];
 };
 
@@ -47,8 +58,40 @@ export const insightPosts: InsightPost[] = [
         body: "Have your measurements in hand? Compare them against the [gas inserts we carry](/fireplaces/gas-inserts), or [book a showroom consultation](/booking) and our team will help you match the right insert size and model to your firebox.",
       },
       {
+        cta: {
+          heading: "Have your measurements? Let's match them to an insert.",
+          text: "Bring your five measurements to a showroom consultation, or compare the gas inserts we carry.",
+          buttons: [
+            { label: "Book a Showroom Consultation", href: "/booking", variant: "primary" },
+            { label: "Browse Gas Inserts", href: "/fireplaces/gas-inserts", variant: "secondary" },
+          ],
+        },
+      },
+      {
         heading: "Clearance and Mantel Fit",
         body: "Every insert requires minimum clearances to combustible materials, including your mantel. If you have a wood surround, the insert's documentation will specify how far the mantel must sit above and to the sides of the unit. This is where aesthetics and safety collide. A beautifully proportioned mantel installed two inches too close to the insert violates code. Plan both elements together, rather than buying the insert first and the mantel second, to avoid that headache entirely. Current [fireplace design trends for California homes](/insights/modern-fireplace-design-trends-2026) emphasize clean surrounds with generous proportions, and those proportions depend on knowing your clearance numbers upfront.",
+      },
+      {
+        gallery: {
+          heading: "Recent gas insert installations",
+          images: [
+            {
+              src: "/projects/audited-before-after/01-29073-heat-and-glo-supreme-25-gas-insert-after.webp",
+              alt: "Heat & Glo Supreme 25 gas insert installed in a stone fireplace surround",
+              caption: "Heat & Glo Supreme 25 gas insert in a stone surround",
+            },
+            {
+              src: "/projects/audited-before-after/13-28929-heat-and-glo-supreme-35-with-woomera-old-world-after.webp",
+              alt: "Heat & Glo Supreme 35 gas insert with a Woomera mantel surround in a living room",
+              caption: "Heat & Glo Supreme 35 gas insert with a Woomera surround",
+            },
+            {
+              src: "/projects/audited-before-after/17-27960-heat-and-glo-supreme-35-with-iron-age-front-new-bronze-after.webp",
+              alt: "Heat & Glo Supreme 35 gas insert with an Iron Age front and a wood beam mantel above",
+              caption: "Heat & Glo Supreme 35 gas insert with an Iron Age front and wood beam",
+            },
+          ],
+        },
       },
       {
         heading: "Gas Insert Venting: Direct Vent, B-Vent, and What Works for Retrofits",
@@ -56,6 +99,9 @@ export const insightPosts: InsightPost[] = [
       },
       {
         body: "Not sure which venting setup fits your chimney? Every fireplace is a little different. [Book a showroom consultation](/booking) at our Anaheim, Dublin, or Sacramento showroom to see inserts in person and talk through venting, fit, and finish with a hearth specialist.",
+      },
+      {
+        body: "Find your nearest showroom: [Anaheim showroom](/showrooms/anaheim), [Sacramento showroom](/showrooms/sacramento), or [Dublin showroom](/showrooms/dublin).",
       },
       {
         image: {
@@ -128,6 +174,16 @@ export const insightPosts: InsightPost[] = [
       {
         heading: "Your Next Step Toward the Right Insert",
         body: "Choosing a gas fireplace insert comes down to five decisions: size, venting type, BTU output, fuel source, and who installs it. Get those right and you'll have an appliance that heats efficiently, looks proportional to your space, and meets code on the first inspection. Get one wrong and you're looking at returns, rework, or a unit that never quite performs the way you expected. If you're in California or Nevada and want to see inserts sized alongside mantels and surrounds in a real showroom setting, California Mantel & Fireplace has been helping homeowners and builders make these decisions since 1987. Our studio approach means you can evaluate proportions, clearances, and finishes together rather than guessing from spec sheets. [Browse our gas fireplace inserts](/fireplaces/gas-inserts), then [book a showroom consultation](/booking) before you commit to a unit.",
+      },
+      {
+        cta: {
+          heading: "Ready to choose your gas insert?",
+          text: "Compare the gas inserts we carry, or book a consultation and we'll help you match the right size and model to your firebox.",
+          buttons: [
+            { label: "Book a Showroom Consultation", href: "/booking", variant: "primary" },
+            { label: "Browse Gas Inserts", href: "/fireplaces/gas-inserts", variant: "secondary" },
+          ],
+        },
       },
     ],
   },

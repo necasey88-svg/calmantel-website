@@ -265,14 +265,34 @@ const nextConfig: NextConfig = {
       { source: "/blog/:slug*", destination: "/insights", permanent: true },
       { source: "/blog-1/:slug*", destination: "/insights", permanent: true },
 
-      // Overstock — old "-1" section prefix. Items still in current
-      // inventory map directly; discontinued items fall back to the listing.
-      { source: "/overstock-sale-1", destination: "/overstock-sale", permanent: true },
-      { source: "/overstock-sale-1/p/heritage", destination: "/overstock-sale/p/heritage", permanent: true },
-      { source: "/overstock-sale-1/p/nullarbor", destination: "/overstock-sale/p/nullarbor", permanent: true },
-      { source: "/overstock-sale-1/p/nullarbor-1", destination: "/overstock-sale/p/nullarbor", permanent: true },
-      { source: "/overstock-sale-1/p/manly", destination: "/overstock-sale/p/manly", permanent: true },
-      { source: "/overstock-sale-1/p/sausalito", destination: "/overstock-sale/p/sausalito", permanent: true },
+      // Overstock mantel page retired (Natalie Casey, 2026-12-24). The
+      // listing and its 4 product pages are gone — send everything to the
+      // live mantel catalog, with the 4 known product slugs going straight
+      // to their matching regular product page instead of the generic
+      // listing. statusCode: 301 (not permanent: true, which emits a 308)
+      // to match the repo's existing real-301 convention (see the insights
+      // redirects above).
+      { source: "/overstock-sale", destination: "/mantels", statusCode: 301 },
+      { source: "/overstock-sale/", destination: "/mantels", statusCode: 301 },
+      { source: "/overstock-sale/p/heritage", destination: "/mantels/p/heritage", statusCode: 301 },
+      { source: "/overstock-sale/p/heritage/", destination: "/mantels/p/heritage", statusCode: 301 },
+      { source: "/overstock-sale/p/manly", destination: "/mantels/p/manly", statusCode: 301 },
+      { source: "/overstock-sale/p/manly/", destination: "/mantels/p/manly", statusCode: 301 },
+      { source: "/overstock-sale/p/nullarbor", destination: "/mantels/p/nullarbor", statusCode: 301 },
+      { source: "/overstock-sale/p/nullarbor/", destination: "/mantels/p/nullarbor", statusCode: 301 },
+      { source: "/overstock-sale/p/sausalito", destination: "/mantels/p/sausalito", statusCode: 301 },
+      { source: "/overstock-sale/p/sausalito/", destination: "/mantels/p/sausalito", statusCode: 301 },
+      // Unknown/legacy overstock-sale product slugs fall back to the live mantel catalog.
+      { source: "/overstock-sale/p/:slug*", destination: "/mantels", statusCode: 301 },
+
+      // Overstock — old "-1" section prefix, repointed in one hop to the live
+      // mantel catalog now that /overstock-sale itself is retired (see above).
+      { source: "/overstock-sale-1", destination: "/mantels", statusCode: 301 },
+      { source: "/overstock-sale-1/p/heritage", destination: "/mantels/p/heritage", statusCode: 301 },
+      { source: "/overstock-sale-1/p/nullarbor", destination: "/mantels/p/nullarbor", statusCode: 301 },
+      { source: "/overstock-sale-1/p/nullarbor-1", destination: "/mantels/p/nullarbor", statusCode: 301 },
+      { source: "/overstock-sale-1/p/manly", destination: "/mantels/p/manly", statusCode: 301 },
+      { source: "/overstock-sale-1/p/sausalito", destination: "/mantels/p/sausalito", statusCode: 301 },
 
       // GSC redirect audit (2026-09-17): these items dropped out of the
       // overstock section but are still sold as regular-priced mantels
@@ -295,8 +315,9 @@ const nextConfig: NextConfig = {
       { source: "/overstock-sale-1/p/raised-hearth", destination: "/mantels/hearths", permanent: true },
 
       // Anything else under the old overstock section with no live match
-      // falls back to the current listing page.
-      { source: "/overstock-sale-1/p/:slug*", destination: "/overstock-sale", permanent: true },
+      // falls back to the live mantel catalog, now that /overstock-sale
+      // itself is retired.
+      { source: "/overstock-sale-1/p/:slug*", destination: "/mantels", statusCode: 301 },
 
       // ── rank-1019 404 cleanup (2026-10-19) ──────────────────────────────────
       // 196 historical URLs (ASP.NET + DealerOn eras) were still 404ing on the
@@ -480,7 +501,8 @@ const nextConfig: NextConfig = {
 
       // Misc single pages
       { source: "/careers.html", destination: "/careers", permanent: true },
-      { source: "/current-specials", destination: "/overstock-sale", permanent: true },
+      // /overstock-sale is retired (see above) — send straight to /mantels.
+      { source: "/current-specials", destination: "/mantels", statusCode: 301 },
       { source: "/gas-insert-remodel", destination: "/fireplaces/gas-inserts", permanent: true },
       { source: "/request-a-quote", destination: "/contact", permanent: true },
       { source: "/service_support", destination: "/contact", permanent: true },
