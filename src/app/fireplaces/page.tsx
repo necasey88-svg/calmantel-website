@@ -3,6 +3,9 @@ import Image from "next/image";
 import InstantEstimateCTA from "@/components/InstantEstimateCTA";
 import EditorialPageHero from "@/components/EditorialPageHero";
 import GasFireplaceQualifier from "@/components/GasFireplaceQualifier";
+import JsonLd from "@/components/JsonLd";
+import { SITE_URL } from "@/lib/business-data";
+import { collectionPageSchema } from "@/lib/schema";
 
 export const metadata = {
   title: "Gas, Electric & Outdoor Fireplaces | California Mantel",
@@ -12,6 +15,12 @@ export const metadata = {
 };
 
 const types = [
+  {
+    title: "Built-In Gas Fireplaces",
+    description:
+      "Linear, traditional, see-through, and multi-sided direct-vent gas fireplaces for new construction and remodels.",
+    href: "/fireplaces/gas",
+  },
   {
     title: "Gas Inserts",
     description:
@@ -56,9 +65,30 @@ const brands = [
   { name: "Outdoor Great Room", logo: "/brands/outdoor-great-room.webp", href: "/fireplaces" },
 ];
 
+const pageUrl = `${SITE_URL}/fireplaces`;
+
+const pageSchema = collectionPageSchema({
+  url: pageUrl,
+  name: metadata.title,
+  description: metadata.description,
+  breadcrumbs: [
+    { name: "Home", url: `${SITE_URL}/` },
+    { name: "Fireplaces", url: pageUrl },
+  ],
+  items: [
+    { name: "Built-In Gas Fireplaces", url: `${SITE_URL}/fireplaces/gas` },
+    { name: "Gas Inserts", url: `${SITE_URL}/fireplaces/gas-inserts` },
+    { name: "Electric Fireplaces", url: `${SITE_URL}/fireplaces/electric` },
+    { name: "Outdoor Fireplaces", url: `${SITE_URL}/fireplaces/outdoor` },
+    { name: "Overstock Sale", url: `${SITE_URL}/fireplaces/overstock` },
+    { name: "Service & Repair", url: `${SITE_URL}/fireplaces/service-repair` },
+  ],
+});
+
 export default function FireplacesPage() {
   return (
     <>
+      <JsonLd data={pageSchema} />
       <EditorialPageHero
         eyebrow="Gas / Electric / Outdoor"
         title="Fireplaces selected around the room."

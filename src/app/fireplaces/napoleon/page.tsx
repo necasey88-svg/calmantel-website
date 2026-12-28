@@ -3,6 +3,9 @@ import Image from "next/image";
 import { getFireplaceCategory } from "@/lib/fireplaces-data";
 import PricingCTA from "@/components/PricingCTA";
 import InstantEstimateCTA from "@/components/InstantEstimateCTA";
+import JsonLd from "@/components/JsonLd";
+import { SITE_URL } from "@/lib/business-data";
+import { collectionPageSchema } from "@/lib/schema";
 
 export const metadata = {
   title: "Napoleon Fireplaces | California Mantel & Fireplace",
@@ -10,12 +13,24 @@ export const metadata = {
   alternates: { canonical: "/fireplaces/napoleon" },
 };
 
+const pageSchema = collectionPageSchema({
+  url: `${SITE_URL}/fireplaces/napoleon`,
+  name: metadata.title,
+  description: metadata.description,
+  breadcrumbs: [
+    { name: "Home", url: `${SITE_URL}/` },
+    { name: "Fireplaces", url: `${SITE_URL}/fireplaces` },
+    { name: "Napoleon", url: `${SITE_URL}/fireplaces/napoleon` },
+  ],
+});
+
 export default function NapoleonPage() {
   const category = getFireplaceCategory("napoleon");
   if (!category) return <div />;
 
   return (
     <>
+      <JsonLd data={pageSchema} />
       <section className="bg-[#F9F7F3] border-b border-[color:var(--sand-deep)] py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-10 lg:gap-16 items-start">

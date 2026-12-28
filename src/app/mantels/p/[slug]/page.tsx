@@ -78,6 +78,31 @@ export default async function MantelProductPage({ params }: { params: Promise<{ 
     .slice(0, 4);
 
   const pageUrl = `${SITE_URL}/mantels/p/${product.slug}`;
+
+  // Precast concrete and solid wood are the only two mantel materials we sell — see isSolidWoodProduct().
+  const materialLabel = isSolidWoodProduct(product) ? "Solid Wood" : "Precast Concrete";
+  const productImages = (product.images?.length ? product.images : product.image ? [product.image] : []).map(
+    (src) => (src.startsWith("http") ? src : `${SITE_URL}${src}`),
+  );
+
+  const productNode = {
+    "@type": "Product",
+    "@id": `${pageUrl}#product`,
+    name: `${product.name} Fireplace Mantel`,
+    description: product.description,
+    url: pageUrl,
+    ...(productImages.length > 0 ? { image: productImages } : {}),
+    brand: {
+      "@type": "Brand",
+      name: "California Mantel & Fireplace",
+    },
+    manufacturer: {
+      "@id": `${SITE_URL}#organization`,
+    },
+    category: `Fireplace Mantels > ${typeLabel[product.type]}`,
+    material: materialLabel,
+  };
+
   const pageSchema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -89,6 +114,7 @@ export default async function MantelProductPage({ params }: { params: Promise<{ 
         description: product.description,
         ...(product.image ? { primaryImageOfPage: `${SITE_URL}${product.image}` } : {}),
         breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+        mainEntity: { "@id": `${pageUrl}#product` },
       },
       {
         "@type": "BreadcrumbList",
@@ -99,6 +125,7 @@ export default async function MantelProductPage({ params }: { params: Promise<{ 
           { "@type": "ListItem", position: 3, name: product.name, item: pageUrl },
         ],
       },
+      productNode,
     ],
   };
 

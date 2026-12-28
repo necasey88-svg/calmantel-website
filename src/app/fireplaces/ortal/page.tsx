@@ -3,6 +3,9 @@ import Image from "next/image";
 import PricingCTA from "@/components/PricingCTA";
 import InstantEstimateCTA from "@/components/InstantEstimateCTA";
 import ConsultationCTA from "@/components/ConsultationCTA";
+import JsonLd from "@/components/JsonLd";
+import { SITE_URL } from "@/lib/business-data";
+import { collectionPageSchema } from "@/lib/schema";
 
 export const metadata = {
   title: "Ortal Fireplaces | California Mantel & Fireplace",
@@ -10,6 +13,17 @@ export const metadata = {
     "Ortal gas fireplaces — Israeli-designed, European-engineered front-facing and traditional gas fireplaces with Cool Wall Technology. Authorized Ortal dealer and installer.",
   alternates: { canonical: "/fireplaces/ortal" },
 };
+
+const pageSchema = collectionPageSchema({
+  url: `${SITE_URL}/fireplaces/ortal`,
+  name: metadata.title,
+  description: metadata.description,
+  breadcrumbs: [
+    { name: "Home", url: `${SITE_URL}/` },
+    { name: "Fireplaces", url: `${SITE_URL}/fireplaces` },
+    { name: "Ortal", url: `${SITE_URL}/fireplaces/ortal` },
+  ],
+});
 
 const traditional = [
   {
@@ -76,6 +90,7 @@ const frontFacingSeries = [
 export default function OrtalPage() {
   return (
     <>
+      <JsonLd data={pageSchema} />
       {/* Hero */}
       <section className="bg-[#F9F7F3] border-b border-[color:var(--sand-deep)] py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

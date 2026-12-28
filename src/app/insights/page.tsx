@@ -11,6 +11,26 @@ export const metadata = {
 
 const posts = [
   {
+    slug: "precast-mantel-manufacturing-california",
+    title: "Precast Mantel Manufacturing in California: What to Know",
+    excerpt:
+      "Learn how California-manufactured precast concrete mantels are molded, cured, and hand-finished — plus how to compare precast vs. solid wood, check clearances, and plan installation.",
+    date: "December 28, 2026",
+    author: "Natalie Casey",
+    category: "Mantels & Craftsmanship",
+    image: "/projects/audited-new-construction/05-29124-pitcairn-old-world-kingsbury.webp",
+  },
+  {
+    slug: "fireplace-mantel-buyers-guide",
+    title: "Fireplace Mantel Buyer's Guide: Precast Concrete vs. Solid Wood, Sizing & Clearances",
+    excerpt:
+      "How to choose the right fireplace mantel for a California home — comparing precast concrete surrounds, solid wood mantels, and beams, plus sizing rules, clearances, and finish selection.",
+    date: "December 28, 2026",
+    author: "Natalie Casey",
+    category: "Buying Guide",
+    image: "/projects/audited-new-construction/13-25396-heat-and-glo-true-42-tranquil-greige-with-padthaway-stone-worl.webp",
+  },
+  {
     slug: "how-to-choose-a-gas-fireplace-insert",
     title: "Choose a Gas Fireplace Insert: Size, BTU, Venting",
     excerpt:

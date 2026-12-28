@@ -3,6 +3,9 @@ import Image from "next/image";
 import { getFireplaceCategory } from "@/lib/fireplaces-data";
 import PricingCTA from "@/components/PricingCTA";
 import InstantEstimateCTA from "@/components/InstantEstimateCTA";
+import JsonLd from "@/components/JsonLd";
+import { SITE_URL } from "@/lib/business-data";
+import { collectionPageSchema } from "@/lib/schema";
 
 export const metadata = {
   title: "Heat & Glo Fireplaces | California Mantel & Fireplace",
@@ -11,12 +14,24 @@ export const metadata = {
   alternates: { canonical: "/fireplaces/heat-and-glo" },
 };
 
+const pageSchema = collectionPageSchema({
+  url: `${SITE_URL}/fireplaces/heat-and-glo`,
+  name: metadata.title,
+  description: metadata.description,
+  breadcrumbs: [
+    { name: "Home", url: `${SITE_URL}/` },
+    { name: "Fireplaces", url: `${SITE_URL}/fireplaces` },
+    { name: "Heat & Glo", url: `${SITE_URL}/fireplaces/heat-and-glo` },
+  ],
+});
+
 export default function HeatAndGloPage() {
   const category = getFireplaceCategory("heat-and-glo");
   if (!category) return <div />;
 
   return (
     <>
+      <JsonLd data={pageSchema} />
       <section className="bg-[#F9F7F3] border-b border-[color:var(--sand-deep)] py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <nav className="text-sm text-[color:var(--ink)]/55 mb-4">

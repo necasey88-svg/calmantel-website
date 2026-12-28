@@ -140,6 +140,10 @@ export const insightPosts: InsightPost[] = [
         body: "You can absolutely handle the research, measuring, and comparing features on your own. That homework saves time and money. But certain steps require a licensed professional, and this is where cutting corners creates real risk. Have a certified technician inspect your chimney to assess structural integrity and confirm your flue can accept a liner. Gas line work requires a licensed plumber or gas fitter in both California and Nevada. And installing the insert itself involves testing gas connections, verifying combustion air supply, and confirming clearances to combustible materials. If you're also selecting a mantel, having a single team coordinate the insert and the surround avoids the clearance conflicts we described earlier. That integrated approach — designing the full fireplace composition rather than assembling it in pieces — is where the difference between a good result and a great one shows up.",
       },
       {
+        heading: "What Affects the Cost of a Gas Fireplace Insert Project?",
+        body: "Because every existing fireplace, chimney, and gas run is different, a turnkey gas insert installation is quoted to the home rather than as a flat box price. Five factors drive the total project cost. Insert tier and size: larger viewing areas, higher BTU ratings, cast-iron or architectural fronts, and premium flame/log packages (such as [Heat & Glo Supreme](/fireplaces/gas-inserts/supreme) and [Escape](/fireplaces/gas-inserts/escape), [Mendota FireIn](/fireplaces/gas-inserts/mendota-firein), or [Ortal Wilderness](/fireplaces/gas-inserts/ortal-wilderness)) sit at different equipment tiers than entry models like the [Heat & Glo Provident](/fireplaces/gas-inserts/provident). Chimney liner and venting: direct-vent inserts require a dedicated dual-liner (intake and exhaust) run up the existing flue to a new termination cap, and taller two-story chimneys, steep roof pitches, or offset flues add liner length and labor. Gas line and electrical access: if a properly sized gas stub and 110V power are already inside the firebox, hookup is straightforward, while running a new gas line from the meter or adding an electrical circuit adds trade scope. Surround, trim, and mantel updates: standard backing plates cover the gap around the insert cleanly, while custom-cut surrounds, new hearth stone, or pairing the insert with a new [precast concrete](/mantels/contemporary) or [solid wood mantel](/mantels/wood-surrounds) changes the finish scope. Permits and local inspection: many California and Nevada jurisdictions require a mechanical/gas permit and final inspection, which our team coordinates as part of a turnkey install. The fastest way to get an accurate number for your home is to bring your five firebox measurements and a quick photo of your fireplace to a [consultation](/booking) or [request a project estimate](/estimate).",
+      },
+      {
         heading: "Frequently Asked Questions",
         body: "A few of the questions we hear most often from homeowners weighing a gas insert.",
       },
@@ -170,6 +174,14 @@ export const insightPosts: InsightPost[] = [
       {
         heading: "How do I plan my surround and mantel design so it stays compliant and looks proportional?",
         body: "Start with the insert's published clearance requirements, then design your mantel height, depth, and side legs around those constraints. If you are changing facing materials like tile or stone, confirm final dimensions with your installer so finish thickness does not create clearance or fit issues.",
+      },
+      {
+        heading: "What determines the total installed cost of a gas fireplace insert?",
+        body: "Turnkey cost depends on five factors: the insert model and size tier, chimney height and direct-vent liner length, whether gas and electrical lines already reach the firebox, any surround or mantel finish upgrades, and local permit/inspection requirements.",
+      },
+      {
+        heading: "What five measurements do I need before shopping for a gas insert?",
+        body: "Measure your front opening width, front opening height, firebox depth, rear wall width, and rear height. Because masonry fireboxes taper toward the back, rear width and depth often determine which insert size will fit.",
       },
       {
         heading: "Your Next Step Toward the Right Insert",
@@ -355,6 +367,251 @@ export const insightPosts: InsightPost[] = [
       },
     ],
   },
+  {
+    slug: "precast-mantel-manufacturing-california",
+    title: "Precast Mantel Manufacturing in California: What to Know",
+    excerpt:
+      "Learn how California-manufactured precast concrete mantels are molded, cured, and hand-finished — plus how to compare precast vs. solid wood, check clearances, and plan installation.",
+    date: "December 28, 2026",
+    author: "Natalie Casey",
+    category: "Mantels & Craftsmanship",
+    content: [
+      {
+        body: "Your mantel is the first thing people notice on a fireplace wall. If the profile is off, the finish fights the room, or the clearances were guessed, you feel it every time you walk by. A precast concrete mantel (often called cast stone) is a fireplace surround, shelf, or beam cast in a workshop mold, cured under controlled conditions, and hand-finished before it ever reaches your home. Below is how California Mantel & Fireplace manufactures precast concrete and solid wood mantels in California, how precast compares to natural stone and wood, and what to check before you order.",
+      },
+      {
+        image: {
+          src: "/projects/audited-new-construction/05-29124-pitcairn-old-world-kingsbury.webp",
+          alt: "Pitcairn precast concrete fireplace mantel finished in Old World Kingsbury installed in a California living room",
+        },
+      },
+      {
+        heading: "What to Know Before You Order",
+        body: "Confirm your appliance clearances first — the fireplace or [gas insert](/fireplaces/gas-inserts) manual drives material choice and opening dimensions. Size the mantel to the firebox opening, not the whole wall, since proportion starts at the fire view. Precast concrete is non-combustible, which allows tighter surround placement than combustible wood, though every appliance still has its own clearance rules. Custom manufacturing solves tricky walls — non-standard openings, wraparound tile returns, and architectural period details are far easier when the shop builds the surround in-house. California seismic anchoring matters, since heavy precast surrounds need solid framing blocking and proper mechanical anchors — never drywall anchors alone. And reviewing physical finish samples in natural light beats guessing from a screen.",
+      },
+      {
+        heading: "What Is a Precast Concrete Mantel?",
+        body: "A precast mantel is cast in a precision mold from a concrete / cast-stone mix, reinforced, cured under controlled shop conditions, and hand-finished. You are not carving stone on site — you are installing a manufactured architectural surround built to exact profile dimensions.",
+      },
+      {
+        heading: "How Precast Differs from Natural Stone",
+        body: "Natural limestone or marble is milled from quarried slabs. It can look beautiful, but it is extremely heavy, unpredictable in veining, and prone to fissures during shipping or installation. Precast concrete delivers a refined stone look with tighter control over profile, color consistency, and texture — and at a more manageable weight for residential framing.",
+      },
+      {
+        heading: "How We Manufacture a Precast Mantel in California",
+        body: "Catalog drop-ships rarely tell you how a surround was built. Quality shows up in three stages: the mold, the cure, and the finish.",
+      },
+      {
+        heading: "Design Approval and Mold Work",
+        body: "Every mantel begins with the profile — leg width, header height, shelf projection, and architectural details. Our catalog covers more than 100 proven [contemporary](/mantels/contemporary) and [traditional](/mantels/traditional) profiles, and custom projects start with approved dimensions before mold preparation. A crisp mold is what gives edges and reliefs definition across the room.",
+      },
+      {
+        heading: "Casting, Reinforcement, and Curing",
+        body: "Concrete mix is placed into the mold with internal reinforcement where tensile strength is needed and consolidated to eliminate surface air pockets. Then it cures under controlled conditions. Rushing the cure is what leads to hairline cracking months later — proper curing gives the surround long-term structural stability.",
+      },
+      {
+        heading: "Hand-Applied Finishes and Quality Control",
+        body: "After demolding, our artisans hand-finish edges and apply the color and texture. California Mantel & Fireplace offers 10 base colors across up to four hand-applied surface finishes — Smooth, Old World, Stone World, and Travertine — so subtle artisan variation is part of the look. Before a mantel leaves our Sacramento facility, we verify opening dimensions, color match across multi-piece surrounds, and mounting points.",
+      },
+      {
+        gallery: {
+          heading: "California-Manufactured Precast Mantels in Real Homes",
+          images: [
+            {
+              src: "/projects/audited-new-construction/31-26077-padthaway-smooth-pebble-beach.webp",
+              alt: "Padthaway precast concrete mantel in Smooth Pebble Beach finish",
+              caption: "Padthaway precast concrete surround in Smooth Pebble Beach",
+            },
+            {
+              src: "/projects/audited-new-construction/32-26077-tonso-smooth-bianco.webp",
+              alt: "Tonso precast concrete mantel in Smooth Bianco finish",
+              caption: "Tonso precast concrete surround in Smooth Bianco",
+            },
+            {
+              src: "/projects/audited-before-after/30-26363-heat-and-glo-8kx-tg-with-custom-precast-surround-paint-grade-after.webp",
+              alt: "Custom precast concrete fireplace surround paired with a Heat & Glo 8KX gas fireplace",
+              caption: "Custom precast surround paired with a Heat & Glo 8KX gas fireplace",
+            },
+          ],
+        },
+      },
+      {
+        heading: "Precast Concrete vs. Solid Wood: Which Should You Choose?",
+        body: "Choose based on heat output, visual warmth, and how the room is used. Choose precast concrete when you want a stone, limestone, or smooth architectural concrete look without quarried-stone weight; you are pairing the surround with a higher-output [built-in gas fireplace](/fireplaces/gas) or [gas insert](/fireplaces/gas-inserts) where non-combustible clearances help; or you are finishing an outdoor fireplace that needs UV and weather resistance. Choose solid wood when you want natural wood grain, a warm beam profile, or a custom stain/paint finish (we build solid wood surrounds and beams in Oak, Pecan, Maple, and Beech); your shelf sits well above the firebox and combustible clearance requirements are easily met; or you want to tie the hearth into cabinetry, flooring, or ceiling beams.",
+      },
+      {
+        body: "Because we manufacture both [precast concrete mantels](/mantels) and [solid wood surrounds](/mantels/wood-surrounds) in-house — plus both wood and precast [fireplace beams](/mantels/beams) — you never have to switch shops if your design shifts. Still choosing the appliance? Read [how to choose a gas fireplace insert](/insights/how-to-choose-a-gas-fireplace-insert) first, since clearances always start with the appliance manual.",
+      },
+      {
+        heading: "Proportion, Finishes, and Clearances",
+        body: "Size it to the firebox opening: start with the firebox width and height rather than the overall wall width. As a practical rule of thumb, surround leg width often starts around one-fifth of the firebox opening width, header depth sits slightly taller than leg width, and shelf projection commonly lands around 5 to 8 inches in standard living rooms. On an 8-foot ceiling, keep profiles restrained; on a two-story great room wall, consider an [overmantel](/mantels/overmantels) so the fireplace holds visual weight.",
+      },
+      {
+        body: "Pick a finish that fits the room: compare all 10 base colors and four surface textures on our [colors and finishes](/mantels/colors-finishes) page. For current California palette ideas — including lighter limestone and smooth modern surrounds — see [modern fireplace design trends for 2026](/insights/modern-fireplace-design-trends-2026).",
+      },
+      {
+        body: "Never guess clearances: \"non-combustible\" does not mean zero clearance. Always follow the fireplace manufacturer's installation manual first, followed by California or Nevada local building codes and your inspector. We verify appliance specs alongside the mantel CAD before anything goes into production.",
+      },
+      {
+        image: {
+          src: "/projects/audited-before-after/08-29038-barossa-old-world-bianco-after.webp",
+          alt: "Barossa precast concrete fireplace surround finished in Old World Bianco",
+        },
+      },
+      {
+        heading: "California & Nevada Installation Realities",
+        body: "Both states enforce strict clearance and inspection standards, and California's seismic requirements make proper wall anchoring non-negotiable. Heavy precast surrounds require solid wood blocking inside the framing and mechanical fasteners tied into structural members — never drywall alone. Working with a manufacturer that also installs with its own licensed, factory-trained crews ensures the framing, anchoring, and appliance clearances all match the exact piece built for your home.",
+      },
+      {
+        heading: "Why Working With a Local Manufacturer Beats Ordering Catalog-Only",
+        body: "Buying a surround sight-unseen online means giving up the ability to touch the texture, compare samples next to your flooring and tile, and verify exact firebox dimensions before a heavy crate arrives. At our [Sacramento](/showrooms/sacramento) and [Anaheim](/showrooms/anaheim) showrooms — or via a virtual consultation (with scheduled in-person visits by request) through our [Dublin](/showrooms/dublin) team — you review finishes and proportions directly with the people who manufacture and install the work. Bring your tile, floor samples, and firebox measurements so design, appliance fit, and mounting are solved in one conversation.",
+      },
+      {
+        heading: "Frequently Asked Questions",
+        body: "A few of the questions we hear most often about precast concrete mantels.",
+      },
+      {
+        heading: "What is a precast concrete mantel?",
+        body: "A precast concrete mantel (cast stone) is a fireplace surround, shelf, or beam cast in a workshop mold, reinforced, cured under controlled conditions, and hand-finished before delivery.",
+      },
+      {
+        heading: "Is precast concrete better than solid wood for a fireplace mantel?",
+        body: "Neither is universally \"better\" — it depends on heat clearances and style. Precast concrete is non-combustible and excels with high-heat gas appliances, outdoor fireplaces, and stone-inspired interiors. Solid wood (such as Oak, Pecan, Maple, or Beech) excels when you want natural grain, custom stain or paint, and your appliance clearances allow combustible materials.",
+      },
+      {
+        heading: "What colors and textures are available for California Mantel precast surrounds?",
+        body: "California Mantel & Fireplace offers 10 precast base colors in up to four hand-applied finishes: Smooth, Old World, Stone World, and Travertine.",
+      },
+      {
+        heading: "Do precast mantels still have clearance rules?",
+        body: "Yes. Even though precast concrete is non-combustible, every gas, electric, or wood fireplace has manufacturer-specified framing and facing clearances that must be followed alongside local California or Nevada building codes.",
+      },
+      {
+        heading: "How are heavy precast mantels anchored in California homes?",
+        body: "Heavy precast surrounds require solid framing blocking and structural fasteners anchored into studs or framing members — not drywall anchors — to meet California seismic and safety standards.",
+      },
+      {
+        heading: "Can I customize a precast mantel to fit a non-standard fireplace opening?",
+        body: "Yes. Because we manufacture in-house in California, we can size surrounds to non-standard firebox openings, coordinate with tile or stone veneer build-ups, and verify fit against CAD drawings before casting.",
+      },
+      {
+        cta: {
+          heading: "Ready to design your precast or wood mantel?",
+          text: "Browse our California-manufactured mantel collections or schedule a consultation to review finishes, sizing, and fireplace clearances with our team.",
+          buttons: [
+            { label: "Book a Consultation", href: "/booking", variant: "primary" },
+            { label: "Explore Mantel Collections", href: "/mantels", variant: "secondary" },
+          ],
+        },
+      },
+    ],
+  },
+  {
+    slug: "fireplace-mantel-buyers-guide",
+    title: "Fireplace Mantel Buyer's Guide: Precast Concrete vs. Solid Wood, Sizing & Clearances",
+    excerpt:
+      "How to choose the right fireplace mantel for a California home — comparing precast concrete surrounds, solid wood mantels, and beams, plus sizing rules, clearances, and finish selection.",
+    date: "December 28, 2026",
+    author: "Natalie Casey",
+    category: "Buying Guide",
+    content: [
+      {
+        body: "A fireplace mantel sets the architectural tone for the entire room. Choose the right material and proportion, and the fireplace feels like it was always meant to be there. Choose the wrong depth, height, or clearance — and you end up with a surround that looks undersized, clashes with the hearth, or fails inspection. This buyer's guide walks through the four decisions every homeowner, designer, or builder faces when selecting a mantel: style & format, material (precast concrete vs. solid wood), sizing & proportion, and clearances & installation.",
+      },
+      {
+        image: {
+          src: "/projects/audited-new-construction/13-25396-heat-and-glo-true-42-tranquil-greige-with-padthaway-stone-worl.webp",
+          alt: "Padthaway precast concrete fireplace mantel framing a Heat & Glo True 42 gas fireplace",
+        },
+      },
+      {
+        heading: "Step 1: Choose Your Mantel Format",
+        body: "Before comparing colors or profiles, decide which structural format fits your wall and ceiling height. Full mantel surrounds (legs, header, and shelf) are the classic architectural frame around a firebox opening, available in clean [contemporary](/mantels/contemporary) profiles or detailed [traditional](/mantels/traditional) styles (Classical, French, and Ornate). Fireplace beams (floating shelves) place a single horizontal beam above the opening — ideal over tile, stone, brick, or plaster walls where you want warmth without full side legs; California Mantel & Fireplace offers both solid wood beams and wood-look precast concrete beams in our [Beams & Thoroughbred Collection](/mantels/beams). Overmantels are full-height surrounds that extend toward the ceiling to anchor tall great rooms and two-story walls — explore [overmantels](/mantels/overmantels). And a matching [precast concrete hearth](/mantels/hearths) ties the floor transition together cleanly and protects flooring in front of the firebox.",
+      },
+      {
+        heading: "Step 2: Compare Materials — Precast Concrete vs. Solid Wood",
+        body: "At California Mantel & Fireplace, we manufacture two core materials in-house in California: precast concrete (cast stone) and solid wood (Oak, Pecan, Maple, and Beech). Precast concrete (cast stone) is non-combustible, offers crisp architectural detail, and comes in 10 base colors with up to four hand-applied finishes (Smooth, Old World, Stone World, Travertine) — ideal for modern clean-line surrounds, traditional stone-look formal rooms, tighter heat clearances around high-output [gas fireplaces](/fireplaces/gas) and [gas inserts](/fireplaces/gas-inserts), and [outdoor fireplaces](/fireplaces/outdoor). Solid wood surrounds & beams deliver real hardwood grain in Oak, Pecan, Maple, or Beech, delivered unfinished so it can be stained or painted on site to match cabinetry, trim, or flooring — combustible, so it must respect the fireplace manufacturer's wood-clearance chart; explore [wood surrounds](/mantels/wood-surrounds). Want the visual warmth of a timber beam directly above a high-heat gas fireplace where combustible wood cannot sit low enough? A non-combustible wood-look precast beam gives you the timber look while keeping heat clearances compliant.",
+      },
+      {
+        gallery: {
+          heading: "Precast Concrete Surrounds, Solid Wood Mantels & Beams",
+          images: [
+            {
+              src: "/projects/audited-new-construction/32-26077-tonso-smooth-bianco.webp",
+              alt: "Tonso contemporary precast concrete mantel surround in Smooth Bianco",
+              caption: "Precast Concrete Surround — Tonso in Smooth Bianco",
+            },
+            {
+              src: "/mantels/wood-surrounds-room-scene.webp",
+              alt: "Solid wood fireplace mantel surround installed in a bright living room",
+              caption: "Solid Wood Surround — warm architectural trim and grain",
+            },
+            {
+              src: "/projects/audited-new-construction/34-22871-sl-9x-ift-s-and-darlinghurst-beam-paint-grade.webp",
+              alt: "Darlinghurst fireplace beam installed above a Heat & Glo SL-9X gas fireplace",
+              caption: "Fireplace Beam — Darlinghurst beam above a direct-vent gas fireplace",
+            },
+          ],
+        },
+      },
+      {
+        heading: "Step 3: Get Sizing & Proportion Right",
+        body: "The most common mantel mistake is sizing to the room wall while ignoring the firebox opening. Always measure your firebox opening first. Firebox opening width & height: your mantel's inner opening must align cleanly with the fireplace's required facing material (tile, stone, or precast return) and never block louvers, air intakes, or service panels. Overall width & wall balance: a full surround typically extends beyond the firebox opening on both sides so the legs feel grounded — not skinny; for floating beams, extending several inches past each side of the firebox opening creates balanced visual weight. Shelf depth (projection): standard living-room shelves commonly project 5 to 8 inches — deep enough for framed art or seasonal decor without encroaching on walkways or violating heat-clearance projections. Ceiling height: standard 8- to 9-foot ceilings suit crisp surrounds or beams; 10-foot and taller walls often benefit from taller headers or an [overmantel](/mantels/overmantels). Need a quick starting point? Use the interactive size filter on our [Mantels](/mantels) page to narrow profiles by your fireplace opening width.",
+      },
+      {
+        image: {
+          src: "/projects/audited-before-after/26-28390-sydney-mantel-cap-paint-grade-after.webp",
+          alt: "Sydney paint-grade solid wood mantel cap installed over a remodeled fireplace",
+        },
+      },
+      {
+        heading: "Step 4: Check Clearances Before Ordering",
+        body: "Every fireplace — whether a [built-in gas fireplace](/fireplaces/gas), a [gas insert](/fireplaces/gas-inserts), an [electric fireplace](/fireplaces/electric), or a masonry wood-burning hearth — publishes an exact clearance diagram in its installation manual. Combustible clearances (solid wood): the deeper a wood shelf projects from the wall, the higher it generally must sit above the firebox opening — always verify the exact height-vs.-depth chart for your specific appliance model. Non-combustible clearances (precast concrete): precast concrete does not burn, which unlocks lower shelf heights and tighter surround returns — especially helpful when mounting a TV above the mantel — though \"non-combustible\" does not mean you can block heat-management vents or ignore appliance framing rules. Electric fireplaces: because electric units produce no combustion exhaust and stay cool at the glass, clearances are much more flexible — making both solid wood and precast mantels easy to pair.",
+      },
+      {
+        heading: "Step 5: Finishes, Custom California Manufacturing & Installation",
+        body: "Seeing finish samples next to your actual flooring, paint, and tile eliminates guesswork. Compare our 10 precast base colors and four hand-applied finishes on our [Colors & Finishes](/mantels/colors-finishes) page, and see our four solid wood species (Oak, Pecan, Maple, Beech) on any wood surround product page. Because California Mantel & Fireplace has manufactured mantels in California since 1987, we can match stock profiles or tailor dimensions to custom openings and stone/tile returns — and our own licensed crews handle structural blocking, seismic anchoring, and final installation across California and Nevada. Visit our [Sacramento](/showrooms/sacramento) or [Anaheim](/showrooms/anaheim) showrooms to see samples in person, or book a virtual consultation (with scheduled in-person visits by request) through our [Dublin](/showrooms/dublin) team. Looking for current room inspiration? Check out [modern fireplace design trends for 2026](/insights/modern-fireplace-design-trends-2026).",
+      },
+      {
+        heading: "Frequently Asked Questions",
+        body: "A few of the questions we hear most often from homeowners choosing a fireplace mantel.",
+      },
+      {
+        heading: "What are the main types of fireplace mantels?",
+        body: "The four main formats are full mantel surrounds (legs, header, and shelf), floating fireplace beams, full-height overmantels for tall walls, and coordinating hearth slabs.",
+      },
+      {
+        heading: "Should I choose a precast concrete mantel or a solid wood mantel?",
+        body: "Choose precast concrete when you want a stone or clean architectural finish, tighter non-combustible clearances around a gas fireplace, or outdoor durability. Choose solid wood (Oak, Pecan, Maple, or Beech) when you want natural grain or a custom stain/paint finish and your appliance clearances allow combustible materials.",
+      },
+      {
+        heading: "How wide should a fireplace mantel be compared to the firebox?",
+        body: "A mantel should be sized to the firebox opening first, extending cleanly beyond both sides of the opening so the legs or beam look proportional while respecting the fireplace manufacturer's facing and clearance specs.",
+      },
+      {
+        heading: "How high does a mantel need to be above a fireplace?",
+        body: "Required height depends on the specific fireplace model, whether the mantel is combustible (wood) or non-combustible (precast concrete), and how far the shelf projects from the wall. Always confirm with the appliance installation manual before ordering.",
+      },
+      {
+        heading: "Can I mount a TV above a fireplace mantel?",
+        body: "Often yes, depending on the fireplace's heat-management options, the mantel material and depth, and the TV manufacturer's temperature limits. Pairing a non-combustible precast surround or beam with a properly specified gas or electric fireplace makes TV placement much easier to plan cleanly.",
+      },
+      {
+        heading: "Does California Mantel & Fireplace manufacture custom mantel sizes?",
+        body: "Yes. We manufacture precast concrete and solid wood mantels in-house in California and can size surrounds and beams to fit standard or custom fireplace openings, backed by CAD drawings and licensed in-house installation.",
+      },
+      {
+        cta: {
+          heading: "Find the right mantel for your fireplace",
+          text: "Browse our precast concrete and solid wood collections, or book a consultation and we'll verify sizing, finishes, and clearances for your exact firebox.",
+          buttons: [
+            { label: "Book a Consultation", href: "/booking", variant: "primary" },
+            { label: "Browse All Mantels", href: "/mantels", variant: "secondary" },
+          ],
+        },
+      },
+    ],
+  },
 ];
 
 // AEO/SEO structured data for "how-to-choose-a-gas-fireplace-insert" only, approved by
@@ -498,6 +755,170 @@ const gasFireplaceInsertJsonLd: object[] = [
           text: "Start with the insert’s published clearance requirements, then design the mantel height, depth, and side legs around those constraints. If you are changing facing materials like tile or stone, confirm final dimensions with your installer so finish thickness does not create clearance or fit issues.",
         },
       },
+      {
+        "@type": "Question",
+        name: "What determines the total installed cost of a gas fireplace insert?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Turnkey cost depends on five factors: the insert model and size tier, chimney height and direct-vent liner length, whether gas and electrical lines already reach the firebox, any surround or mantel finish upgrades, and local permit/inspection requirements.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "What five measurements do I need before shopping for a gas insert?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Measure your front opening width, front opening height, firebox depth, rear wall width, and rear height. Because masonry fireboxes taper toward the back, rear width and depth often determine which insert size will fit.",
+        },
+      },
+    ],
+  },
+];
+
+// AEO/SEO structured data for "precast-mantel-manufacturing-california" — approved
+// by Natalie Casey. See the module comment above gasFireplaceInsertJsonLd for why
+// this is kept as an opt-in, per-slug addition rather than a default for every post.
+const precastMantelArticleJsonLd: object[] = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://www.calmantel.com/insights/precast-mantel-manufacturing-california#article",
+    headline: "Precast Mantel Manufacturing in California: What to Know",
+    description:
+      "Learn how California-manufactured precast concrete mantels are molded, cured, and hand-finished — plus how to compare precast vs. solid wood, check clearances, and plan installation.",
+    image: "https://www.calmantel.com/projects/audited-new-construction/05-29124-pitcairn-old-world-kingsbury.webp",
+    datePublished: "2026-12-28",
+    author: { "@type": "Person", name: "Natalie Casey" },
+    publisher: { "@id": "https://www.calmantel.com#organization" },
+    mainEntityOfPage: "https://www.calmantel.com/insights/precast-mantel-manufacturing-california",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://www.calmantel.com/insights/precast-mantel-manufacturing-california#faq",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "What is a precast concrete mantel?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "A precast concrete mantel (cast stone) is a fireplace surround, shelf, or beam cast in a workshop mold, reinforced, cured under controlled conditions, and hand-finished before delivery.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Is precast concrete better than solid wood for a fireplace mantel?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "It depends on heat clearances and style. Precast concrete is non-combustible and excels with high-heat gas appliances, outdoor fireplaces, and stone-inspired interiors. Solid wood (Oak, Pecan, Maple, or Beech) excels when you want natural grain or custom stain/paint and your appliance clearances allow combustible materials.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "What colors and textures are available for California Mantel precast surrounds?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "California Mantel & Fireplace offers 10 precast base colors in up to four hand-applied finishes: Smooth, Old World, Stone World, and Travertine.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Do precast mantels still have clearance rules?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. Even though precast concrete is non-combustible, every gas, electric, or wood fireplace has manufacturer-specified framing and facing clearances that must be followed alongside local California or Nevada building codes.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "How are heavy precast mantels anchored in California homes?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Heavy precast surrounds require solid framing blocking and structural fasteners anchored into studs or framing members — not drywall anchors — to meet California seismic and safety standards.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Can I customize a precast mantel to fit a non-standard fireplace opening?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. Because California Mantel & Fireplace manufactures in-house in California, surrounds can be sized to non-standard firebox openings and coordinated with tile or stone veneer build-ups using CAD drawings before casting.",
+        },
+      },
+    ],
+  },
+];
+
+// AEO/SEO structured data for "fireplace-mantel-buyers-guide" — approved by Natalie
+// Casey. See the module comment above gasFireplaceInsertJsonLd for context.
+const mantelBuyersGuideJsonLd: object[] = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://www.calmantel.com/insights/fireplace-mantel-buyers-guide#article",
+    headline: "Fireplace Mantel Buyer's Guide: Precast Concrete vs. Solid Wood, Sizing & Clearances",
+    description:
+      "How to choose the right fireplace mantel for a California home — comparing precast concrete surrounds, solid wood mantels, and beams, plus sizing rules, clearances, and finish selection.",
+    image:
+      "https://www.calmantel.com/projects/audited-new-construction/13-25396-heat-and-glo-true-42-tranquil-greige-with-padthaway-stone-worl.webp",
+    datePublished: "2026-12-28",
+    author: { "@type": "Person", name: "Natalie Casey" },
+    publisher: { "@id": "https://www.calmantel.com#organization" },
+    mainEntityOfPage: "https://www.calmantel.com/insights/fireplace-mantel-buyers-guide",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://www.calmantel.com/insights/fireplace-mantel-buyers-guide#faq",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "What are the main types of fireplace mantels?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "The four main formats are full mantel surrounds (legs, header, and shelf), floating fireplace beams, full-height overmantels for tall walls, and coordinating hearth slabs.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Should I choose a precast concrete mantel or a solid wood mantel?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Choose precast concrete for a stone or clean architectural finish, tighter non-combustible clearances around a gas fireplace, or outdoor durability. Choose solid wood (Oak, Pecan, Maple, or Beech) for natural grain or custom stain/paint when appliance clearances allow combustible materials.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "How wide should a fireplace mantel be compared to the firebox?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Size the mantel to the firebox opening first so the legs or beam extend cleanly beyond both sides of the opening while respecting the fireplace manufacturer's facing and clearance specifications.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "How high does a mantel need to be above a fireplace?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Required mantel height depends on the specific fireplace model, whether the mantel is combustible (wood) or non-combustible (precast concrete), and how far the shelf projects from the wall. Always verify against the appliance installation manual.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Can I mount a TV above a fireplace mantel?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Often yes, depending on the fireplace's heat-management options, the mantel material and depth, and the TV manufacturer's temperature limits. Pairing a non-combustible precast surround or beam with a properly specified gas or electric fireplace makes TV placement easier to plan.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Does California Mantel & Fireplace manufacture custom mantel sizes?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. California Mantel & Fireplace manufactures precast concrete and solid wood mantels in-house in California and can size surrounds and beams to fit standard or custom fireplace openings, backed by CAD drawings and licensed installation.",
+        },
+      },
     ],
   },
 ];
@@ -507,6 +928,8 @@ const gasFireplaceInsertJsonLd: object[] = [
 // another post its own approved schema; don't apply one post's schema to others.
 const postSchemaBySlug: Record<string, object[]> = {
   "how-to-choose-a-gas-fireplace-insert": gasFireplaceInsertJsonLd,
+  "precast-mantel-manufacturing-california": precastMantelArticleJsonLd,
+  "fireplace-mantel-buyers-guide": mantelBuyersGuideJsonLd,
 };
 
 export function getInsightPostJsonLd(slug: string): object[] | undefined {

@@ -32,6 +32,34 @@ export default async function GasInsertModelPage({ params }: { params: Promise<{
   const otherModels = gasInserts.filter((g) => g.slug !== insert.slug);
 
   const pageUrl = `${SITE_URL}/fireplaces/gas-inserts/${insert.slug}`;
+
+  const insertImages = (insert.gallery?.length ? insert.gallery : [insert.image]).map((src) =>
+    src.startsWith("http") ? src : `${SITE_URL}${src}`,
+  );
+
+  const productNode = {
+    "@type": "Product",
+    "@id": `${pageUrl}#product`,
+    name: insert.name,
+    description: insert.description,
+    url: pageUrl,
+    image: insertImages,
+    brand: {
+      "@type": "Brand",
+      name: insert.brand,
+    },
+    category: "Gas Fireplace Inserts",
+    ...(insert.variants?.length
+      ? {
+          additionalProperty: insert.variants.map((v) => ({
+            "@type": "PropertyValue",
+            name: `Size / Variant: ${v.name}`,
+            value: [v.viewingWidth, v.btu, v.efficiency].filter(Boolean).join(" · "),
+          })),
+        }
+      : {}),
+  };
+
   const pageSchema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -43,6 +71,7 @@ export default async function GasInsertModelPage({ params }: { params: Promise<{
         description: insert.description,
         primaryImageOfPage: insert.image.startsWith("http") ? insert.image : `${SITE_URL}${insert.image}`,
         breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+        mainEntity: { "@id": `${pageUrl}#product` },
       },
       {
         "@type": "BreadcrumbList",
@@ -54,6 +83,7 @@ export default async function GasInsertModelPage({ params }: { params: Promise<{
           { "@type": "ListItem", position: 4, name: insert.name, item: pageUrl },
         ],
       },
+      productNode,
     ],
   };
 
@@ -311,6 +341,24 @@ export default async function GasInsertModelPage({ params }: { params: Promise<{
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Measuring & Planning link strip */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4">
+        <div className="border border-[color:var(--sand-deep)] bg-[#F9F7F3] p-5 text-sm text-stone-600 leading-relaxed">
+          Unsure if this model fits your existing opening? Follow the 5-step checklist in our{" "}
+          <Link
+            href="/insights/how-to-choose-a-gas-fireplace-insert"
+            className="text-[color:var(--accent)] hover:underline font-medium"
+          >
+            Gas Fireplace Insert Buying Guide
+          </Link>{" "}
+          or{" "}
+          <Link href="/fireplaces/gas-inserts" className="text-[color:var(--accent)] hover:underline font-medium">
+            compare all gas inserts
+          </Link>
+          .
         </div>
       </section>
 

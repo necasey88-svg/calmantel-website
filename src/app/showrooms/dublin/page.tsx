@@ -8,12 +8,13 @@ import {
   getShowroom,
   showroomSchema,
 } from "@/lib/business-data";
+import { faqPageSchema } from "@/lib/schema";
 
 import EditorialPageHero from "@/components/EditorialPageHero";
 export const metadata = {
   title: "Dublin Fireplace & Mantel Showroom | California Mantel",
   description:
-    "Visit our Dublin showroom at 6681 Sierra Ln Ste D, serving the Bay Area — gas & electric fireplaces, gas inserts, and custom mantels since 1987. Call (925) 436-1731.",
+    "Virtual and by-appointment fireplace consultations from our Dublin showroom at 6681 Sierra Ln Ste D, serving the Tri-Valley and East Bay — gas & electric fireplaces, gas inserts, and custom mantels since 1987. Call (925) 436-1731.",
   alternates: { canonical: "/showrooms/dublin" },
 };
 
@@ -31,11 +32,49 @@ const cities = [
   "Hayward", "San Leandro",
 ];
 
+const faqs = [
+  {
+    question: "Is the Dublin showroom open for walk-ins?",
+    answer:
+      "No. Our Dublin showroom does not have walk-in hours. We offer virtual consultations by video or phone, and in-person showroom visits are available by scheduled request.",
+  },
+  {
+    question: "How do I book a consultation with the Dublin team?",
+    answer:
+      "You can book a virtual consultation online at calmantel.com/booking?showroom=dublin, request a scheduled in-person visit through our contact form, or call (925) 436-1731.",
+  },
+  {
+    question: "Where is the Dublin showroom located?",
+    answer: "Our Dublin showroom is located at 6681 Sierra Ln Ste D, Dublin, CA 94568 (by scheduled appointment only).",
+  },
+  {
+    question: "What areas does the Dublin showroom serve?",
+    answer:
+      "Our Dublin team serves the Tri-Valley and greater East Bay, including Dublin, Pleasanton, San Ramon, Livermore, Danville, Walnut Creek, Concord, Fremont, Castro Valley, Hayward, and San Leandro.",
+  },
+  {
+    question: "What services does the Dublin team provide?",
+    answer:
+      "Dublin offers gas fireplace and gas insert installation, electric fireplace installation (including condos and townhomes), outdoor fireplace installation, custom precast concrete and solid wood mantel sales and installation, and fireplace repair and maintenance.",
+  },
+  {
+    question: "Can you help with Bay Area wood-to-gas fireplace conversions?",
+    answer:
+      "Yes. Converting an open wood-burning fireplace to a sealed direct-vent gas insert is one of our most common East Bay projects. Bring your five firebox measurements to a virtual consultation and we will match insert sizes, venting, and surround options to your home.",
+  },
+];
+
+const dublinFaqSchema = faqPageSchema(
+  "https://www.calmantel.com/showrooms/dublin",
+  faqs.map((item) => ({ question: item.question, answer: item.answer })),
+);
+
 export default function DublinShowroomPage() {
   const showroom = getShowroom("dublin")!;
   return (
     <>
       <JsonLd data={showroomSchema(showroom)} />
+      <JsonLd data={dublinFaqSchema} />
       <EditorialPageHero
         eyebrow="Northern California"
         title="Dublin Showroom"
@@ -94,6 +133,44 @@ export default function DublinShowroomPage() {
               className="text-2xl font-medium text-stone-900 mb-4"
               style={{ fontFamily: "var(--font-playfair)" }}
             >
+              What to expect from a Dublin consultation
+            </h2>
+            <div className="space-y-4 text-stone-600 leading-relaxed">
+              <p>
+                Our Dublin location operates by appointment with virtual consultations as the
+                fastest way to get started. In a virtual video or phone session, a certified
+                hearth specialist reviews your room photos, firebox measurements, venting
+                path, and mantel style preferences — whether you are converting a
+                wood-burning fireplace to a{" "}
+                <Link href="/fireplaces/gas-inserts" className="text-[color:var(--accent)] hover:underline">
+                  gas insert
+                </Link>
+                , planning a built-in{" "}
+                <Link href="/fireplaces/gas" className="text-[color:var(--accent)] hover:underline">
+                  gas fireplace
+                </Link>{" "}
+                remodel, or adding a zero-vent{" "}
+                <Link href="/fireplaces/electric" className="text-[color:var(--accent)] hover:underline">
+                  electric fireplace
+                </Link>{" "}
+                in a condo or townhome.
+              </p>
+              <p>
+                Prefer to see precast concrete finishes, wood species, and live-burning
+                displays in person?{" "}
+                <Link href={DUBLIN_VISIT_REQUEST_HREF} className="text-[color:var(--accent)] hover:underline">
+                  Request an in-person visit
+                </Link>{" "}
+                and our team will coordinate a scheduled appointment at 6681 Sierra Ln Ste D.
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <h2
+              className="text-2xl font-medium text-stone-900 mb-4"
+              style={{ fontFamily: "var(--font-playfair)" }}
+            >
               Services Offered
             </h2>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -118,6 +195,23 @@ export default function DublinShowroomPage() {
                 <span key={c} className="bg-stone-100 text-stone-600 text-sm px-3 py-1 rounded-sm">
                   {c}
                 </span>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h2
+              className="text-2xl font-medium text-stone-900 mb-6"
+              style={{ fontFamily: "var(--font-playfair)" }}
+            >
+              Frequently asked questions about our Dublin showroom
+            </h2>
+            <div className="space-y-6">
+              {faqs.map((item) => (
+                <div key={item.question}>
+                  <h3 className="text-base font-medium text-stone-900 mb-1.5">{item.question}</h3>
+                  <p className="text-stone-600 text-sm leading-relaxed">{item.answer}</p>
+                </div>
               ))}
             </div>
           </div>

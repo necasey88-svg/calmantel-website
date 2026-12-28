@@ -3,6 +3,10 @@ import MantelSearch from "@/components/MantelSearch";
 import MantelFitFinder from "@/components/MantelFitFinder";
 import InstantEstimateCTA from "@/components/InstantEstimateCTA";
 import EditorialPageHero from "@/components/EditorialPageHero";
+import JsonLd from "@/components/JsonLd";
+import { SITE_URL } from "@/lib/business-data";
+import { collectionPageSchema } from "@/lib/schema";
+import { mantelCategories as mantelCategoryData } from "@/lib/mantels-data";
 
 export const metadata = {
   title: "Precast & Wood Fireplace Mantels | California Mantel",
@@ -10,6 +14,19 @@ export const metadata = {
     "Browse handcrafted fireplace mantels — contemporary, traditional, wood surrounds, beams & overmantels. Precast concrete & solid wood, manufactured in California since 1987.",
   alternates: { canonical: "/mantels" },
 };
+
+const mantelsPageUrl = `${SITE_URL}/mantels`;
+
+const mantelsPageSchema = collectionPageSchema({
+  url: mantelsPageUrl,
+  name: metadata.title,
+  description: metadata.description,
+  breadcrumbs: [
+    { name: "Home", url: `${SITE_URL}/` },
+    { name: "Mantels", url: mantelsPageUrl },
+  ],
+  items: mantelCategoryData.map((c) => ({ name: c.title, url: `${SITE_URL}/mantels/${c.slug}` })),
+});
 
 const mantelCategories: {
   title: string;
@@ -69,6 +86,7 @@ const mantelCategories: {
 export default function MantelsPage() {
   return (
     <>
+      <JsonLd data={mantelsPageSchema} />
       <EditorialPageHero
         eyebrow="Handcrafted in California"
         title="Fireplace mantels with architectural presence."
