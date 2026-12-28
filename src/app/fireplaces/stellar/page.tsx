@@ -3,6 +3,9 @@ import Link from "next/link";
 import ConsultationCTA from "@/components/ConsultationCTA";
 import InstantEstimateCTA from "@/components/InstantEstimateCTA";
 import PricingCTA from "@/components/PricingCTA";
+import JsonLd from "@/components/JsonLd";
+import { SITE_URL } from "@/lib/business-data";
+import { collectionPageSchema } from "@/lib/schema";
 
 export const metadata = {
   title: "Stellar Fireplaces | California Mantel & Fireplace",
@@ -10,6 +13,17 @@ export const metadata = {
     "Explore Stellar by Heat & Glo luxury gas fireplaces, including the Enlight, Transcend, Carina, Endulge, Round, and Speira collections.",
   alternates: { canonical: "/fireplaces/stellar" },
 };
+
+const pageSchema = collectionPageSchema({
+  url: `${SITE_URL}/fireplaces/stellar`,
+  name: metadata.title,
+  description: metadata.description,
+  breadcrumbs: [
+    { name: "Home", url: `${SITE_URL}/` },
+    { name: "Fireplaces", url: `${SITE_URL}/fireplaces` },
+    { name: "Stellar", url: `${SITE_URL}/fireplaces/stellar` },
+  ],
+});
 
 const products = [
   {
@@ -137,6 +151,7 @@ const products = [
 export default function StellarPage() {
   return (
     <>
+      <JsonLd data={pageSchema} />
       <section className="bg-[#F9F7F3] border-b border-[color:var(--sand-deep)] py-20 md:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <nav className="text-sm text-[color:var(--ink)]/55 mb-5">

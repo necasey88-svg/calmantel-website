@@ -30,6 +30,34 @@ export default async function ElectricFireplaceModelPage({ params }: { params: P
   const otherModels = electricFireplaces.filter((e) => e.slug !== ef.slug);
 
   const pageUrl = `${SITE_URL}/fireplaces/electric/${ef.slug}`;
+
+  const electricImages = (ef.gallery?.length ? ef.gallery : [ef.image]).map((src) =>
+    src.startsWith("http") ? src : `${SITE_URL}${src}`,
+  );
+
+  const productNode = {
+    "@type": "Product",
+    "@id": `${pageUrl}#product`,
+    name: ef.name,
+    description: ef.description,
+    url: pageUrl,
+    image: electricImages,
+    brand: {
+      "@type": "Brand",
+      name: ef.brand,
+    },
+    category: "Electric Fireplaces",
+    ...(ef.variants?.length
+      ? {
+          additionalProperty: ef.variants.map((v) => ({
+            "@type": "PropertyValue",
+            name: `Size / Variant: ${v.name}`,
+            value: [v.width, v.btu].filter(Boolean).join(" · "),
+          })),
+        }
+      : {}),
+  };
+
   const pageSchema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -41,6 +69,7 @@ export default async function ElectricFireplaceModelPage({ params }: { params: P
         description: ef.description,
         primaryImageOfPage: ef.image.startsWith("http") ? ef.image : `${SITE_URL}${ef.image}`,
         breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+        mainEntity: { "@id": `${pageUrl}#product` },
       },
       {
         "@type": "BreadcrumbList",
@@ -52,6 +81,7 @@ export default async function ElectricFireplaceModelPage({ params }: { params: P
           { "@type": "ListItem", position: 4, name: ef.name, item: pageUrl },
         ],
       },
+      productNode,
     ],
   };
 

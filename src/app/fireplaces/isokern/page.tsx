@@ -1,6 +1,9 @@
 import Link from "next/link";
 import ConsultationCTA from "@/components/ConsultationCTA";
 import PricingCTA from "@/components/PricingCTA";
+import JsonLd from "@/components/JsonLd";
+import { SITE_URL } from "@/lib/business-data";
+import { collectionPageSchema } from "@/lib/schema";
 
 export const metadata = {
   title: "Isokern Fireplaces | California Mantel & Fireplace",
@@ -8,6 +11,17 @@ export const metadata = {
     "Isokern modular volcanic pumice fireplace systems — wood burning and gas burning. The strongest, most efficient masonry fireplaces available. We sell and install Isokern across California and Nevada.",
   alternates: { canonical: "/fireplaces/isokern" },
 };
+
+const pageSchema = collectionPageSchema({
+  url: `${SITE_URL}/fireplaces/isokern`,
+  name: metadata.title,
+  description: metadata.description,
+  breadcrumbs: [
+    { name: "Home", url: `${SITE_URL}/` },
+    { name: "Fireplaces", url: `${SITE_URL}/fireplaces` },
+    { name: "Isokern", url: `${SITE_URL}/fireplaces/isokern` },
+  ],
+});
 
 const woodBurning = [
   {
@@ -178,6 +192,7 @@ function ProductCard({ p }: { p: typeof woodBurning[0] }) {
 export default function IsokernPage() {
   return (
     <>
+      <JsonLd data={pageSchema} />
       {/* Hero */}
       <section className="bg-[#F9F7F3] border-b border-[color:var(--sand-deep)] py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

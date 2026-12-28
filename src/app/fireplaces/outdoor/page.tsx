@@ -5,6 +5,7 @@ import PricingCTA from "@/components/PricingCTA";
 import InstantEstimateCTA from "@/components/InstantEstimateCTA";
 import JsonLd from "@/components/JsonLd";
 import { SITE_URL, business } from "@/lib/business-data";
+import { collectionPageSchema } from "@/lib/schema";
 
 export const metadata = {
   title: "Outdoor Fireplace Installation in California | California Mantel",
@@ -74,15 +75,18 @@ const serviceSchema = {
   url: `${SITE_URL}/fireplaces/outdoor`,
 };
 
-const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-    { "@type": "ListItem", position: 2, name: "Fireplaces", item: `${SITE_URL}/fireplaces` },
-    { "@type": "ListItem", position: 3, name: "Outdoor Fireplaces", item: `${SITE_URL}/fireplaces/outdoor` },
+const outdoorPageUrl = `${SITE_URL}/fireplaces/outdoor`;
+
+const collectionSchema = collectionPageSchema({
+  url: outdoorPageUrl,
+  name: metadata.title,
+  description: metadata.description,
+  breadcrumbs: [
+    { name: "Home", url: `${SITE_URL}/` },
+    { name: "Fireplaces", url: `${SITE_URL}/fireplaces` },
+    { name: "Outdoor Fireplaces", url: outdoorPageUrl },
   ],
-};
+});
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -101,7 +105,7 @@ export default function OutdoorFireplacesPage() {
   return (
     <>
       <JsonLd data={serviceSchema} />
-      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={collectionSchema} />
       <JsonLd data={faqSchema} />
       <section className="bg-[#F9F7F3] border-b border-[color:var(--sand-deep)] py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
