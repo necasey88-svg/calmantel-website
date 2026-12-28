@@ -20,6 +20,16 @@ export type InsightPost = {
       heading?: string;
       images: { src: string; alt: string; caption: string }[];
     };
+    // Optional bulleted list (e.g. a "Key Points" summary) — only rendered when present.
+    list?: {
+      heading?: string;
+      items: string[];
+    };
+    // Optional comparison table — only rendered when present.
+    table?: {
+      headers: string[];
+      rows: string[][];
+    };
   }[];
 };
 
@@ -377,7 +387,10 @@ export const insightPosts: InsightPost[] = [
     category: "Mantels & Craftsmanship",
     content: [
       {
-        body: "Your mantel is the first thing people notice on a fireplace wall. If the profile is off, the finish fights the room, or the clearances were guessed, you feel it every time you walk by. A precast concrete mantel (often called cast stone) is a fireplace surround, shelf, or beam cast in a workshop mold, cured under controlled conditions, and hand-finished before it ever reaches your home. Below is how California Mantel & Fireplace manufactures precast concrete and solid wood mantels in California, how precast compares to natural stone and wood, and what to check before you order.",
+        body: "A precast mantel can make or break the look of a fireplace wall, yet most buyers spend more time picking paint colors than understanding what they're actually mounting above the firebox. The difference between a mantel that anchors a room and one that looks like an afterthought comes down to how it was made and whether anyone checked the proportions before it shipped.",
+      },
+      {
+        body: "According to [IBISWorld](https://www.ibisworld.com/united-states/industry/california/precast-concrete-manufacturing/14620/), California's precast concrete manufacturing industry has grown in line with the national industry over the five years to 2026. Fireplace mantels are a specialized slice of that industry, and many homeowners and designers look to precast for the look of stone without the sourcing and lead time of quarried slabs. Below, you'll find a complete walkthrough of how precast mantels are designed, manufactured, and installed across California and Nevada, along with guidance on choosing between precast and wood, getting proportions right, and working with a manufacturer that actually builds what it sells.",
       },
       {
         image: {
@@ -386,32 +399,123 @@ export const insightPosts: InsightPost[] = [
         },
       },
       {
-        heading: "What to Know Before You Order",
-        body: "Confirm your appliance clearances first — the fireplace or [gas insert](/fireplaces/gas-inserts) manual drives material choice and opening dimensions. Size the mantel to the firebox opening, not the whole wall, since proportion starts at the fire view. Precast concrete is non-combustible, which allows tighter surround placement than combustible wood, though every appliance still has its own clearance rules. Custom manufacturing solves tricky walls — non-standard openings, wraparound tile returns, and architectural period details are far easier when the shop builds the surround in-house. California seismic anchoring matters, since heavy precast surrounds need solid framing blocking and proper mechanical anchors — never drywall anchors alone. And reviewing physical finish samples in natural light beats guessing from a screen.",
+        list: {
+          heading: "Key Points",
+          items: [
+            "A precast mantel from California Mantel & Fireplace is precast concrete (often called cast stone), cast in a mold, reinforced, cured, and hand-finished at our Sacramento facility before delivery. It achieves a stone-like aesthetic with a more manageable weight than quarried limestone or marble, while avoiding the risk of natural fissures that can crack during transport.",
+            "Non-combustible precast mantels can sit closer to a firebox opening than wood, which must maintain combustible clearances, which can make precast a good fit for high-output gas inserts and tighter proportions. Every appliance still has manufacturer-specified clearances that you must verify regardless of material.",
+            "Size your mantel proportions to relate to the firebox opening rather than the wall. As a starting point, legs often run roughly one-fifth the width of the firebox opening, header depth slightly taller than leg width, and shelf projection commonly 5 to 8 inches. Ceiling height also dictates whether a surround will feel oppressive or disappear.",
+            "California's seismic requirements mean a heavy precast surround needs proper anchoring with blocking behind the drywall and structural fasteners into framing, not drywall anchors. Sometimes steel brackets are necessary.",
+            "Custom precast becomes the better route when a firebox opening is non-standard, a wall has an unusual offset, or you want specific period details, since stock profiles are designed for common firebox sizes and may not suit wraparound linear fireboxes or precise integration with adjacent stone or tile work.",
+            "Working with a manufacturer that has its own showrooms lets you see how light plays across surface texture, hold finish samples next to your flooring or wall color, and talk directly to the people who build the product, catching mismatches before they become installed mistakes that are expensive to fix after a heavy piece has shipped.",
+          ],
+        },
       },
       {
-        heading: "What Is a Precast Concrete Mantel?",
-        body: "A precast mantel is cast in a precision mold from a concrete / cast-stone mix, reinforced, cured under controlled shop conditions, and hand-finished. You are not carving stone on site — you are installing a manufactured architectural surround built to exact profile dimensions.",
+        heading: "What Is a Precast Mantel?",
+        body: "A precast mantel from California Mantel & Fireplace is a precast concrete fireplace surround, shelf, or beam. It is cast in a mold at our Sacramento facility, reinforced, cured under controlled conditions, and hand-finished before it ever reaches a job site.",
+      },
+      {
+        body: "The term \"precast\" simply means the piece was formed in a mold rather than poured or carved in place.",
+      },
+      {
+        body: "\"Cast stone\" is the name often used for architectural precast concrete manufactured to mimic the look of natural limestone or marble. A cast stone mantel is a precast concrete mantel.",
       },
       {
         heading: "How Precast Differs from Natural Stone",
-        body: "Natural limestone or marble is milled from quarried slabs. It can look beautiful, but it is extremely heavy, unpredictable in veining, and prone to fissures during shipping or installation. Precast concrete delivers a refined stone look with tighter control over profile, color consistency, and texture — and at a more manageable weight for residential framing.",
+        body: "Natural stone mantels are milled from quarried slabs. They're beautiful, and they're heavy.",
       },
       {
-        heading: "How We Manufacture a Precast Mantel in California",
-        body: "Catalog drop-ships rarely tell you how a surround was built. Quality shows up in three stages: the mold, the cure, and the finish.",
+        body: "A limestone surround can weigh several hundred pounds, may require added structural support, and can take weeks to source in the exact vein pattern a designer wants.",
       },
       {
-        heading: "Design Approval and Mold Work",
-        body: "Every mantel begins with the profile — leg width, header height, shelf projection, and architectural details. Our catalog covers more than 100 proven [contemporary](/mantels/contemporary) and [traditional](/mantels/traditional) profiles, and custom projects start with approved dimensions before mold preparation. A crisp mold is what gives edges and reliefs definition across the room.",
+        body: "Precast concrete achieves a similar aesthetic at a more manageable weight for residential framing. Because the mix is cast in molds, manufacturers control color, texture, and profile with much more consistency than a quarry can offer.",
       },
       {
-        heading: "Casting, Reinforcement, and Curing",
-        body: "Concrete mix is placed into the mold with internal reinforcement where tensile strength is needed and consolidated to eliminate surface air pockets. Then it cures under controlled conditions. Rushing the cure is what leads to hairline cracking months later — proper curing gives the surround long-term structural stability.",
+        body: "You also skip the risk of natural fissures that can crack during transport or while you install.",
       },
       {
-        heading: "Hand-Applied Finishes and Quality Control",
-        body: "After demolding, our artisans hand-finish edges and apply the color and texture. California Mantel & Fireplace offers 10 base colors across up to four hand-applied surface finishes — Smooth, Old World, Stone World, and Travertine — so subtle artisan variation is part of the look. Before a mantel leaves our Sacramento facility, we verify opening dimensions, color match across multi-piece surrounds, and mounting points.",
+        heading: "How Precast Fireplace Mantels Are Manufactured Step by Step",
+        body: "Most catalog retailers sell mantels they've never touched. Understanding how these pieces are actually made helps you evaluate quality before you commit.",
+      },
+      {
+        heading: "Design Approval and Mold Creation",
+        body: "Every precast mantel starts with a profile. For stock designs, the mold already exists. Our catalog covers more than 100 proven [contemporary](/mantels/contemporary) and [traditional](/mantels/traditional) profiles.",
+      },
+      {
+        body: "For custom work, the process begins with a drawing or CAD file that captures the leg width, header depth, shelf projection, and any decorative detail like corbels or dentil molding.",
+      },
+      {
+        body: "Once you approve the profile, the mold is prepared. Mold quality dictates surface detail.",
+      },
+      {
+        body: "A well-made mold captures textures fine enough to pass for hand-carved limestone at arm's length.",
+      },
+      {
+        heading: "Casting, Curing, and Reinforcement",
+        body: "The mold is filled with the concrete mix. Reinforcement is added where the piece needs tensile strength, and the mix is consolidated to remove air pockets that would show up as pinholes on the finished face.",
+      },
+      {
+        body: "Curing happens under controlled conditions.",
+      },
+      {
+        body: "Rush this stage and you risk hairline cracks months after you install. A responsible manufacturer holds pieces for the full cure before finishing and shipping.",
+      },
+      {
+        heading: "Finishing, Color Matching, and QC",
+        body: "After demolding, each piece gets hand-finished. That means filling any minor surface imperfections, finishing edges, and applying color and texture.",
+      },
+      {
+        body: "California Mantel & Fireplace offers 10 base colors across up to four hand-applied surface finishes: Smooth, Old World, Stone World, and Travertine. Subtle artisan variation is part of the look. You can compare them on our [colors and finishes](/mantels/colors-finishes) page.",
+      },
+      {
+        body: "Quality control checks dimensions against your original spec, verifies color consistency across multi-piece surrounds, and confirms that mounting points are correct before a mantel leaves our Sacramento facility. California Mantel & Fireplace has manufactured precast and wood mantels in-house since 1987, treating each mantel as a studio piece rather than a commodity casting.",
+      },
+      {
+        heading: "Precast Mantels vs. Wood Mantels: When to Choose Each",
+        body: "This is a question of context.",
+      },
+      {
+        heading: "Where Precast Makes More Sense",
+        body: "Precast handles heat better. Non-combustible materials can sit closer to a firebox opening, which gives you tighter proportions and a more integrated look.",
+      },
+      {
+        body: "If you're pairing the mantel with a high-output [gas insert](/fireplaces/gas-inserts) or [built-in gas fireplace](/fireplaces/gas), precast avoids the combustible-clearance limits that come with wood, though the appliance manual still sets the rules.",
+      },
+      {
+        body: "It also excels at mimicking architectural stone. A precast surround finished to look like aged limestone fits a Mediterranean or traditional California home without the structural demands of real stone.",
+      },
+      {
+        body: "And for [outdoor fireplaces](/fireplaces/outdoor), precast resists UV and moisture far better than most wood species.",
+      },
+      {
+        heading: "Where Wood Makes More Sense",
+        body: "A wood beam above a rustic firebox carries a warmth that precast can't replicate. Wood is also the right call for shelves mounted well above the firebox on a feature wall where clearance isn't a concern.",
+      },
+      {
+        body: "If you're drawn to a specific grain pattern or a hand-hewn texture, wood delivers an organic quality. We build solid wood surrounds and beams in Oak, Pecan, Maple, and Beech, with stain or paint finishes.",
+      },
+      {
+        body: "California Mantel manufactures [solid wood surrounds](/mantels/wood-surrounds) alongside our [precast concrete mantels](/mantels), plus both wood and precast [fireplace beams](/mantels/beams), so you don't have to choose a different vendor when your project calls for timber instead of stone.",
+      },
+      {
+        table: {
+          headers: ["Factor", "Precast concrete", "Solid wood"],
+          rows: [
+            [
+              "Heat resistance",
+              "Non-combustible; closer placement may be allowed",
+              "Combustible; must maintain clearance to combustibles",
+            ],
+            ["Weight", "Moderate (usually less than natural stone)", "Light to moderate depending on species"],
+            ["Aesthetic range", "Stone, limestone, and concrete finishes", "Grain, stain, and paint finishes"],
+            ["Outdoor suitability", "Strong UV and moisture resistance", "Needs sealing; fewer species work well"],
+            ["Customization", "Profile, color, and texture", "Species, profile, stain, and paint"],
+          ],
+        },
+      },
+      {
+        body: "If you're weighing your fireplace appliance options alongside the mantel decision, understanding [how to choose a gas fireplace insert](/insights/how-to-choose-a-gas-fireplace-insert) will help you lock down clearance requirements before you finalize a mantel material.",
       },
       {
         gallery: {
@@ -436,21 +540,28 @@ export const insightPosts: InsightPost[] = [
         },
       },
       {
-        heading: "Precast Concrete vs. Solid Wood: Which Should You Choose?",
-        body: "Choose based on heat output, visual warmth, and how the room is used. Choose precast concrete when you want a stone, limestone, or smooth architectural concrete look without quarried-stone weight; you are pairing the surround with a higher-output [built-in gas fireplace](/fireplaces/gas) or [gas insert](/fireplaces/gas-inserts) where non-combustible clearances help; or you are finishing an outdoor fireplace that needs UV and weather resistance. Choose solid wood when you want natural wood grain, a warm beam profile, or a custom stain/paint finish (we build solid wood surrounds and beams in Oak, Pecan, Maple, and Beech); your shelf sits well above the firebox and combustible clearance requirements are easily met; or you want to tie the hearth into cabinetry, flooring, or ceiling beams.",
+        heading: "Getting Proportion, Finish, and Appliance Clearances Right",
+        body: "A mantel that's technically well-made can still look wrong if the proportions fight the room. So how do you size it correctly?",
       },
       {
-        body: "Because we manufacture both [precast concrete mantels](/mantels) and [solid wood surrounds](/mantels/wood-surrounds) in-house — plus both wood and precast [fireplace beams](/mantels/beams) — you never have to switch shops if your design shifts. Still choosing the appliance? Read [how to choose a gas fireplace insert](/insights/how-to-choose-a-gas-fireplace-insert) first, since clearances always start with the appliance manual.",
+        heading: "Proportion Rules That Actually Work",
+        body: "The mantel surround should relate to the firebox opening. A common starting point is legs that are roughly one-fifth the width of the firebox opening, and a header depth that's slightly taller than the leg width.",
       },
       {
-        heading: "Proportion, Finishes, and Clearances",
-        body: "Size it to the firebox opening: start with the firebox width and height rather than the overall wall width. As a practical rule of thumb, surround leg width often starts around one-fifth of the firebox opening width, header depth sits slightly taller than leg width, and shelf projection commonly lands around 5 to 8 inches in standard living rooms. On an 8-foot ceiling, keep profiles restrained; on a two-story great room wall, consider an [overmantel](/mantels/overmantels) so the fireplace holds visual weight.",
+        body: "Shelf projection usually ranges from 5 to 8 inches for a standard living room.",
       },
       {
-        body: "Pick a finish that fits the room: compare all 10 base colors and four surface textures on our [colors and finishes](/mantels/colors-finishes) page. For current California palette ideas — including lighter limestone and smooth modern surrounds — see [modern fireplace design trends for 2026](/insights/modern-fireplace-design-trends-2026).",
+        body: "Ceiling height matters too. An 8-foot ceiling calls for a more restrained surround than a taller wall. On a two-story great room wall, consider an [overmantel](/mantels/overmantels) so the fireplace holds visual weight.",
       },
       {
-        body: "Never guess clearances: \"non-combustible\" does not mean zero clearance. Always follow the fireplace manufacturer's installation manual first, followed by California or Nevada local building codes and your inspector. We verify appliance specs alongside the mantel CAD before anything goes into production.",
+        body: "Oversized mantels in low-ceiling rooms feel oppressive. Undersized mantels on tall walls disappear.",
+      },
+      {
+        heading: "Choosing a Finish That Holds Up",
+        body: "Compare all 10 base colors and four surface textures (Smooth, Old World, Stone World, and Travertine) in person, because texture and color read differently in natural light than on a screen.",
+      },
+      {
+        body: "Current California design trends lean toward lighter finishes. If you're tracking what's popular in the state right now, the overview of [modern fireplace design trends for 2026](/insights/modern-fireplace-design-trends-2026) covers the shift toward lighter stone tones and cleaner profiles.",
       },
       {
         image: {
@@ -459,12 +570,80 @@ export const insightPosts: InsightPost[] = [
         },
       },
       {
-        heading: "California & Nevada Installation Realities",
-        body: "Both states enforce strict clearance and inspection standards, and California's seismic requirements make proper wall anchoring non-negotiable. Heavy precast surrounds require solid wood blocking inside the framing and mechanical fasteners tied into structural members — never drywall alone. Working with a manufacturer that also installs with its own licensed, factory-trained crews ensures the framing, anchoring, and appliance clearances all match the exact piece built for your home.",
+        heading: "Appliance Clearance Basics",
+        body: "Every fireplace appliance has a manufacturer-specified clearance to combustible materials. Non-combustible precast can typically sit closer to the opening than wood, but \"non-combustible\" doesn't mean \"zero clearance.\"",
       },
       {
-        heading: "Why Working With a Local Manufacturer Beats Ordering Catalog-Only",
-        body: "Buying a surround sight-unseen online means giving up the ability to touch the texture, compare samples next to your flooring and tile, and verify exact firebox dimensions before a heavy crate arrives. At our [Sacramento](/showrooms/sacramento) and [Anaheim](/showrooms/anaheim) showrooms — or via a virtual consultation (with scheduled in-person visits by request) through our [Dublin](/showrooms/dublin) team — you review finishes and proportions directly with the people who manufacture and install the work. Bring your tile, floor samples, and firebox measurements so design, appliance fit, and mounting are solved in one conversation.",
+        body: "Always check the appliance manual first.",
+      },
+      {
+        body: "California and Nevada local jurisdictions (known as Authorities Having Jurisdiction, or AHJs) enforce the applicable building codes during plan checks and inspection. We always recommend you confirm clearances with both the appliance manufacturer and your local building department before you order. We verify appliance specs alongside the mantel CAD before anything goes into production.",
+      },
+      {
+        heading: "Custom Precast Mantels vs. Stock: Which Fits Your Project?",
+        body: "If a catalog profile fits your firebox dimensions and your design intent, there's no reason to go custom.",
+      },
+      {
+        body: "But stock profiles are designed for common firebox sizes. When your opening is non-standard, your wall has an unusual offset, or you want a specific corbel detail, custom is usually the better route.",
+      },
+      {
+        heading: "When Custom Is Worth It",
+        body: "Custom precast makes sense when you need a surround that wraps an oversized linear firebox, when the room's architecture demands a specific period style, or when you need the mantel to integrate with adjacent stone or tile work at precise dimensions.",
+      },
+      {
+        body: "The custom process at California Mantel starts with a consultation (in a showroom, virtually, or by scheduled appointment), moves through design approval and mold preparation, and ends with a finished piece built to your specs.",
+      },
+      {
+        body: "Lead times for custom work typically run longer than stock, so plan accordingly, especially for new construction timelines.",
+      },
+      {
+        body: "For designers working on modern fireplace concepts, custom precast is often the path to the clean, minimal surrounds that pair with contemporary linear fireboxes. The overview of [modern fireplace design trends](/insights/modern-fireplace-design-trends-2026) shows how these profiles continue to evolve.",
+      },
+      {
+        heading: "California and Nevada Installation and Code Realities",
+        body: "California and Nevada share some code foundations but can differ on local enforcement. Here's what you should know at a high level.",
+      },
+      {
+        body: "California adopts the California Building Code (CBC), which layers state amendments on top of the International Building Code. Nevada jurisdictions generally follow the IBC, with local amendments. In both states, your local AHJ has the final say on whether your mantel installation passes inspection.",
+      },
+      {
+        heading: "Seismic and Mounting Considerations",
+        body: "California's seismic requirements mean heavy wall-mounted elements need proper anchoring. A heavy precast surround can't hang on drywall anchors alone.",
+      },
+      {
+        body: "Blocking behind the drywall and structural fasteners into framing are part of the job, and sometimes steel brackets are needed.",
+      },
+      {
+        body: "This is another area where working with a manufacturer who also handles installation pays off. Working with a manufacturer that also installs with its own licensed, factory-trained crews helps ensure the framing, anchoring, and appliance clearances all match the exact piece built for your home. Getting mounting details right the first time avoids expensive rework.",
+      },
+      {
+        heading: "Why a Manufacturer with a Showroom Beats Catalog-Only Retailers",
+        body: "You can order a precast mantel from a website and have it crated to your door. Plenty of people do.",
+      },
+      {
+        body: "But here's what you give up.",
+      },
+      {
+        body: "You can't touch the finish. You can't see how light plays across the surface texture.",
+      },
+      {
+        body: "You can't hold a finish sample next to your flooring or wall color. And if something about the proportion feels off when it arrives, your options are limited to returning a heavy shipment.",
+      },
+      {
+        heading: "The Studio Advantage",
+        body: "A showroom connected to the manufacturing operation lets you see and touch finishes, review samples, and talk directly to the people who build the product.",
+      },
+      {
+        body: "You can bring your tile samples, your stone selections, your floor stain. That kind of coordination catches mismatches before they become installed mistakes.",
+      },
+      {
+        body: "You can walk into our [Sacramento](/showrooms/sacramento) and [Anaheim](/showrooms/anaheim) showrooms. Our [Dublin](/showrooms/dublin) showroom is appointment-only, so the Dublin team offers virtual consultations and scheduled in-person visits. Because we both manufacture and install, consultations cover the full scope.",
+      },
+      {
+        body: "Design, material, proportion, appliance compatibility, and mounting all get addressed. That's a different experience from picking an SKU out of a PDF catalog and hoping for the best.",
+      },
+      {
+        body: "For homeowners also prepping the fireplace itself for the season ahead, the guide on [how to prep your fireplace for winter](/insights/how-to-prep-your-fireplace-for-winter) pairs well with a mantel upgrade.",
       },
       {
         heading: "Frequently Asked Questions",
@@ -476,7 +655,7 @@ export const insightPosts: InsightPost[] = [
       },
       {
         heading: "Is precast concrete better than solid wood for a fireplace mantel?",
-        body: "Neither is universally \"better\" — it depends on heat clearances and style. Precast concrete is non-combustible and excels with high-heat gas appliances, outdoor fireplaces, and stone-inspired interiors. Solid wood (such as Oak, Pecan, Maple, or Beech) excels when you want natural grain, custom stain or paint, and your appliance clearances allow combustible materials.",
+        body: "Neither is universally \"better.\" It depends on heat clearances and style. Precast concrete is non-combustible and excels with high-heat gas appliances, outdoor fireplaces, and stone-inspired interiors. Solid wood (such as Oak, Pecan, Maple, or Beech) excels when you want natural grain, custom stain or paint, and your appliance clearances allow combustible materials.",
       },
       {
         heading: "What colors and textures are available for California Mantel precast surrounds?",
@@ -488,11 +667,44 @@ export const insightPosts: InsightPost[] = [
       },
       {
         heading: "How are heavy precast mantels anchored in California homes?",
-        body: "Heavy precast surrounds require solid framing blocking and structural fasteners anchored into studs or framing members — not drywall anchors — to meet California seismic and safety standards.",
+        body: "Heavy precast surrounds require solid framing blocking and structural fasteners anchored into studs or framing members, not drywall anchors, to meet California seismic and safety standards.",
       },
       {
         heading: "Can I customize a precast mantel to fit a non-standard fireplace opening?",
         body: "Yes. Because we manufacture in-house in California, we can size surrounds to non-standard firebox openings, coordinate with tile or stone veneer build-ups, and verify fit against CAD drawings before casting.",
+      },
+      {
+        heading: "Are fireplace mantels still in style?",
+        body: "Yes, mantels remain a popular way to visually anchor a fireplace wall and add architectural detail. Current preference often leans toward cleaner profiles and lighter stone tones, especially in newer California homes.",
+      },
+      {
+        heading: "How should I plan for delivery and access when ordering a heavy precast mantel in California or Nevada?",
+        body: "Confirm the full weight, crate dimensions, and whether a liftgate is needed, then map the path from curb to final placement. For tight access, stairs, or finished flooring, ask about onsite handling and staging before mounting day.",
+      },
+      {
+        heading: "What should I ask a precast mantel manufacturer to verify quality before I place an order?",
+        body: "Ask how they reinforce the piece, how long they cure it, how they apply the finish, and what tolerances they hold for critical dimensions like opening width and shelf projection. Also ask how they match color across multi-piece surrounds, what their QC checklist includes, and what happens if a piece arrives out of spec or damaged.",
+      },
+      {
+        heading: "How do I coordinate a precast mantel with tile, stone veneer, or drywall so the final reveal lines look intentional?",
+        body: "Get finish samples early and confirm build-ups for tile thickness, mortar, backer board, and any veneer returns before you approve final dimensions. A quick elevation drawing with exact reference points for grout lines, outlets, and trim edges helps you avoid awkward gaps, uneven reveals, or last-minute field cuts.",
+      },
+      {
+        heading: "Match Your Mantel to Your Fireplace and Your Room",
+        body: "A precast mantel sits at the intersection of structural engineering, fire safety, and interior design. Getting it right means understanding how the piece is made, how it meets code, and whether it fits the proportions and style of your room.",
+      },
+      {
+        body: "Getting it wrong means living with a compromise you'll notice every time you sit down.",
+      },
+      {
+        body: "Start by confirming clearances for your specific appliance. Then choose the material and finish that match your design intent.",
+      },
+      {
+        body: "Work with someone who builds what they sell, so you can see samples, ask questions, and coordinate installation before the piece ships.",
+      },
+      {
+        heading: "Building the Right Fireplace Wall Starts with the Right Manufacturer",
+        body: "California Mantel & Fireplace has manufactured precast and wood mantels in California since 1987. If you're a homeowner, builder, or designer working on a project in California or Nevada, visit our Sacramento or Anaheim showroom, book a virtual or scheduled consultation with our Dublin team, or [schedule a consultation online](/booking) to start with proportion, finish, and real answers instead of catalog guesswork.",
       },
       {
         cta: {
@@ -843,6 +1055,38 @@ const precastMantelArticleJsonLd: object[] = [
         acceptedAnswer: {
           "@type": "Answer",
           text: "Yes. Because California Mantel & Fireplace manufactures in-house in California, surrounds can be sized to non-standard firebox openings and coordinated with tile or stone veneer build-ups using CAD drawings before casting.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Are fireplace mantels still in style?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes, mantels remain a popular way to visually anchor a fireplace wall and add architectural detail. Current preference often leans toward cleaner profiles and lighter stone tones, especially in newer California homes.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "How should I plan for delivery and access when ordering a heavy precast mantel in California or Nevada?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Confirm the full weight, crate dimensions, and whether a liftgate is needed, then map the path from curb to final placement. For tight access, stairs, or finished flooring, ask about onsite handling and staging before mounting day.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "What should I ask a precast mantel manufacturer to verify quality before I place an order?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Ask how they reinforce the piece, how long they cure it, how they apply the finish, and what tolerances they hold for critical dimensions like opening width and shelf projection. Also ask how they match color across multi-piece surrounds, what their QC checklist includes, and what happens if a piece arrives out of spec or damaged.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "How do I coordinate a precast mantel with tile, stone veneer, or drywall so the final reveal lines look intentional?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Get finish samples early and confirm build-ups for tile thickness, mortar, backer board, and any veneer returns before you approve final dimensions. A quick elevation drawing with exact reference points for grout lines, outlets, and trim edges helps you avoid awkward gaps, uneven reveals, or last-minute field cuts.",
         },
       },
     ],

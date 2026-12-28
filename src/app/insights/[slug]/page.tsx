@@ -177,6 +177,52 @@ export default async function InsightPostPage({ params }: { params: Promise<{ sl
                   </div>
                 </div>
               )}
+              {block.list && (
+                <div className="not-prose">
+                  {block.list.heading && (
+                    <h3
+                      className="text-xl font-medium text-stone-900 mb-3"
+                      style={{ fontFamily: "var(--font-playfair)" }}
+                    >
+                      {block.list.heading}
+                    </h3>
+                  )}
+                  <ul className="list-disc pl-5 space-y-2 text-stone-600 leading-relaxed">
+                    {block.list.items.map((item, idx) => (
+                      <li key={idx}>{renderBodyWithLinks(item)}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {block.table && (
+                <div className="not-prose overflow-x-auto">
+                  <table className="w-full text-sm border-collapse">
+                    <thead>
+                      <tr className="border-b border-stone-300">
+                        {block.table.headers.map((header, idx) => (
+                          <th
+                            key={idx}
+                            className="text-left font-medium text-stone-900 py-2 pr-4"
+                          >
+                            {header}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {block.table.rows.map((row, rowIdx) => (
+                        <tr key={rowIdx} className="border-b border-stone-200">
+                          {row.map((cell, cellIdx) => (
+                            <td key={cellIdx} className="text-stone-600 py-2 pr-4 align-top">
+                              {cell}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
             </div>
           ))}
         </div>
