@@ -166,8 +166,8 @@ export default function ElectricFireplacesPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-10">
             <div className="relative aspect-[4/3] overflow-hidden rounded-sm bg-stone-100">
               <Image
-                src="/projects/audited-new-construction/19-28195-modern-flames-orion-60-slim.webp"
-                alt="Modern Flames Orion 60 Slim linear electric fireplace installed in a modern wall"
+                src="/projects/audited-new-construction/02-28065-modern-flames-or52-multi-orion-52-multi-virtual-electric-firep.webp"
+                alt="Modern Flames Orion 52 Multi electric fireplace in a white custom surround"
                 fill
                 className="object-cover"
                 sizes="(max-width: 640px) 100vw, 50vw"
@@ -175,8 +175,8 @@ export default function ElectricFireplacesPage() {
             </div>
             <div className="relative aspect-[4/3] overflow-hidden rounded-sm bg-stone-100">
               <Image
-                src="/projects/audited-before-after/14-29014-modern-flames-redstone-3626-after.webp"
-                alt="Modern Flames Redstone electric fireplace insert retrofit"
+                src="/brands/modern-flames/orion-traditional-2.png"
+                alt="Modern Flames Orion Traditional electric fireplace in a brick surround"
                 fill
                 className="object-cover"
                 sizes="(max-width: 640px) 100vw, 50vw"
