@@ -12,15 +12,15 @@ export const metadata = {
     "Explore built-in direct-vent gas fireplaces — linear, traditional, see-through, and multi-sided models from Heat & Glo, Ortal, Mendota, Napoleon, Flare, Heatilator, and Stellar. Installed across California and Nevada since 1987.",
   alternates: { canonical: "/fireplaces/gas" },
   openGraph: {
-    images: ["/projects/audited-new-construction/11-flare-front-facing-60.webp"],
+    images: ["/projects/new-construction/flare-ff-60.jpg"],
   },
 };
 
 const styles = [
   {
     title: "Linear & Modern Front-Facing",
-    image: "/projects/audited-new-construction/11-flare-front-facing-60.webp",
-    alt: "Flare 60-inch front-facing linear gas fireplace installed in a clean modern wall",
+    image: "/projects/new-construction/flare-ff-60.jpg",
+    alt: "Flare 60-inch linear gas fireplace in a light brick surround with wood beam mantel",
     body: (
       <>
         Wide, low-profile fireboxes designed for contemporary and transitional rooms. Pair a
