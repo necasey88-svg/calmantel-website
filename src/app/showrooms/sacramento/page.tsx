@@ -1,6 +1,7 @@
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import { getShowroom, showroomSchema } from "@/lib/business-data";
+import { faqPageSchema } from "@/lib/schema";
 
 import EditorialPageHero from "@/components/EditorialPageHero";
 import ShowroomHoursLines from "@/components/ShowroomHoursLines";
@@ -20,16 +21,57 @@ const services = [
   "In-house manufacturing & installation",
 ];
 
+// Flagship/HQ service area — Sacramento metro plus the Placer County / foothill
+// communities (El Dorado Hills, Granite Bay, Rocklin) confirmed by Natalie Casey.
 const cities = [
-  "Sacramento", "Roseville", "Elk Grove", "Folsom", "Rancho Cordova",
-  "Citrus Heights", "Lincoln", "Auburn", "Davis", "Woodland",
+  "Sacramento", "Roseville", "Folsom", "El Dorado Hills", "Granite Bay",
+  "Rocklin", "Elk Grove", "Rancho Cordova", "Citrus Heights", "Lincoln",
+  "Auburn", "Davis", "Woodland",
 ];
+
+const faqs = [
+  {
+    question: "Where is the California Mantel & Fireplace Sacramento showroom?",
+    answer: "Our Sacramento showroom and corporate headquarters is located at 4141 N Freeway Blvd, Sacramento, CA 95834.",
+  },
+  {
+    question: "What are the Sacramento showroom hours?",
+    answer:
+      "The Sacramento showroom is open Monday through Friday from 8:30 AM to 5:00 PM, and Saturday from 10:00 AM to 2:00 PM (closed Sunday). Holiday hours may differ, so check the hours listed on this page before visiting.",
+  },
+  {
+    question: "What services does the Sacramento showroom offer?",
+    answer:
+      "Sacramento offers gas fireplace and gas insert installation, electric and outdoor fireplace installation, fireplace repair and maintenance for all major brands, and custom precast concrete and solid wood mantel manufacturing and installation.",
+  },
+  {
+    question: "Do you manufacture mantels in Sacramento?",
+    answer:
+      "Yes. Our Sacramento headquarters houses our in-house custom mantel manufacturing operation, where our artisans cast precast concrete surrounds and build solid wood mantels for homes across California and Nevada.",
+  },
+  {
+    question: "What areas does the Sacramento showroom serve?",
+    answer:
+      "Our Sacramento team serves Greater Sacramento and Northern California, including Sacramento, Roseville, Folsom, El Dorado Hills, Granite Bay, Rocklin, Elk Grove, Rancho Cordova, Citrus Heights, Lincoln, Auburn, Davis, and Woodland.",
+  },
+  {
+    question: "How do I schedule a consultation at the Sacramento showroom?",
+    answer:
+      "You can book a one-on-one consultation online at calmantel.com/booking?showroom=sacramento, call us at (916) 665-0627, or request a project estimate online.",
+  },
+];
+
+const sacramentoFaqSchema = faqPageSchema(
+  "https://www.calmantel.com/showrooms/sacramento",
+  faqs.map((item) => ({ question: item.question, answer: item.answer })),
+);
 
 export default function SacramentoShowroomPage() {
   const showroom = getShowroom("sacramento")!;
   return (
     <>
       <JsonLd data={showroomSchema(showroom)} />
+      <JsonLd data={sacramentoFaqSchema} />
       <EditorialPageHero
         eyebrow="Northern California"
         title="Sacramento Showroom"
@@ -72,6 +114,32 @@ export default function SacramentoShowroomPage() {
               className="text-2xl font-medium text-stone-900 mb-4"
               style={{ fontFamily: "var(--font-playfair)" }}
             >
+              What you&apos;ll see in our Sacramento showroom
+            </h2>
+            <div className="space-y-4 text-stone-600 leading-relaxed">
+              <p>
+                As our flagship showroom and corporate headquarters, Sacramento features our
+                largest live-burning gas and electric fireplace display gallery alongside our
+                in-house custom mantel manufacturing operation. You can compare flame styles,
+                firebox sizes, and precast concrete or solid wood mantel finishes in person —
+                including all 10 precast base colors and four hand-applied surface textures
+                (Smooth, Old World, Stone World, and Travertine) — before finalizing your design.
+              </p>
+              <p>
+                Want dedicated time with a hearth consultant?{" "}
+                <Link href="/booking?showroom=sacramento" className="text-[color:var(--accent)] hover:underline">
+                  Book an appointment at our Sacramento showroom
+                </Link>
+                .
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <h2
+              className="text-2xl font-medium text-stone-900 mb-4"
+              style={{ fontFamily: "var(--font-playfair)" }}
+            >
               Services Offered
             </h2>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -96,6 +164,23 @@ export default function SacramentoShowroomPage() {
                 <span key={c} className="bg-stone-100 text-stone-600 text-sm px-3 py-1 rounded-sm">
                   {c}
                 </span>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h2
+              className="text-2xl font-medium text-stone-900 mb-6"
+              style={{ fontFamily: "var(--font-playfair)" }}
+            >
+              Frequently asked questions about our Sacramento showroom
+            </h2>
+            <div className="space-y-6">
+              {faqs.map((item) => (
+                <div key={item.question}>
+                  <h3 className="text-base font-medium text-stone-900 mb-1.5">{item.question}</h3>
+                  <p className="text-stone-600 text-sm leading-relaxed">{item.answer}</p>
+                </div>
               ))}
             </div>
           </div>
