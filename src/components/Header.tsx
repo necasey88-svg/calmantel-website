@@ -54,6 +54,7 @@ const fireplaceMenu: MegaMenuProps["columns"] = [
     links: [
       { label: "Warehouse Clearance", href: "/fireplaces/overstock", description: "Pickup-only units in Anaheim and Sacramento" },
       { label: "New Construction Systems", href: "/fireplaces", description: "Fireplaces planned with framing and venting" },
+      { label: "Built-In Gas Fireplaces", href: "/fireplaces/gas", description: "Linear, traditional, see-through & corner direct-vent fireplaces" },
       { label: "Gas Inserts", href: "/fireplaces/gas-inserts", description: "Convert an existing fireplace" },
       { label: "Electric Fireplaces", href: "/fireplaces/electric", description: "Flexible installs without venting" },
       { label: "Outdoor Fireplaces", href: "/fireplaces/outdoor", description: "Fire features for outdoor living" },
