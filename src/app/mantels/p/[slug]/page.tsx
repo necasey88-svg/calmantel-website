@@ -80,7 +80,10 @@ export default async function MantelProductPage({ params }: { params: Promise<{ 
   const pageUrl = `${SITE_URL}/mantels/p/${product.slug}`;
 
   // Precast concrete and solid wood are the only two mantel materials we sell — see isSolidWoodProduct().
-  const materialLabel = isSolidWoodProduct(product) ? "Solid Wood" : "Precast Concrete";
+  // Overmantels don't carry a reliable material flag in the data (a few, like Monash, are
+  // wood; most are precast; several don't state a material at all) — omit rather than guess.
+  const materialLabel: string | undefined =
+    product.type === "overmantel" ? undefined : isSolidWoodProduct(product) ? "Solid Wood" : "Precast Concrete";
   const productImages = (product.images?.length ? product.images : product.image ? [product.image] : []).map(
     (src) => (src.startsWith("http") ? src : `${SITE_URL}${src}`),
   );
@@ -100,7 +103,7 @@ export default async function MantelProductPage({ params }: { params: Promise<{ 
       "@id": `${SITE_URL}#organization`,
     },
     category: `Fireplace Mantels > ${typeLabel[product.type]}`,
-    material: materialLabel,
+    ...(materialLabel ? { material: materialLabel } : {}),
   };
 
   const pageSchema = {

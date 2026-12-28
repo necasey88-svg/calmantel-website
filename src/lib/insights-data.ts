@@ -181,7 +181,7 @@ export const insightPosts: InsightPost[] = [
       },
       {
         heading: "What five measurements do I need before shopping for a gas insert?",
-        body: "Measure your front opening width, front opening height, firebox depth, rear wall width, and rear height. Because masonry fireboxes taper toward the back, rear width and depth often determine which insert size will fit.",
+        body: "Measure your front width, rear width, opening height, firebox depth, and hearth depth — the same five measurements described above. Because masonry fireboxes taper toward the back, the rear width (typically smaller than the front width) often determines which insert size will fit.",
       },
       {
         heading: "Your Next Step Toward the Right Insert",
@@ -768,7 +768,7 @@ const gasFireplaceInsertJsonLd: object[] = [
         name: "What five measurements do I need before shopping for a gas insert?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Measure your front opening width, front opening height, firebox depth, rear wall width, and rear height. Because masonry fireboxes taper toward the back, rear width and depth often determine which insert size will fit.",
+          text: "Measure your front width, rear width, opening height, firebox depth, and hearth depth. Because masonry fireboxes taper toward the back, the rear width (typically smaller than the front width) often determines which insert size will fit.",
         },
       },
     ],

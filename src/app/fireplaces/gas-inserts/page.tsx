@@ -44,12 +44,14 @@ const costFactors = [
   },
 ];
 
+// Matches the "Five Measurements You Need" section (and HowToStep schema) in the
+// how-to-choose-a-gas-fireplace-insert guide this links to — keep these two in sync.
 const measurementChecklist = [
-  { label: "Front Opening Width", body: "left to right at the face" },
-  { label: "Front Opening Height", body: "hearth floor to lintel/top of opening" },
-  { label: "Firebox Depth", body: "front edge to back wall" },
-  { label: "Rear Width", body: "back wall width — fireboxes taper inward" },
-  { label: "Rear Height", body: "floor to where the back wall slopes into the damper" },
+  { label: "Front Width", body: "measured across the widest point at the front opening" },
+  { label: "Rear Width", body: "measured across the back wall — most fireboxes taper inward, so this is smaller" },
+  { label: "Opening Height", body: "measured from the hearth floor to the top of the opening at center" },
+  { label: "Firebox Depth", body: "measured from the front face straight back to the rear wall" },
+  { label: "Hearth Depth", body: "measured from the front of the fireplace opening outward to the edge of the hearth" },
 ];
 
 const faqs = [
@@ -61,7 +63,7 @@ const faqs = [
   {
     question: "What five measurements do I need before shopping for a gas insert?",
     answer:
-      "Measure your front opening width, front opening height, firebox depth, rear wall width, and rear height. Because masonry fireboxes taper toward the back, rear width and depth often determine which insert size will fit.",
+      "Measure your front width, rear width, opening height, firebox depth, and hearth depth. Because masonry fireboxes taper toward the back, the rear width (which is typically smaller than the front width) often determines which insert size will fit.",
   },
   {
     question: "What is the difference between a gas fireplace insert and a built-in gas fireplace?",
