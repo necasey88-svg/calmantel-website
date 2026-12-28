@@ -3,6 +3,9 @@ import Image from "next/image";
 import { gasInserts } from "@/lib/gas-inserts-data";
 import InstantEstimateCTA from "@/components/InstantEstimateCTA";
 import PricingCTA from "@/components/PricingCTA";
+import JsonLd from "@/components/JsonLd";
+import { SITE_URL } from "@/lib/business-data";
+import { collectionPageSchema, faqPageSchema } from "@/lib/schema";
 
 export const metadata = {
   title: "Gas Fireplace Inserts | California Mantel & Fireplace",
@@ -18,9 +21,81 @@ const planningDetails = [
   "Mantel, hearth, and stone coordination",
 ];
 
+const costFactors = [
+  {
+    title: "Insert tier and size",
+    body: "Larger viewing areas, higher BTU ratings, and premium flame/log packages sit at different equipment tiers than entry models.",
+  },
+  {
+    title: "Chimney liner and venting",
+    body: "Direct-vent inserts need a dual-liner run up the existing flue — taller chimneys or offset flues add length and labor.",
+  },
+  {
+    title: "Gas line and electrical access",
+    body: "A gas stub and 110V power already at the firebox keeps hookup simple; running new lines adds trade scope.",
+  },
+  {
+    title: "Surround, trim & mantel updates",
+    body: "Standard backing plates cover the gap cleanly; a custom surround, hearth stone, or new mantel changes the finish scope.",
+  },
+  {
+    title: "Permits and local inspection",
+    body: "Most California and Nevada jurisdictions require a mechanical/gas permit and final inspection as part of a turnkey install.",
+  },
+];
+
+const measurementChecklist = [
+  { label: "Front Opening Width", body: "left to right at the face" },
+  { label: "Front Opening Height", body: "hearth floor to lintel/top of opening" },
+  { label: "Firebox Depth", body: "front edge to back wall" },
+  { label: "Rear Width", body: "back wall width — fireboxes taper inward" },
+  { label: "Rear Height", body: "floor to where the back wall slopes into the damper" },
+];
+
+const faqs = [
+  {
+    question: "What determines the total installed cost of a gas fireplace insert?",
+    answer:
+      "Turnkey cost depends on five factors: the insert model and size tier, chimney height and direct-vent liner length, whether gas and electrical lines already reach the firebox, any surround or mantel finish upgrades, and local permit/inspection requirements.",
+  },
+  {
+    question: "What five measurements do I need before shopping for a gas insert?",
+    answer:
+      "Measure your front opening width, front opening height, firebox depth, rear wall width, and rear height. Because masonry fireboxes taper toward the back, rear width and depth often determine which insert size will fit.",
+  },
+  {
+    question: "What is the difference between a gas fireplace insert and a built-in gas fireplace?",
+    answer:
+      "A gas insert slides into an existing masonry or factory-built firebox and vents through the existing chimney. A built-in (zero-clearance) gas fireplace is framed directly into a wall during new construction or a remodel, with its own direct-vent piping and no existing opening required.",
+  },
+  {
+    question: "Do you install both the gas insert and the mantel surround?",
+    answer:
+      "Yes. California Mantel & Fireplace manufactures precast concrete and solid wood mantels in-house in California and installs both the gas insert and the surround with our own licensed, factory-trained crews across California and Nevada.",
+  },
+];
+
+const pageUrl = `${SITE_URL}/fireplaces/gas-inserts`;
+
+const pageSchema = collectionPageSchema({
+  url: pageUrl,
+  name: metadata.title,
+  description: metadata.description,
+  breadcrumbs: [
+    { name: "Home", url: `${SITE_URL}/` },
+    { name: "Fireplaces", url: `${SITE_URL}/fireplaces` },
+    { name: "Gas Inserts", url: pageUrl },
+  ],
+  items: gasInserts.map((g) => ({ name: g.name, url: `${SITE_URL}/fireplaces/gas-inserts/${g.slug}`, image: g.image })),
+});
+
+const faqSchema = faqPageSchema(pageUrl, faqs.map((f) => ({ question: f.question, answer: f.answer })));
+
 export default function GasInsertsPage() {
   return (
     <>
+      <JsonLd data={pageSchema} />
+      <JsonLd data={faqSchema} />
       <section className="bg-[#F9F7F3] border-b border-[color:var(--sand-deep)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
           <nav className="text-sm text-[color:var(--ink)]/55 mb-8">
@@ -87,6 +162,27 @@ export default function GasInsertsPage() {
                 <p className="text-sm text-[color:var(--ink)]/55 leading-relaxed max-w-xs">{item.body}</p>
               </div>
             ))}
+          </div>
+
+          {/* Guide callout + cross-link to built-in gas fireplaces */}
+          <div className="mt-10 border border-[color:var(--sand-deep)] bg-white p-6 sm:p-7">
+            <p className="text-stone-600 text-sm leading-relaxed">
+              Not sure which size or BTU fits your firebox? Read our{" "}
+              <Link
+                href="/insights/how-to-choose-a-gas-fireplace-insert"
+                className="text-[color:var(--accent)] hover:underline font-medium"
+              >
+                Gas Fireplace Insert Buying Guide
+              </Link>{" "}
+              for the five measurements you need.
+            </p>
+            <p className="text-stone-500 text-sm leading-relaxed mt-3">
+              Framing a brand-new fireplace instead of converting an existing one? See our{" "}
+              <Link href="/fireplaces/gas" className="text-[color:var(--accent)] hover:underline font-medium">
+                built-in gas fireplaces
+              </Link>
+              .
+            </p>
           </div>
         </div>
       </section>
@@ -204,6 +300,105 @@ export default function GasInsertsPage() {
               </div>
             </Link>
           ))}
+        </div>
+      </section>
+
+      {/* What affects cost (condensed) */}
+      <section className="bg-[#F9F7F3] border-y border-[color:var(--sand-deep)] py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2
+            className="text-2xl font-medium text-stone-900 mb-2"
+            style={{ fontFamily: "var(--font-playfair)" }}
+          >
+            What Affects Gas Fireplace Insert Cost?
+          </h2>
+          <p className="text-stone-500 text-sm leading-relaxed mb-8 max-w-2xl">
+            Every existing fireplace, chimney, and gas run is different, so a turnkey install is
+            quoted to the home. Five factors drive the total project cost — read the{" "}
+            <Link
+              href="/insights/how-to-choose-a-gas-fireplace-insert"
+              className="text-[color:var(--accent)] hover:underline"
+            >
+              full buying guide
+            </Link>{" "}
+            for the complete breakdown.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+            {costFactors.map((f, i) => (
+              <div key={f.title} className="border border-[color:var(--sand-deep)] bg-white p-5">
+                <p className="text-[color:var(--accent)] text-sm font-medium tracking-[0.18em] mb-2">
+                  {String(i + 1).padStart(2, "0")}
+                </p>
+                <h3 className="text-sm font-medium text-stone-900 mb-2">{f.title}</h3>
+                <p className="text-xs text-stone-500 leading-relaxed">{f.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How to measure your firebox */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <h2
+              className="text-2xl font-medium text-stone-900 mb-2"
+              style={{ fontFamily: "var(--font-playfair)" }}
+            >
+              How to Measure Your Firebox
+            </h2>
+            <p className="text-stone-500 text-sm leading-relaxed mb-6 max-w-xl">
+              Take these five measurements before you shop — the{" "}
+              <Link
+                href="/insights/how-to-choose-a-gas-fireplace-insert"
+                className="text-[color:var(--accent)] hover:underline"
+              >
+                full buying guide
+              </Link>{" "}
+              includes a measurement diagram.
+            </p>
+            <ol className="space-y-4">
+              {measurementChecklist.map((m, i) => (
+                <li key={m.label} className="flex items-start gap-3">
+                  <span className="w-6 h-6 rounded-sm bg-[#EFE7DA] flex-shrink-0 flex items-center justify-center text-xs font-medium text-[color:var(--accent)] mt-0.5">
+                    {i + 1}
+                  </span>
+                  <span className="text-sm text-stone-600">
+                    <strong className="text-stone-900 font-medium">{m.label}</strong> ({m.body})
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="relative aspect-[4/3] overflow-hidden rounded-sm bg-stone-100">
+            <Image
+              src="/insights/how-to-choose-a-gas-fireplace-insert/measure-firebox.webp"
+              alt="A homeowner crouching near a traditional masonry fireplace opening with a tape measure extended across the firebox width"
+              fill
+              className="object-cover"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="bg-stone-50 border-y border-stone-100 py-16">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2
+            className="text-2xl font-medium text-stone-900 mb-8"
+            style={{ fontFamily: "var(--font-playfair)" }}
+          >
+            Frequently Asked Questions
+          </h2>
+          <div className="space-y-6">
+            {faqs.map((item) => (
+              <div key={item.question}>
+                <h3 className="text-base font-medium text-stone-900 mb-1.5">{item.question}</h3>
+                <p className="text-stone-600 text-sm leading-relaxed">{item.answer}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
