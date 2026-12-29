@@ -18,7 +18,7 @@ const posts = [
     date: "December 28, 2026",
     author: "Natalie Casey",
     category: "Mantels & Craftsmanship",
-    image: "/projects/audited-new-construction/05-29124-pitcairn-old-world-kingsbury.webp",
+    image: "/insights/precast-mantel-manufacturing-california/precast-modern-white-surround.webp",
   },
   {
     slug: "fireplace-mantel-buyers-guide",
