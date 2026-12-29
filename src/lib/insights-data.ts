@@ -394,8 +394,8 @@ export const insightPosts: InsightPost[] = [
       },
       {
         image: {
-          src: "/projects/audited-new-construction/05-29124-pitcairn-old-world-kingsbury.webp",
-          alt: "Pitcairn precast concrete fireplace mantel finished in Old World Kingsbury installed in a California living room",
+          src: "/insights/precast-mantel-manufacturing-california/precast-modern-white-surround.webp",
+          alt: "Modern white precast concrete fireplace surround with a raised hearth",
         },
       },
       {
@@ -565,8 +565,8 @@ export const insightPosts: InsightPost[] = [
       },
       {
         image: {
-          src: "/projects/audited-before-after/08-29038-barossa-old-world-bianco-after.webp",
-          alt: "Barossa precast concrete fireplace surround finished in Old World Bianco",
+          src: "/insights/precast-mantel-manufacturing-california/precast-traditional-arch-surround.webp",
+          alt: "Traditional white precast concrete fireplace mantel with an arched opening",
         },
       },
       {
@@ -998,7 +998,7 @@ const precastMantelArticleJsonLd: object[] = [
     headline: "Precast Mantel Manufacturing in California: What to Know",
     description:
       "Learn how California-manufactured precast concrete mantels are molded, cured, and hand-finished — plus how to compare precast vs. solid wood, check clearances, and plan installation.",
-    image: "https://www.calmantel.com/projects/audited-new-construction/05-29124-pitcairn-old-world-kingsbury.webp",
+    image: "https://www.calmantel.com/insights/precast-mantel-manufacturing-california/precast-modern-white-surround.webp",
     datePublished: "2026-12-28",
     author: { "@type": "Person", name: "Natalie Casey" },
     publisher: { "@id": "https://www.calmantel.com#organization" },
