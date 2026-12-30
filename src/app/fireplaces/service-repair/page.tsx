@@ -160,9 +160,9 @@ export default function ServiceRepairPage() {
           <p className="mt-10 max-w-2xl border-t border-[color:var(--sand-deep)] pt-6 text-sm leading-relaxed text-[color:var(--ink)]/70">
             <strong className="text-[color:var(--ink)]">Snap a photo of the rating plate</strong>{" "}
             and include it — along with the brand, model, and serial number — with{" "}
-            <Link href="#service-request" className="text-[color:var(--accent)] hover:underline">
+            <a href="#service-request" className="text-[color:var(--accent)] hover:underline">
               your service request below
-            </Link>
+            </a>
             .
           </p>
         </div>
