@@ -37,7 +37,7 @@ const ratingPlateSteps = [
   },
   {
     title: "Open the decorative front",
-    body: "On most gas fireplaces and inserts, the decorative front lifts off or swings open first.",
+    body: "A decorative front panel is usually the first thing to lift off or swing open.",
     image: {
       src: "/service/rating-plate/decorative-front-removal.webp",
       alt: "Removing the decorative front from a gas fireplace to access the controls area",
@@ -181,7 +181,8 @@ export default function ServiceRepairPage() {
               Every gas fireplace, insert, and stove carries a rating plate — a metal plate
               permanently attached to the unit — listing its model and serial number. Our
               service team needs both to schedule your visit (you&rsquo;ll need them for parts
-              and manuals, too). Here&rsquo;s where to find yours.
+              and manuals, too). Panel design and plate placement vary by manufacturer, but
+              here&rsquo;s the general process:
             </p>
           </div>
 
