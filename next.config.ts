@@ -528,6 +528,18 @@ const nextConfig: NextConfig = {
       { source: "/fireplaces-in-Sacramento-CA/", destination: "/showrooms/sacramento", statusCode: 301 },
       { source: "/fireplaces-in-sacramento-ca", destination: "/showrooms/sacramento", statusCode: 301 },
       { source: "/fireplaces-in-sacramento-ca/", destination: "/showrooms/sacramento", statusCode: 301 },
+
+      // 404 fix: /contactus (GA4 shows real visitors hitting it) has no live
+      // equivalent page — route to the live contact page, along with its
+      // trailing-slash and case variants. statusCode: 301 (not
+      // permanent: true, which emits a 308) for a real 301.
+      { source: "/contactus", destination: "/contact", statusCode: 301 },
+      { source: "/contactus/", destination: "/contact", statusCode: 301 },
+      { source: "/ContactUs", destination: "/contact", statusCode: 301 },
+      { source: "/contactUs", destination: "/contact", statusCode: 301 },
+      { source: "/CONTACTUS", destination: "/contact", statusCode: 301 },
+      { source: "/Contact-Us", destination: "/contact", statusCode: 301 },
+      { source: "/contact-us", destination: "/contact", statusCode: 301 },
     ];
   },
 };
