@@ -81,6 +81,38 @@ export default function DublinShowroomPage() {
         description="A refined East Bay showroom for fireplace systems, mantel selections, and project guidance across Northern California."
       />
 
+      {/* Prominent, non-dismissible notice: Dublin has no walk-in hours. */}
+      <section className="bg-[color:var(--ink)] text-white border-b border-black/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div className="max-w-2xl">
+            <h2
+              className="text-2xl sm:text-3xl font-medium text-[color:var(--accent)]"
+              style={{ fontFamily: "var(--font-playfair)" }}
+            >
+              By Appointment Only
+            </h2>
+            <p className="mt-2 text-white/80 leading-relaxed">
+              Our Dublin showroom has no walk-in hours. Book a virtual consultation or
+              request an in-person visit.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 flex-shrink-0">
+            <Link
+              href="/booking?showroom=dublin"
+              className="inline-block bg-[color:var(--accent)] hover:bg-[color:var(--accent-dark)] text-white px-6 py-3 rounded font-medium text-sm transition-colors"
+            >
+              {DUBLIN_VIRTUAL_BOOKING_LABEL} →
+            </Link>
+            <Link
+              href={DUBLIN_VISIT_REQUEST_HREF}
+              className="inline-block border border-white/50 text-white hover:bg-white/10 px-6 py-3 rounded font-medium text-sm transition-colors"
+            >
+              {DUBLIN_VISIT_REQUEST_LABEL} →
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 lg:grid-cols-3 gap-12">
         <div className="lg:col-span-2 space-y-8">
           <div>

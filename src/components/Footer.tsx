@@ -87,6 +87,7 @@ export default function Footer() {
                   slug={s.slug}
                   lineClassName="text-gray-400 mt-1"
                   noteClassName="text-gray-500 text-xs"
+                  appointmentLabelClassName="text-[11px] font-semibold uppercase tracking-wider text-[#C8922A] mt-1"
                   showRegularClosedNote
                 />
                 <a href={`tel:${s.tel}`} className="text-[#C8922A] hover:text-white transition-colors mt-1 block">
