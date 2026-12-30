@@ -29,6 +29,25 @@ const serviceTypes = [
   },
 ];
 
+const ratingPlateSteps = [
+  {
+    title: "Turn it off and let it cool",
+    body: "For safety, switch off the fireplace and let it cool completely before removing any panel.",
+  },
+  {
+    title: "Find the lower access panel",
+    body: "Look at the bottom of the fireplace, near the gas valve and controls, for a small panel — it typically pulls or lifts off.",
+  },
+  {
+    title: "Locate the rating plate",
+    body: "Behind that panel is the rating plate — a metal plate or sticker (sometimes hanging from a small metal chain) listing the make, model number, and serial number.",
+  },
+  {
+    title: "Check the brand name",
+    body: "You'll see a brand name such as Heatilator, Heat & Glo, Superior, or Napoleon.",
+  },
+];
+
 const nextSteps = [
   {
     title: "Find Your Mantel",
@@ -103,6 +122,49 @@ export default function ServiceRepairPage() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="bg-white border-t border-[color:var(--sand-deep)]">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+          <div className="mb-10 max-w-2xl">
+            <p className="mb-4 text-xs uppercase tracking-[0.28em] text-[color:var(--accent)]">
+              Before You Book
+            </p>
+            <h2
+              className="text-3xl font-medium tracking-tight text-[color:var(--ink)] md:text-4xl"
+              style={{ fontFamily: "var(--font-playfair)" }}
+            >
+              Find your fireplace&rsquo;s rating plate.
+            </h2>
+            <p className="mt-4 leading-relaxed text-[color:var(--ink)]/60">
+              To schedule a visit, our service team needs your fireplace&rsquo;s brand, model, and
+              serial number. Here&rsquo;s where to find them.
+            </p>
+          </div>
+
+          <ol className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+            {ratingPlateSteps.map((step, index) => (
+              <li key={step.title} className="border-t border-[color:var(--sand-deep)] pt-5">
+                <span className="text-sm font-medium tracking-[0.2em] text-[color:var(--accent)]">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mb-1.5 mt-2 text-lg font-medium text-[color:var(--ink)]">
+                  {step.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-[color:var(--ink)]/60">{step.body}</p>
+              </li>
+            ))}
+          </ol>
+
+          <p className="mt-10 max-w-2xl border-t border-[color:var(--sand-deep)] pt-6 text-sm leading-relaxed text-[color:var(--ink)]/70">
+            <strong className="text-[color:var(--ink)]">Snap a photo of the rating plate</strong>{" "}
+            and include it — along with the brand, model, and serial number — with{" "}
+            <Link href="#service-request" className="text-[color:var(--accent)] hover:underline">
+              your service request below
+            </Link>
+            .
+          </p>
         </div>
       </section>
 
