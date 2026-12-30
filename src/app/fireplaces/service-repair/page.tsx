@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import EditorialPageHero from "@/components/EditorialPageHero";
 
 export const metadata = {
@@ -28,6 +29,64 @@ const serviceTypes = [
       "If a repair is not practical, we’ll explain why and help you understand thoughtful replacement options without pressure.",
   },
 ];
+
+const ratingPlateSteps = [
+  {
+    title: "Turn it off and let it cool",
+    body: "For safety, switch off the fireplace and let it cool completely before removing any panel.",
+  },
+  {
+    title: "Open the decorative front",
+    body: "A decorative front panel is usually the first thing to lift off or swing open.",
+    image: {
+      src: "/service/rating-plate/decorative-front-removal.webp",
+      alt: "Removing the decorative front from a gas fireplace to access the controls area",
+      width: 400,
+      height: 312,
+    },
+  },
+  {
+    title: "Remove the vanity panel",
+    body: "Behind it, a vanity panel covers the controls — it typically unclips or slides free.",
+    image: {
+      src: "/service/rating-plate/vanity-panel-removal.webp",
+      alt: "Removing the lower vanity panel on a gas fireplace insert to reach the rating plate",
+      width: 400,
+      height: 250,
+    },
+  },
+  {
+    title: "Find the rating plate",
+    body: "The rating plate sits in the bottom controls area, often hanging from a small chain. A flashlight makes it easier to read.",
+    image: {
+      src: "/service/rating-plate/rating-plate-on-chain.webp",
+      alt: "A fireplace rating plate hanging from a small chain in the bottom controls area",
+      width: 400,
+      height: 193,
+    },
+  },
+  {
+    title: "Read the model & serial number",
+    body: "Look closely for the model and serial number — you'll also see a brand name such as Heatilator, Heat & Glo, Superior, or Napoleon.",
+    image: {
+      src: "/service/rating-plate/rating-plate-closeup.webp",
+      alt: "Close-up of a fireplace rating plate showing the model and serial number fields",
+      width: 400,
+      height: 205,
+    },
+  },
+];
+
+const stoveNote = {
+  title: "Have a freestanding stove?",
+  body: "Its rating plate is mounted on the back. If the stove sits close to a wall, skip moving it — a phone photo of the plate works just as well.",
+  image: {
+    src: "/service/rating-plate/stove-rating-plate-photo.webp",
+    alt: "Photographing a freestanding stove's rating plate with a phone instead of moving the stove away from the wall",
+    width: 400,
+    height: 155,
+  },
+};
 
 const nextSteps = [
   {
@@ -103,6 +162,84 @@ export default function ServiceRepairPage() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="bg-white border-t border-[color:var(--sand-deep)]">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+          <div className="mb-10 max-w-2xl">
+            <p className="mb-4 text-xs uppercase tracking-[0.28em] text-[color:var(--accent)]">
+              Before You Book
+            </p>
+            <h2
+              className="text-3xl font-medium tracking-tight text-[color:var(--ink)] md:text-4xl"
+              style={{ fontFamily: "var(--font-playfair)" }}
+            >
+              Find your fireplace&rsquo;s rating plate.
+            </h2>
+            <p className="mt-4 leading-relaxed text-[color:var(--ink)]/60">
+              Every gas fireplace, insert, and stove carries a rating plate — a metal plate
+              permanently attached to the unit — listing its model and serial number. Our
+              service team needs both to schedule your visit (you&rsquo;ll need them for parts
+              and manuals, too). Panel design and plate placement vary by manufacturer, but
+              here&rsquo;s the general process:
+            </p>
+          </div>
+
+          <ol className="divide-y divide-[color:var(--sand-deep)] border-t border-[color:var(--sand-deep)]">
+            {ratingPlateSteps.map((step, index) => (
+              <li
+                key={step.title}
+                className="flex flex-col gap-5 py-7 sm:flex-row sm:items-center sm:justify-between sm:gap-10"
+              >
+                <div className="sm:max-w-xl">
+                  <span className="text-sm font-medium tracking-[0.2em] text-[color:var(--accent)]">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="mb-1.5 mt-2 text-lg font-medium text-[color:var(--ink)]">
+                    {step.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-[color:var(--ink)]/60">{step.body}</p>
+                </div>
+                {step.image && (
+                  <Image
+                    src={step.image.src}
+                    alt={step.image.alt}
+                    width={step.image.width}
+                    height={step.image.height}
+                    className="h-auto w-full max-w-[200px] shrink-0 rounded-sm border border-[color:var(--sand-deep)] object-cover sm:w-[200px]"
+                  />
+                )}
+              </li>
+            ))}
+          </ol>
+
+          <div className="mt-10 flex flex-col gap-5 border border-[color:var(--sand-deep)] bg-[#F9F7F3] p-6 sm:flex-row sm:items-center sm:gap-8 sm:p-8">
+            <Image
+              src={stoveNote.image.src}
+              alt={stoveNote.image.alt}
+              width={stoveNote.image.width}
+              height={stoveNote.image.height}
+              className="h-auto w-full max-w-[160px] shrink-0 rounded-sm border border-[color:var(--sand-deep)] object-cover sm:w-[160px]"
+            />
+            <div>
+              <h3 className="mb-1.5 text-lg font-medium text-[color:var(--ink)]">
+                {stoveNote.title}
+              </h3>
+              <p className="text-sm leading-relaxed text-[color:var(--ink)]/60">{stoveNote.body}</p>
+            </div>
+          </div>
+
+          <p className="mt-4 text-xs text-[color:var(--ink)]/40">Photos courtesy of Heatilator.</p>
+
+          <p className="mt-10 max-w-2xl border-t border-[color:var(--sand-deep)] pt-6 text-sm leading-relaxed text-[color:var(--ink)]/70">
+            <strong className="text-[color:var(--ink)]">Snap a photo of the rating plate</strong>{" "}
+            and include it — along with the brand, model, and serial number — with{" "}
+            <a href="#service-request" className="text-[color:var(--accent)] hover:underline">
+              your service request below
+            </a>
+            .
+          </p>
         </div>
       </section>
 
