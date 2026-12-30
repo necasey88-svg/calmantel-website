@@ -16,10 +16,14 @@ type Props = {
   lineClassName?: string;
   holidayLabelClassName?: string;
   noteClassName?: string;
+  /** Short badge-style label shown above the hours line(s) for appointment-only locations (e.g. Dublin). */
+  appointmentLabelClassName?: string;
   /** Show the regular "Closed ..." note (e.g. "Closed Sun") when not in the holiday window. */
   showRegularClosedNote?: boolean;
   /** Show the "Regular hours resume ..." note while the holiday override is active. */
   showHolidayResumeNote?: boolean;
+  /** Show the short "By Appointment Only" label for appointment-only locations. */
+  showAppointmentOnlyLabel?: boolean;
 };
 
 /**
@@ -43,8 +47,10 @@ export default function ShowroomHoursLines({
   lineClassName = "text-stone-700 text-sm font-medium",
   holidayLabelClassName = "text-[11px] font-semibold uppercase tracking-wider text-[color:var(--accent)] mb-1",
   noteClassName = "text-stone-400 text-xs mt-1",
+  appointmentLabelClassName = "text-[11px] font-semibold uppercase tracking-wider text-[color:var(--accent)] mb-1",
   showRegularClosedNote = false,
   showHolidayResumeNote = true,
+  showAppointmentOnlyLabel = true,
 }: Props) {
   const showroom = getShowroom(slug);
   const holidayActive = useHolidayNoticeActive();
@@ -65,6 +71,9 @@ export default function ShowroomHoursLines({
 
   return (
     <>
+      {showroom.appointmentOnly && showAppointmentOnlyLabel && (
+        <p className={appointmentLabelClassName}>By Appointment Only</p>
+      )}
       {lines.map((h) => (
         <p key={h} className={lineClassName}>
           {h}
