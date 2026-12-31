@@ -5,14 +5,30 @@ import { useEffect } from "react";
 import { useChristmasTheme } from "@/hooks/useChristmasSeason";
 
 // Deterministic "random" snowflake layout so every visit looks the same.
+//
+// Each flake also drifts sideways by up to SNOW_MAX_DRIFT_PX while falling
+// (see --drift / christmas-snowfall below) and is up to SNOW_MAX_SIZE_PX
+// wide. A flake resting at left: 100% (possible with the old plain
+// percentage) plus that drift/size could land past the right edge of the
+// viewport — harmless on its own (the fixed, overflow:hidden wrapper clips
+// it), but it's still a real layout defect worth removing outright rather
+// than leaning on the wrapper alone. `left` is computed with calc() so the
+// resting position is always inset from both edges by a fixed pixel
+// margin — not just a percentage, which would shrink to nothing on narrow
+// phones — guaranteeing the flake (including its full sideways drift and
+// width) never reaches the viewport edge on any screen size.
+const SNOW_MAX_SIZE_PX = 8;
+const SNOW_MAX_DRIFT_PX = 40;
+const SNOW_EDGE_MARGIN_PX = SNOW_MAX_SIZE_PX + SNOW_MAX_DRIFT_PX;
+
 const FLAKES = Array.from({ length: 34 }, (_, i) => {
   const r = (n: number) => ((Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1 + 1) % 1;
   return {
-    left: `${(r(1) * 100).toFixed(2)}%`,
+    left: `calc(${SNOW_EDGE_MARGIN_PX}px + ${r(1).toFixed(4)} * (100% - ${SNOW_EDGE_MARGIN_PX * 2}px))`,
     size: 3 + r(2) * 5,
     duration: 11 + r(3) * 12,
     delay: -r(4) * 20,
-    drift: (r(5) - 0.5) * 80,
+    drift: (r(5) - 0.5) * (SNOW_MAX_DRIFT_PX * 2),
     opacity: 0.45 + r(6) * 0.45,
   };
 });
