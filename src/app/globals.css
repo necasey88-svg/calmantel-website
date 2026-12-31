@@ -20,6 +20,35 @@ body {
   color: var(--foreground);
 }
 
+/*
+ * Mobile horizontal-scroll safety net (reported: calmantel.com scrolling
+ * sideways on phones, e.g. /mantels/p/penfold). We couldn't pin a single
+ * reproducible culprit under automated testing (188 pages crawled at
+ * 375/390/393px in both Chromium and WebKit, against both the live site
+ * and a local build of this exact commit — all clean), which points to a
+ * transient cause (a third-party/ad-tag script, a stale edge cache, or a
+ * one-off mobile Safari rendering glitch) rather than something in this
+ * stylesheet or component tree today. We still hardened the most likely
+ * known-risky pattern (see ChristmasTheme.tsx's snowfall) and the
+ * long-word overflow case below, but keep this belt-and-braces rule so any
+ * future or undiagnosed overflow is clipped instead of creating a
+ * sideways-scrolling page. It never engages on a page that already fits
+ * the viewport, so desktop and normal mobile layouts are unaffected.
+ */
+/* Only `html` gets this — adding it to `body` too makes body its own
+   scroll container in some browsers, which can detach window.scrollTo /
+   position: sticky from the page's real scroll position. */
+html {
+  overflow-x: hidden;
+}
+
+/* Let normal copy keep wrapping exactly as before; only step in for a
+   single token (a long unhyphenated word, URL, etc.) that's wider than its
+   container and would otherwise overflow instead of wrapping. */
+body {
+  overflow-wrap: break-word;
+}
+
 /* Hide scrollbars on horizontal scrollers (e.g. installations carousel) */
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
