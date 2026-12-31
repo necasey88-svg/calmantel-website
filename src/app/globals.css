@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+/*
+ * `navfit` is the real-world width where the Header's desktop nav (links +
+ * Guided Estimate / Book Consultation) fits on one line without forcing
+ * horizontal scroll. It's below Tailwind's stock `lg` (1024px) because
+ * this specific link list + CTA pair is wider than a generic "tablet"
+ * nav — measured empirically (see Header.tsx), not guessed. Don't swap
+ * this for `lg`/`xl`: those are sized for other layouts across the site.
+ */
+@theme {
+  --breakpoint-navfit: 75rem; /* 1200px */
+}
+
 :root {
   --background: #ffffff;
   --foreground: #1a1a1a;
@@ -43,15 +55,18 @@ body {
  *   the lightbox is open still moves the page; with it on `body` alone,
  *   it doesn't). `body` alone still fully blocks real horizontal
  *   scrolling and doesn't affect the sticky header.
- * - Scoped to below the `md` nav breakpoint only. The desktop nav (shown
- *   `md:flex` and up) doesn't actually fit until ~1200px wide — a
- *   pre-existing, separate, wider-viewport overflow that already exists
- *   on `main` (confirmed: identical `scrollWidth` on `main` and on this
- *   branch at 768–1133px). Today that's at least reachable by scrolling;
- *   applying this safety net there too would hard-clip it, making
- *   "Book Consultation" unreachable on tablets instead of just awkward to
- *   reach. Keeping the rule mobile-only leaves that pre-existing,
- *   out-of-scope issue exactly as it is on `main`.
+ * - Scoped to below the old `md` nav breakpoint (767px) only, because at
+ *   the time this rule was added the desktop nav (shown `md:flex` and up)
+ *   didn't actually fit until ~1200px wide — a pre-existing, separate,
+ *   wider-viewport overflow (confirmed: identical `scrollWidth` on `main`
+ *   and on this branch at 768–1133px). That nav-fit gap is now closed
+ *   (Header.tsx swaps to the desktop layout at the `navfit` breakpoint,
+ *   768–1199px gets the mobile/hamburger nav instead), so this rule's
+ *   767px cutoff is narrower than it needs to be, but there's no reason
+ *   to widen it: it was never meant as a general-purpose "hide all
+ *   horizontal overflow" net (that would silently mask real desktop-width
+ *   bugs instead of surfacing them), just the phone-only belt-and-braces
+ *   rule described above.
  */
 @media (max-width: 767px) {
   body {
