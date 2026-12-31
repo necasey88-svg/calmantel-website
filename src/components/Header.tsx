@@ -98,6 +98,8 @@ const mobileGroups = [
       { label: "About Us", href: "/about" },
       { label: "Careers", href: "/careers" },
       { label: "Insights", href: "/insights" },
+      { label: "Projects", href: "/projects" },
+      { label: "Showrooms", href: "/showrooms" },
       { label: "Contact", href: "/contact" },
     ],
   },
