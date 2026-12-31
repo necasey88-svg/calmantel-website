@@ -20,6 +20,52 @@ body {
   color: var(--foreground);
 }
 
+/*
+ * Mobile horizontal-scroll safety net (reported: calmantel.com scrolling
+ * sideways on phones, e.g. /mantels/p/penfold). We couldn't pin a single
+ * reproducible culprit under automated testing (188 pages crawled at
+ * 375/390/393px in both Chromium and WebKit, against both the live site
+ * and a local build of this exact commit — all clean), which points to a
+ * transient cause (a third-party/ad-tag script, a stale edge cache, or a
+ * one-off mobile Safari rendering glitch) rather than something in this
+ * stylesheet or component tree today. We still hardened the most likely
+ * known-risky pattern (see ChristmasTheme.tsx's snowfall) and the
+ * long-word overflow case below, but keep this belt-and-braces rule so any
+ * future or undiagnosed overflow is clipped instead of creating a
+ * sideways-scrolling page.
+ *
+ * Two things to get right here, caught by Bugbot on the first version of
+ * this rule:
+ * - `overflow-x: hidden` goes on `body`, not `html`. Setting it on `html`
+ *   stops the CSS overflow-propagation that lets ZoomableImage's lightbox
+ *   lock background scroll via `document.body.style.overflow = "hidden"`
+ *   (verified: with the rule on `html`, a mouse-wheel/touch scroll while
+ *   the lightbox is open still moves the page; with it on `body` alone,
+ *   it doesn't). `body` alone still fully blocks real horizontal
+ *   scrolling and doesn't affect the sticky header.
+ * - Scoped to below the `md` nav breakpoint only. The desktop nav (shown
+ *   `md:flex` and up) doesn't actually fit until ~1200px wide — a
+ *   pre-existing, separate, wider-viewport overflow that already exists
+ *   on `main` (confirmed: identical `scrollWidth` on `main` and on this
+ *   branch at 768–1133px). Today that's at least reachable by scrolling;
+ *   applying this safety net there too would hard-clip it, making
+ *   "Book Consultation" unreachable on tablets instead of just awkward to
+ *   reach. Keeping the rule mobile-only leaves that pre-existing,
+ *   out-of-scope issue exactly as it is on `main`.
+ */
+@media (max-width: 767px) {
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Let normal copy keep wrapping exactly as before; only step in for a
+   single token (a long unhyphenated word, URL, etc.) that's wider than its
+   container and would otherwise overflow instead of wrapping. */
+body {
+  overflow-wrap: break-word;
+}
+
 /* Hide scrollbars on horizontal scrollers (e.g. installations carousel) */
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
