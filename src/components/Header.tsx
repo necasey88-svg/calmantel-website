@@ -235,7 +235,7 @@ export default function Header({ clearanceModelCount }: { clearanceModelCount: n
             />
           </Link>
 
-          <nav className="hidden md:flex flex-1 justify-center items-center gap-7">
+          <nav className="hidden navfit:flex flex-1 justify-center items-center gap-7">
             <MegaMenu
               label="Mantels"
               open={mantelsOpen}
@@ -283,7 +283,7 @@ export default function Header({ clearanceModelCount }: { clearanceModelCount: n
             </Link>
           </nav>
 
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden navfit:flex items-center gap-3">
             <Link
               href="/instant-estimate"
               className="border border-[color:var(--ink)]/20 text-[color:var(--ink)] px-5 py-2 text-[11px] uppercase tracking-[0.2em] hover:border-[color:var(--ink)] transition-colors"
@@ -298,7 +298,7 @@ export default function Header({ clearanceModelCount }: { clearanceModelCount: n
             </Link>
           </div>
 
-          <div className="flex items-center gap-1 md:hidden">
+          <div className="flex items-center gap-1 navfit:hidden">
             <div ref={callMenuRef} className="relative">
               <button
                 className="p-2 text-gray-700"
@@ -367,7 +367,7 @@ export default function Header({ clearanceModelCount }: { clearanceModelCount: n
           the sticky header — without it, items below the fold are unreachable on
           phones. (Re-applied 2026-07-10 after a merge clobbered it once.) */}
       {mobileOpen && (
-        <div className="md:hidden bg-[#F9F7F3] border-t border-[color:var(--sand-deep)] px-6 pb-6 max-h-[calc(100dvh-7.5rem)] overflow-y-auto overscroll-contain">
+        <div className="navfit:hidden bg-[#F9F7F3] border-t border-[color:var(--sand-deep)] px-6 pb-6 max-h-[calc(100dvh-7.5rem)] overflow-y-auto overscroll-contain">
           <Link
             href="/booking"
             className="mt-5 block bg-[color:var(--ink)] px-5 py-4 text-center text-white"
