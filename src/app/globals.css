@@ -32,14 +32,31 @@ body {
  * known-risky pattern (see ChristmasTheme.tsx's snowfall) and the
  * long-word overflow case below, but keep this belt-and-braces rule so any
  * future or undiagnosed overflow is clipped instead of creating a
- * sideways-scrolling page. It never engages on a page that already fits
- * the viewport, so desktop and normal mobile layouts are unaffected.
+ * sideways-scrolling page.
+ *
+ * Two things to get right here, caught by Bugbot on the first version of
+ * this rule:
+ * - `overflow-x: hidden` goes on `body`, not `html`. Setting it on `html`
+ *   stops the CSS overflow-propagation that lets ZoomableImage's lightbox
+ *   lock background scroll via `document.body.style.overflow = "hidden"`
+ *   (verified: with the rule on `html`, a mouse-wheel/touch scroll while
+ *   the lightbox is open still moves the page; with it on `body` alone,
+ *   it doesn't). `body` alone still fully blocks real horizontal
+ *   scrolling and doesn't affect the sticky header.
+ * - Scoped to below the `md` nav breakpoint only. The desktop nav (shown
+ *   `md:flex` and up) doesn't actually fit until ~1200px wide — a
+ *   pre-existing, separate, wider-viewport overflow that already exists
+ *   on `main` (confirmed: identical `scrollWidth` on `main` and on this
+ *   branch at 768–1133px). Today that's at least reachable by scrolling;
+ *   applying this safety net there too would hard-clip it, making
+ *   "Book Consultation" unreachable on tablets instead of just awkward to
+ *   reach. Keeping the rule mobile-only leaves that pre-existing,
+ *   out-of-scope issue exactly as it is on `main`.
  */
-/* Only `html` gets this — adding it to `body` too makes body its own
-   scroll container in some browsers, which can detach window.scrollTo /
-   position: sticky from the page's real scroll position. */
-html {
-  overflow-x: hidden;
+@media (max-width: 767px) {
+  body {
+    overflow-x: hidden;
+  }
 }
 
 /* Let normal copy keep wrapping exactly as before; only step in for a
